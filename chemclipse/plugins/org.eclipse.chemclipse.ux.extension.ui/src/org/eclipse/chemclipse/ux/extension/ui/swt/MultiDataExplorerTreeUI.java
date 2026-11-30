@@ -27,7 +27,6 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
 import java.util.TreeSet;
-import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
 
 import org.eclipse.chemclipse.converter.methods.MethodConverter;
@@ -92,8 +91,8 @@ public class MultiDataExplorerTreeUI extends Composite implements IExtendedPartU
 
 	private static final Logger logger = Logger.getLogger(MultiDataExplorerTreeUI.class);
 
-	private AtomicReference<TabFolder> tabFolderControl = new AtomicReference<>();
-	private AtomicReference<ComboViewer> comboViewerUserLocations = new AtomicReference<>();
+	private TabFolder tabFolderControl;
+	private ComboViewer comboViewerUserLocations;
 	private DataExplorerTreeUI[] dataExplorerTreeUIs;
 
 	private final IPreferenceStore preferenceStore;
@@ -115,9 +114,8 @@ public class MultiDataExplorerTreeUI extends Composite implements IExtendedPartU
 	@Override
 	public boolean setFocus() {
 
-		TabFolder tabFolder = tabFolderControl.get();
-		tabFolder.setFocus();
-		for(TabItem item : tabFolder.getSelection()) {
+		tabFolderControl.setFocus();
+		for(TabItem item : tabFolderControl.getSelection()) {
 			item.getControl().setFocus();
 		}
 
@@ -126,7 +124,7 @@ public class MultiDataExplorerTreeUI extends Composite implements IExtendedPartU
 
 	public Control getControl() {
 
-		return tabFolderControl.get();
+		return tabFolderControl;
 	}
 
 	public void setSupplierFileIdentifier(Collection<? extends ISupplierFileIdentifier> supplierFileEditorSupportList) {
@@ -210,7 +208,7 @@ public class MultiDataExplorerTreeUI extends Composite implements IExtendedPartU
 			dataExplorerTreeUIs[i] = createDataExplorerTreeUI(tabFolder, dataExplorerTreeRoots[i]);
 		}
 
-		tabFolderControl.set(tabFolder);
+		tabFolderControl = tabFolder;
 	}
 
 	private DataExplorerTreeUI createDataExplorerTreeUI(TabFolder tabFolder, DataExplorerTreeRoot dataExplorerTreeRoot) {
@@ -323,7 +321,7 @@ public class MultiDataExplorerTreeUI extends Composite implements IExtendedPartU
 			}
 		});
 
-		comboViewerUserLocations.set(comboViewer);
+		comboViewerUserLocations = comboViewer;
 	}
 
 	private void switchUserLocation(Shell shell) {
@@ -979,7 +977,7 @@ public class MultiDataExplorerTreeUI extends Composite implements IExtendedPartU
 
 	private UserLocation getUserLocation() {
 
-		Object object = comboViewerUserLocations.get().getStructuredSelection().getFirstElement();
+		Object object = comboViewerUserLocations.getStructuredSelection().getFirstElement();
 		if(object instanceof UserLocation userLocation) {
 			return userLocation;
 		}
@@ -999,7 +997,7 @@ public class MultiDataExplorerTreeUI extends Composite implements IExtendedPartU
 		/*
 		 * Update combo viewer and selection.
 		 */
-		ComboViewer comboViewer = comboViewerUserLocations.get();
+		ComboViewer comboViewer = comboViewerUserLocations;
 		List<UserLocation> userLocationsSorted = new ArrayList<>(userLocations.values());
 		Collections.sort(userLocationsSorted, (l1, l2) -> l1.getName().compareTo(l2.getName()));
 		comboViewer.setInput(userLocationsSorted);
