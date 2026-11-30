@@ -17,7 +17,6 @@ import java.io.File;
 import java.io.IOException;
 import java.util.Collection;
 import java.util.Map;
-import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
 
 import org.eclipse.chemclipse.processing.converter.ISupplier;
@@ -42,7 +41,7 @@ import org.eclipse.swt.widgets.Display;
 
 public class DataExplorerTreeUI {
 
-	private AtomicReference<TreeViewer> treeViewerControl = new AtomicReference<>();
+	private TreeViewer treeViewerControl;
 
 	private DataExplorerTreeRoot dataExplorerTreeRoot = null;
 	private File directory = null;
@@ -74,7 +73,7 @@ public class DataExplorerTreeUI {
 
 	public TreeViewer getTreeViewer() {
 
-		return treeViewerControl.get();
+		return treeViewerControl;
 	}
 
 	public void expandLastDirectoryPath(IPreferenceStore preferenceStore) {
@@ -93,7 +92,7 @@ public class DataExplorerTreeUI {
 			/*
 			 * Expand Level
 			 */
-			TreeViewer treeViewer = treeViewerControl.get();
+			TreeViewer treeViewer = treeViewerControl;
 			treeViewer.expandToLevel(selection, 1);
 			treeViewer.setSelection(new StructuredSelection(selection), true);
 
@@ -103,7 +102,7 @@ public class DataExplorerTreeUI {
 
 	public void saveLastDirectoryPath(IPreferenceStore preferenceStore, String preferenceKey) {
 
-		Object object = treeViewerControl.get().getStructuredSelection().getFirstElement();
+		Object object = treeViewerControl.getStructuredSelection().getFirstElement();
 		if(object instanceof File file) {
 			File directoryPath = null;
 			if(file.isFile()) {
@@ -142,9 +141,9 @@ public class DataExplorerTreeUI {
 
 	private void initialize() {
 
-		DataExplorerDragListener dragListener = new DataExplorerDragListener(treeViewerControl.get());
+		DataExplorerDragListener dragListener = new DataExplorerDragListener(treeViewerControl);
 		Transfer[] transferTypes = new Transfer[]{FileTransfer.getInstance()};
-		treeViewerControl.get().addDragSupport(DND.DROP_MOVE | DND.DROP_COPY, transferTypes, dragListener);
+		treeViewerControl.addDragSupport(DND.DROP_MOVE | DND.DROP_COPY, transferTypes, dragListener);
 	}
 
 	private void createTreeViewer(Composite parent, Function<File, Map<ISupplierFileIdentifier, Collection<ISupplier>>> identifier) {
@@ -158,7 +157,7 @@ public class DataExplorerTreeUI {
 		treeViewer.setLabelProvider(new DataExplorerLabelProvider(identifier));
 		treeViewer.setUseHashlookup(true);
 		setInput(treeViewer);
-		treeViewerControl.set(treeViewer);
+		treeViewerControl = treeViewer;
 	}
 
 	private void setInput(TreeViewer treeViewer) {
@@ -173,7 +172,7 @@ public class DataExplorerTreeUI {
 	private void updateDirectory() {
 
 		if(directory != null && directory.exists()) {
-			treeViewerControl.get().setInput(new File[]{directory});
+			treeViewerControl.setInput(new File[]{directory});
 		}
 	}
 

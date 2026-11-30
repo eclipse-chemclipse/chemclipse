@@ -15,7 +15,6 @@ package org.eclipse.chemclipse.ux.extension.msd.ui.views;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicReference;
 
 import org.eclipse.chemclipse.process.supplier.batchprocess.core.BatchJobFileSupplier;
 import org.eclipse.chemclipse.ux.extension.msd.ui.Activator;
@@ -33,7 +32,7 @@ import jakarta.inject.Inject;
 
 public class MassSpectrumFileExplorer {
 
-	private AtomicReference<MultiDataExplorerTreeUI> dataExplorerControl = new AtomicReference<>();
+	private MultiDataExplorerTreeUI dataExplorerControl;
 
 	@Inject
 	public MassSpectrumFileExplorer(Composite parent) {
@@ -53,12 +52,12 @@ public class MassSpectrumFileExplorer {
 		explorerUI.setSupplierFileIdentifier(editorSupportList);
 		explorerUI.expandLastDirectoryPath();
 
-		dataExplorerControl.set(explorerUI);
+		dataExplorerControl = explorerUI;
 	}
 
 	@Focus
 	private void setFocus() {
 
-		dataExplorerControl.get().setFocus();
+		dataExplorerControl.setFocus();
 	}
 }

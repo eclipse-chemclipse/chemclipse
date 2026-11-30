@@ -15,7 +15,6 @@ package org.eclipse.chemclipse.nmr.processing.supplier.base.ui;
 
 import java.util.Collections;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicReference;
 
 import org.eclipse.chemclipse.model.types.DataType;
 import org.eclipse.chemclipse.ux.extension.ui.preferences.PreferencePage;
@@ -40,7 +39,7 @@ import jakarta.inject.Named;
 public class NMRDataExplorerView {
 
 	private static final List<ISupplierFileEditorSupport> NMR_SUPPLIER = Collections.singletonList(new EditorSupportFactory(DataType.NMR, () -> Activator.getDefault().getEclipseContext()).getInstanceEditorSupport());
-	private AtomicReference<MultiDataExplorerTreeUI> dataExplorerControl = new AtomicReference<>();
+	private MultiDataExplorerTreeUI dataExplorerControl;
 
 	@PostConstruct
 	public void postConstruct(Composite parent) {
@@ -49,7 +48,7 @@ public class NMRDataExplorerView {
 		dataExplorerUI.setSupplierFileIdentifier(NMR_SUPPLIER);
 		dataExplorerUI.expandLastDirectoryPath();
 
-		dataExplorerControl.set(dataExplorerUI);
+		dataExplorerControl = dataExplorerUI;
 	}
 
 	public static final class NMRDataExplorerSettingsHandler {
@@ -66,7 +65,7 @@ public class NMRDataExplorerView {
 			preferenceDialog.setMessage("Settings");
 			if(preferenceDialog.open() == Window.OK) {
 				try {
-					explorer.dataExplorerControl.get().setSupplierFileIdentifier(NMR_SUPPLIER);
+					explorer.dataExplorerControl.setSupplierFileIdentifier(NMR_SUPPLIER);
 				} catch(Exception e1) {
 					MessageDialog.openError(shell, "Settings", "Something has gone wrong to apply the chart settings.");
 				}
@@ -80,7 +79,7 @@ public class NMRDataExplorerView {
 		public void execute(MPart part) {
 
 			NMRDataExplorerView explorer = (NMRDataExplorerView)part.getObject();
-			explorer.dataExplorerControl.get().expandLastDirectoryPath();
+			explorer.dataExplorerControl.expandLastDirectoryPath();
 		}
 	}
 }
