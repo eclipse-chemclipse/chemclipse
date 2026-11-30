@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2011, 2025 Lablicate GmbH.
+ * Copyright (c) 2011, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -21,7 +21,6 @@ import java.util.Map;
 
 import org.eclipse.chemclipse.processing.converter.ISupplier;
 import org.eclipse.chemclipse.processing.converter.ISupplierFileIdentifier;
-import org.eclipse.chemclipse.ux.extension.ui.model.DataExplorerTreeSettings;
 import org.eclipse.chemclipse.ux.extension.ui.swt.DataExplorerTreeRoot;
 import org.eclipse.chemclipse.ux.extension.ui.swt.DataExplorerTreeUI;
 import org.eclipse.chemclipse.ux.extension.ui.swt.MultiDataExplorerTreeUI;
@@ -36,7 +35,7 @@ public class InputEntriesWizardPage extends WizardPage {
 
 		private WizardMultiDataExplorerTreeUI(Composite parent, IPreferenceStore preferenceStore) {
 
-			super(parent, SWT.NONE, new DataExplorerTreeSettings(preferenceStore));
+			super(parent, SWT.NONE, preferenceStore);
 		}
 
 		@Override

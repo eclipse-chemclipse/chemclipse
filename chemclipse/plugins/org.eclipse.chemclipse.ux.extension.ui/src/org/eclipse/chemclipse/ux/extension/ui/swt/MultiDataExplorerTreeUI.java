@@ -46,7 +46,6 @@ import org.eclipse.chemclipse.support.ui.provider.ListContentProvider;
 import org.eclipse.chemclipse.swt.ui.notifier.UpdateNotifierUI;
 import org.eclipse.chemclipse.ux.extension.ui.help.HelpContext;
 import org.eclipse.chemclipse.ux.extension.ui.l10n.ExtensionMessages;
-import org.eclipse.chemclipse.ux.extension.ui.model.DataExplorerTreeSettings;
 import org.eclipse.chemclipse.ux.extension.ui.preferences.PreferencePage;
 import org.eclipse.chemclipse.ux.extension.ui.preferences.PreferencePageUserLocations;
 import org.eclipse.chemclipse.ux.extension.ui.preferences.PreferenceSupplierDataExplorer;
@@ -97,20 +96,20 @@ public class MultiDataExplorerTreeUI extends Composite implements IExtendedPartU
 	private AtomicReference<ComboViewer> comboViewerUserLocations = new AtomicReference<>();
 	private DataExplorerTreeUI[] dataExplorerTreeUIs;
 
-	private DataExplorerTreeSettings dataExplorerTreeSettings;
+	private final IPreferenceStore preferenceStore;
 	private UserLocations userLocations = new UserLocations();
 	private final SupplierFileIdentifierCache supplierFileIdentifierCache = new SupplierFileIdentifierCache(LazyFileExplorerContentProvider.MAX_CACHE_SIZE);
 
-	public MultiDataExplorerTreeUI(Composite parent, int style, DataExplorerTreeSettings dataExplorerTreeSettings) {
+	public MultiDataExplorerTreeUI(Composite parent, int style, IPreferenceStore preferenceStore) {
 
 		super(parent, style);
-		this.dataExplorerTreeSettings = dataExplorerTreeSettings;
+		this.preferenceStore = preferenceStore;
 		createControl();
 	}
 
-	public DataExplorerTreeSettings getDataExplorerTreeSettings() {
+	public IPreferenceStore getPreferenceStore() {
 
-		return dataExplorerTreeSettings;
+		return preferenceStore;
 	}
 
 	@Override
@@ -140,7 +139,6 @@ public class MultiDataExplorerTreeUI extends Composite implements IExtendedPartU
 
 	public void expandLastDirectoryPath() {
 
-		IPreferenceStore preferenceStore = dataExplorerTreeSettings.getPreferenceStore();
 		for(DataExplorerTreeUI dataExplorerTreeUI : dataExplorerTreeUIs) {
 			String preferenceKey = getPreferenceKey(dataExplorerTreeUI.getRoot());
 			dataExplorerTreeUI.expandLastDirectoryPath(preferenceStore, preferenceKey);
@@ -149,7 +147,6 @@ public class MultiDataExplorerTreeUI extends Composite implements IExtendedPartU
 
 	public void saveLastDirectoryPath() {
 
-		IPreferenceStore preferenceStore = dataExplorerTreeSettings.getPreferenceStore();
 		for(DataExplorerTreeUI dataExplorerTreeUI : dataExplorerTreeUIs) {
 			dataExplorerTreeUI.saveLastDirectoryPath(preferenceStore, getPreferenceKey(dataExplorerTreeUI.getRoot()));
 		}
@@ -207,7 +204,7 @@ public class MultiDataExplorerTreeUI extends Composite implements IExtendedPartU
 
 		TabFolder tabFolder = new TabFolder(parent, SWT.NONE);
 
-		DataExplorerTreeRoot[] dataExplorerTreeRoots = dataExplorerTreeSettings.getDataExplorerTreeRoots();
+		DataExplorerTreeRoot[] dataExplorerTreeRoots = DataExplorerTreeRoot.getDefaultRoots();
 		dataExplorerTreeUIs = new DataExplorerTreeUI[dataExplorerTreeRoots.length];
 		for(int i = 0; i < dataExplorerTreeRoots.length; i++) {
 			dataExplorerTreeUIs[i] = createDataExplorerTreeUI(tabFolder, dataExplorerTreeRoots[i]);
@@ -341,7 +338,6 @@ public class MultiDataExplorerTreeUI extends Composite implements IExtendedPartU
 			} else {
 				DataExplorerTreeUI dataExplorerTreeUI = getUserLocationTreeUI();
 				if(dataExplorerTreeUI != null) {
-					IPreferenceStore preferenceStore = dataExplorerTreeSettings.getPreferenceStore();
 					preferenceStore.setValue(getUserLocationPreferenceKey(), directory.getAbsolutePath());
 					dataExplorerTreeUI.updateDirectory(directory);
 				}
@@ -364,7 +360,6 @@ public class MultiDataExplorerTreeUI extends Composite implements IExtendedPartU
 					if(MessageDialog.openQuestion(e.display.getActiveShell(), "User Selection", "Would you like to delete the user selection?")) {
 						userLocations.remove(userLocation);
 						PreferenceSupplierDataExplorer.setUserLocations(userLocations.save());
-						IPreferenceStore preferenceStore = dataExplorerTreeSettings.getPreferenceStore();
 						preferenceStore.setValue(getUserLocationPreferenceKey(), "");
 						updateUserLocations();
 					}
@@ -401,7 +396,6 @@ public class MultiDataExplorerTreeUI extends Composite implements IExtendedPartU
 				if(pathname != null) {
 					File directory = new File(pathname);
 					if(directory.exists()) {
-						IPreferenceStore preferenceStore = dataExplorerTreeSettings.getPreferenceStore();
 						preferenceStore.setValue(getUserLocationPreferenceKey(), directory.getAbsolutePath());
 						dataExplorerTreeUI.getTreeViewer().setInput(new File[]{directory});
 
@@ -506,7 +500,6 @@ public class MultiDataExplorerTreeUI extends Composite implements IExtendedPartU
 			 */
 			addUserLocationButton(parent, dataExplorerTreeUI);
 
-			IPreferenceStore preferenceStore = dataExplorerTreeSettings.getPreferenceStore();
 			File directory = new File(preferenceStore.getString(getUserLocationPreferenceKey()));
 			if(directory.exists()) {
 				dataExplorerTreeUI.updateDirectory(directory);
