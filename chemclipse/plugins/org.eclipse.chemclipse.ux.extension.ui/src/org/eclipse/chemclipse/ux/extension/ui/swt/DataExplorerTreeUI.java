@@ -163,7 +163,6 @@ public class DataExplorerTreeUI {
 		}
 		treeViewer.setLabelProvider(new DataExplorerLabelProvider(identifier));
 		treeViewer.setUseHashlookup(true);
-		treeViewer.setExpandPreCheckFilters(PreferenceSupplierDataExplorer.expandPrecheck());
 		setInput(treeViewer);
 		treeViewerControl.set(treeViewer);
 	}
