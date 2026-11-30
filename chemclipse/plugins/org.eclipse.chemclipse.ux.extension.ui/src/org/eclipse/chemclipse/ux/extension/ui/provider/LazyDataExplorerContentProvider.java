@@ -21,16 +21,10 @@ import java.util.function.Function;
 import org.eclipse.chemclipse.container.support.FileContainerSupport;
 import org.eclipse.chemclipse.processing.converter.ISupplier;
 import org.eclipse.chemclipse.processing.converter.ISupplierFileIdentifier;
-import org.eclipse.chemclipse.ux.extension.ui.swt.IdentifierCacheSupport;
 
 public class LazyDataExplorerContentProvider extends LazyFileExplorerContentProvider {
 
 	private final Function<File, Map<ISupplierFileIdentifier, Collection<ISupplier>>> supplierFunction;
-
-	public LazyDataExplorerContentProvider(Collection<? extends ISupplierFileIdentifier> supplierFileIdentifierList) {
-
-		this(IdentifierCacheSupport.createIdentifierCache(supplierFileIdentifierList));
-	}
 
 	public LazyDataExplorerContentProvider(Function<File, Map<ISupplierFileIdentifier, Collection<ISupplier>>> identifier) {
 
