@@ -90,54 +90,9 @@ public class PreferenceSupplierDataExplorer extends AbstractPreferenceSupplier {
 		putDefault(P_SHOW_ICONS, DEF_SHOW_ICONS);
 	}
 
-	public static String getSelectedDrivePath() {
-
-		return INSTANCE().get(P_SELECTED_DRIVE_PATH);
-	}
-
-	public static void setSelectedDrivePath(String directoryPath) {
-
-		INSTANCE().set(P_SELECTED_DRIVE_PATH, directoryPath);
-	}
-
-	public static String getSelectedHomePath() {
-
-		return INSTANCE().get(P_SELECTED_HOME_PATH);
-	}
-
-	public static void setSelectedHomePath(String directoryPath) {
-
-		INSTANCE().set(P_SELECTED_HOME_PATH, directoryPath);
-	}
-
-	public static String getSelectedWorkspacePath() {
-
-		return INSTANCE().get(P_SELECTED_WORKSPACE_PATH);
-	}
-
-	public static void setSelectedWorkspaceath(String directoryPath) {
-
-		INSTANCE().set(P_SELECTED_WORKSPACE_PATH, directoryPath);
-	}
-
-	public static String getSelectedUserLocationPath() {
-
-		return INSTANCE().get(P_SELECTED_USER_LOCATION_PATH);
-	}
-
-	public static void setSelectedUserLocationPath(String directoryPath) {
-
-		INSTANCE().set(P_SELECTED_USER_LOCATION_PATH, directoryPath);
-	}
-
 	public static String getUserLocationPath() {
 
 		return INSTANCE().get(P_USER_LOCATION_PATH);
-	}
-
-	public static void setUserLocationPath(String directoryPath) {
-
-		INSTANCE().set(P_USER_LOCATION_PATH, directoryPath);
 	}
 
 	public static boolean isOpenFirstDataMatchOnly() {
