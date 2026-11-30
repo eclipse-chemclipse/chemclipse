@@ -178,15 +178,13 @@ public class DataExplorerTreeUI {
 
 	private int getNumberOfChildDirectories(File directory) {
 
-		int counter = 0;
 		if(directory != null) {
-			for(File file : directory.listFiles()) {
-				if(file.isDirectory()) {
-					counter++;
-				}
+			File[] childDirectories = directory.listFiles(File::isDirectory);
+			if(childDirectories != null) {
+				return childDirectories.length;
 			}
 		}
 
-		return counter;
+		return 0;
 	}
 }
