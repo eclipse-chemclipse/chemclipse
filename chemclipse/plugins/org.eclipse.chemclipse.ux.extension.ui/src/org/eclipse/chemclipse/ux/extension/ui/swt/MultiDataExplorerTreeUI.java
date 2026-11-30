@@ -58,7 +58,6 @@ import org.eclipse.jface.action.Action;
 import org.eclipse.jface.action.MenuManager;
 import org.eclipse.jface.dialogs.InputDialog;
 import org.eclipse.jface.dialogs.MessageDialog;
-import org.eclipse.jface.preference.IPersistentPreferenceStore;
 import org.eclipse.jface.preference.IPreferencePage;
 import org.eclipse.jface.preference.IPreferenceStore;
 import org.eclipse.jface.resource.ImageDescriptor;
@@ -93,7 +92,6 @@ import org.eclipse.swt.widgets.TabItem;
 public class MultiDataExplorerTreeUI extends Composite implements IExtendedPartUI {
 
 	private static final Logger logger = Logger.getLogger(MultiDataExplorerTreeUI.class);
-	private static final String TAB_KEY_SUFFIX = "selectedTab"; //$NON-NLS-1$
 
 	private AtomicReference<TabFolder> tabFolderControl = new AtomicReference<>();
 	private AtomicReference<ComboViewer> comboViewerUserLocations = new AtomicReference<>();
@@ -155,18 +153,6 @@ public class MultiDataExplorerTreeUI extends Composite implements IExtendedPartU
 		for(DataExplorerTreeUI dataExplorerTreeUI : dataExplorerTreeUIs) {
 			dataExplorerTreeUI.saveLastDirectoryPath(preferenceStore, getPreferenceKey(dataExplorerTreeUI.getRoot()));
 		}
-
-		int index = tabFolderControl.get().getSelectionIndex();
-		preferenceStore.setValue(getSelectedTabPreferenceKey(), index);
-		if(preferenceStore.needsSaving()) {
-			if(preferenceStore instanceof IPersistentPreferenceStore persistentPreferenceStore) {
-				try {
-					persistentPreferenceStore.save();
-				} catch(IOException e) {
-					logger.warn(ExtensionMessages.storingPreferencesFailed);
-				}
-			}
-		}
 	}
 
 	protected Function<File, Map<ISupplierFileIdentifier, Collection<ISupplier>>> getIdentifierSupplier() {
@@ -184,11 +170,6 @@ public class MultiDataExplorerTreeUI extends Composite implements IExtendedPartU
 		if(files.length > 0) {
 			openOverview(files[0], treeUI);
 		}
-	}
-
-	protected String getSelectedTabPreferenceKey() {
-
-		return getPreferenceKey(DataExplorerTreeRoot.USER_LOCATION) + TAB_KEY_SUFFIX;
 	}
 
 	protected String getUserLocationPreferenceKey() {
