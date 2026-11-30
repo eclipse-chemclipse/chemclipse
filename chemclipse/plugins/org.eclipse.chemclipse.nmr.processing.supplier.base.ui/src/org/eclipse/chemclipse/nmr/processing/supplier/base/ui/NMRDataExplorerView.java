@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2019, 2025 Lablicate GmbH.
+ * Copyright (c) 2019, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -18,7 +18,6 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 
 import org.eclipse.chemclipse.model.types.DataType;
-import org.eclipse.chemclipse.ux.extension.ui.model.DataExplorerTreeSettings;
 import org.eclipse.chemclipse.ux.extension.ui.preferences.PreferencePage;
 import org.eclipse.chemclipse.ux.extension.ui.provider.ISupplierFileEditorSupport;
 import org.eclipse.chemclipse.ux.extension.ui.swt.MultiDataExplorerTreeUI;
@@ -46,7 +45,7 @@ public class NMRDataExplorerView {
 	@PostConstruct
 	public void postConstruct(Composite parent) {
 
-		MultiDataExplorerTreeUI dataExplorerUI = new MultiDataExplorerTreeUI(parent, SWT.NONE, new DataExplorerTreeSettings(Activator.getDefault().getPreferenceStore()));
+		MultiDataExplorerTreeUI dataExplorerUI = new MultiDataExplorerTreeUI(parent, SWT.NONE, Activator.getDefault().getPreferenceStore());
 		dataExplorerUI.setSupplierFileIdentifier(NMR_SUPPLIER);
 		dataExplorerUI.expandLastDirectoryPath();
 

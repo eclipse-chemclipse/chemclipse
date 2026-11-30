@@ -20,7 +20,6 @@ import java.util.List;
 import org.eclipse.chemclipse.model.types.DataType;
 import org.eclipse.chemclipse.processing.converter.ISupplierFileIdentifier;
 import org.eclipse.chemclipse.ux.extension.ui.editors.ProjectExplorerEditorSupport;
-import org.eclipse.chemclipse.ux.extension.ui.model.DataExplorerTreeSettings;
 import org.eclipse.chemclipse.ux.extension.ui.provider.ISupplierFileEditorSupport;
 import org.eclipse.chemclipse.ux.extension.ui.swt.MultiDataExplorerTreeUI;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.Activator;
@@ -41,7 +40,7 @@ public class DataExplorerUI extends MultiDataExplorerTreeUI {
 
 	public DataExplorerUI(Composite parent, ISupplierFileIdentifier supplierFileIdentifier) {
 
-		super(parent, SWT.NONE, new DataExplorerTreeSettings(Activator.getDefault().getPreferenceStore()));
+		super(parent, SWT.NONE, Activator.getDefault().getPreferenceStore());
 
 		this.supplierFileIdentifier = supplierFileIdentifier;
 		setSupplierFileEditorSupport();
@@ -62,7 +61,7 @@ public class DataExplorerUI extends MultiDataExplorerTreeUI {
 	protected void setSupplierFileEditorSupport() {
 
 		IEclipseContext context = Activator.getDefault().getEclipseContext();
-		IPreferenceStore preferenceStore = getDataExplorerTreeSettings().getPreferenceStore();
+		IPreferenceStore preferenceStore = getPreferenceStore();
 		List<ISupplierFileEditorSupport> editorSupportList = new ArrayList<>();
 		/*
 		 * MSD
