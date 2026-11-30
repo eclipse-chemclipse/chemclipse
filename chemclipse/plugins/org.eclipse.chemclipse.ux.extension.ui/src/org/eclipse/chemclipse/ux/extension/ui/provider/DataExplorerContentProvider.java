@@ -21,7 +21,6 @@ import org.eclipse.chemclipse.container.support.FileContainerSupport;
 import org.eclipse.chemclipse.processing.converter.ISupplier;
 import org.eclipse.chemclipse.processing.converter.ISupplierFileIdentifier;
 import org.eclipse.chemclipse.ux.extension.ui.preferences.PreferenceSupplierDataExplorer;
-import org.eclipse.chemclipse.ux.extension.ui.swt.IdentifierCacheSupport;
 import org.eclipse.jface.viewers.Viewer;
 
 public class DataExplorerContentProvider extends FileExplorerContentProvider {
@@ -29,11 +28,6 @@ public class DataExplorerContentProvider extends FileExplorerContentProvider {
 	private File[] root;
 
 	private final Function<File, Map<ISupplierFileIdentifier, Collection<ISupplier>>> supplierFunction;
-
-	public DataExplorerContentProvider(Collection<? extends ISupplierFileIdentifier> supplierFileIdentifierList) {
-
-		this(IdentifierCacheSupport.createIdentifierCache(supplierFileIdentifierList));
-	}
 
 	public DataExplorerContentProvider(Function<File, Map<ISupplierFileIdentifier, Collection<ISupplier>>> identifier) {
 

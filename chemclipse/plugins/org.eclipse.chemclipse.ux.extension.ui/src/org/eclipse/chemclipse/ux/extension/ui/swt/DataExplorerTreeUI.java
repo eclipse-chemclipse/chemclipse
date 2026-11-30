@@ -101,12 +101,6 @@ public class DataExplorerTreeUI {
 		}
 	}
 
-	public void saveLastDirectoryPath(IPreferenceStore preferenceStore) {
-
-		String preferenceKey = getRoot().getPreferenceKeyDefaultPath();
-		saveLastDirectoryPath(preferenceStore, preferenceKey);
-	}
-
 	public void saveLastDirectoryPath(IPreferenceStore preferenceStore, String preferenceKey) {
 
 		Object object = treeViewerControl.get().getStructuredSelection().getFirstElement();
