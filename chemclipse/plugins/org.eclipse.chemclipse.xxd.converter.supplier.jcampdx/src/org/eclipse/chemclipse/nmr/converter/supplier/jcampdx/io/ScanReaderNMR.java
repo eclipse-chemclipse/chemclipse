@@ -144,6 +144,10 @@ public class ScanReaderNMR {
 				if(line.contains(COMMENT_MARKER)) {
 					line = line.substring(0, line.indexOf(COMMENT_MARKER));
 				}
+				/*
+				 * Some writers (e.g. ISAS) indent every line, the labels included.
+				 */
+				line = line.strip();
 				if(line.startsWith(HEADER_MARKER)) {
 					table = null;
 				}
