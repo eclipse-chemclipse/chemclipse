@@ -171,6 +171,13 @@ public class IsasIMS1_ITest {
 	}
 
 	@Test
+	public void testTargets() {
+
+		// no ##PEAK ASSIGNMENT, the reduced mobilities carry no drift times
+		assertTrue(scans.stream().allMatch(scan -> scan.getTargets().isEmpty()));
+	}
+
+	@Test
 	public void testOverview() {
 
 		IProcessingInfo<IChromatogramOverview> processingInfo = new ChromatogramImportConverterIMS().convertOverview(file, new NullProgressMonitor());

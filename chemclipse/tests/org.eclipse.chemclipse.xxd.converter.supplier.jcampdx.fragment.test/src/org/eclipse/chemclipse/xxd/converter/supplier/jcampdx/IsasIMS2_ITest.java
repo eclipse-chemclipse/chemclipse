@@ -25,6 +25,7 @@ import org.eclipse.chemclipse.csd.converter.supplier.jcampdx.converter.Chromatog
 import org.eclipse.chemclipse.csd.converter.supplier.jcampdx.io.FileContentMatcherIMS;
 import org.eclipse.chemclipse.csd.model.core.IChromatogramCSD;
 import org.eclipse.chemclipse.model.core.IScan;
+import org.eclipse.chemclipse.model.identifier.IIdentificationTarget;
 import org.eclipse.chemclipse.nmr.converter.supplier.jcampdx.io.FileContentMatcherNMR;
 import org.eclipse.chemclipse.processing.core.IProcessingInfo;
 import org.eclipse.chemclipse.vsd.converter.supplier.jcampdx.io.FileContentMatcherInfraredSpectroscopy;
@@ -172,6 +173,27 @@ public class IsasIMS2_ITest {
 		int acetone = indexOfMinimum(ACETONE_DRIFT_TIME - PEAK_WIDTH / 2, ACETONE_DRIFT_TIME + PEAK_WIDTH / 2);
 		assertEquals(361, acetone);
 		assertEquals(-26.7890, scans.get(acetone).getTotalSignal(), 1E-3);
+	}
+
+	@Test
+	public void testTargets() {
+
+		// the third assignment at 36 ms ("no data.mol") is a placeholder
+		assertEquals(2, scans.stream().mapToInt(scan -> scan.getTargets().size()).sum());
+		/*
+		 * The names are taken as stated, although the reduced mobilities
+		 * (acetone 1.73, pentane 1.44) suggest that acetone arrives first.
+		 */
+		assertTarget("pentane", scans.get(302));
+		assertTarget("acetone", scans.get(361));
+	}
+
+	private void assertTarget(String name, IScan scan) {
+
+		assertEquals(1, scan.getTargets().size());
+		IIdentificationTarget target = scan.getTargets().iterator().next();
+		assertEquals(name, target.getLibraryInformation().getName());
+		assertEquals("JCAMP-DX Peak Assignment", target.getIdentifier());
 	}
 
 	private int indexOfMaximum() {
