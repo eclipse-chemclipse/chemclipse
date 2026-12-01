@@ -16,16 +16,13 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 import org.apache.commons.math3.util.Precision;
 import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.model.core.IComplexSignalMeasurement;
 import org.eclipse.chemclipse.nmr.converter.supplier.jcampdx.model.VendorSpectrumMeasurement;
 import org.eclipse.chemclipse.nmr.converter.supplier.jcampdx.model.VendorSpectrumSignal;
+import org.eclipse.chemclipse.xxd.converter.supplier.jcampdx.io.XYDataDecoder;
 
 import jakarta.activation.UnsupportedDataTypeException;
 
@@ -48,25 +45,6 @@ public class ScanReaderNMR {
 	private static final String FIRSTY = "##FIRSTY=";
 	private static final String XYDATA = "##XYDATA=";
 
-	/*
-	 * ASDF compression (JCAMP-DX 4.24, 5.x):
-	 * SQZ replaces the leading digit and sign of a value,
-	 * DIF encodes the difference to the previous value,
-	 * DUP repeats the previous value or difference.
-	 */
-	private static final String SQZ_POSITIVE = "@ABCDEFGHI";
-	private static final String SQZ_NEGATIVE = "@abcdefghi";
-	private static final String DIF_POSITIVE = "%JKLMNOPQR";
-	private static final String DIF_NEGATIVE = "%jklmnopqr";
-	private static final String DUP = "@STUVWXYZs";
-	/*
-	 * An AFFN exponent needs an explicit sign, otherwise it can't be told apart from a following SQZ 'E'.
-	 */
-	private static final Pattern TOKEN = Pattern.compile("[@A-Ia-i%J-Rj-rS-Zs][0-9.]*|[+-]?(?:[0-9]+\\.?[0-9]*|\\.[0-9]+)(?:[eE][+-][0-9]+)?");
-
-	private record DataLine(double x, List<Double> y, boolean endsWithDifference) {
-	}
-
 	public IComplexSignalMeasurement<?> read(File file) throws IOException {
 
 		VendorSpectrumMeasurement measurement = new VendorSpectrumMeasurement();
@@ -79,8 +57,7 @@ public class ScanReaderNMR {
 		double yFactor = 1;
 		int nPoints = 0;
 		boolean xyData = false;
-		DataLine previousLine = null;
-		double x = 0;
+		XYDataDecoder decoder = null;
 
 		try (BufferedReader bufferedReader = new BufferedReader(new FileReader(file))) {
 			String line;
@@ -131,40 +108,20 @@ public class ScanReaderNMR {
 					if(deltaX == 0) {
 						deltaX = nPoints > 1 ? (lastX - firstX) / (nPoints - 1) : (firstX > lastX ? -xFactor : xFactor);
 					}
+					decoder = new XYDataDecoder(xFactor, yFactor, deltaX);
 					xyData = true;
 					continue;
 				}
 				if(!xyData || line.isBlank()) {
 					continue;
 				}
-				DataLine dataLine = decode(line);
-				if(dataLine == null) {
-					continue;
-				}
-				List<Double> values = dataLine.y();
-				x = dataLine.x() * xFactor;
-				if(previousLine != null && previousLine.endsWithDifference() && !values.isEmpty()) {
-					/*
-					 * Y value check: the first value repeats the last value of the previous line.
-					 */
-					List<Double> previousValues = previousLine.y();
-					double expected = previousValues.get(previousValues.size() - 1);
-					if(values.get(0) != expected) {
-						logger.warn("Y value check failed at X=" + dataLine.x() + ": expected " + expected + " but got " + values.get(0));
+				final double expectedFirstY = firstY;
+				decoder.decode(line, (x, y) -> {
+					if(measurement.getSignals().isEmpty() && !Precision.equalsWithRelativeTolerance(expectedFirstY, y, 0.1)) {
+						logger.warn("Expected first Y to be " + expectedFirstY + " but calculated " + y);
 					}
-					values = values.subList(1, values.size());
-					x += deltaX;
-				}
-				for(double y : values) {
-					double scaledY = y * yFactor;
-					if(measurement.getSignals().isEmpty() && !Precision.equalsWithRelativeTolerance(firstY, scaledY, 0.1)) {
-						logger.warn("Expected first Y to be " + firstY + " but calculated " + scaledY);
-					}
-					measurement.addSignal(new VendorSpectrumSignal(x, scaledY));
-					x += deltaX;
-				}
-				x -= deltaX;
-				previousLine = dataLine;
+					measurement.addSignal(new VendorSpectrumSignal(x, y));
+				});
 			}
 		}
 		if(nPoints > 0) {
@@ -173,78 +130,9 @@ public class ScanReaderNMR {
 				logger.warn("Expected " + nPoints + " but got " + signals + " signals instead.");
 			}
 		}
-		if(!Precision.equals(lastX, x, Math.abs(deltaX))) {
-			logger.warn("Expected last X to be " + lastX + " but calculated " + x);
+		if(decoder != null && !Precision.equals(lastX, decoder.getLastX(), Math.abs(deltaX))) {
+			logger.warn("Expected last X to be " + lastX + " but calculated " + decoder.getLastX());
 		}
 		return measurement;
-	}
-
-	/**
-	 * Decodes one line of ASDF or AFFN data.
-	 * The first value is the abscissa, the others are the ordinates.
-	 */
-	private static DataLine decode(String line) throws UnsupportedDataTypeException {
-
-		Matcher matcher = TOKEN.matcher(line);
-		Double x = null;
-		List<Double> values = new ArrayList<>();
-		Double difference = null;
-		while(matcher.find()) {
-			String token = matcher.group();
-			char character = token.charAt(0);
-			if(x == null) {
-				x = isSqz(character) ? sqz(token) : Double.parseDouble(token);
-			} else if(isSqz(character)) {
-				values.add(sqz(token));
-				difference = null;
-			} else if(isDif(character)) {
-				if(values.isEmpty()) {
-					throw new UnsupportedDataTypeException("DIF value without a preceding value: " + line);
-				}
-				difference = value(token, DIF_POSITIVE, DIF_NEGATIVE);
-				values.add(values.get(values.size() - 1) + difference);
-			} else if(DUP.indexOf(character) > 0) {
-				if(values.isEmpty()) {
-					throw new UnsupportedDataTypeException("DUP value without a preceding value: " + line);
-				}
-				int count = (int)Double.parseDouble(DUP.indexOf(character) + token.substring(1));
-				for(int i = 1; i < count; i++) {
-					double previous = values.get(values.size() - 1);
-					values.add(difference == null ? previous : previous + difference);
-				}
-			} else {
-				values.add(Double.parseDouble(token));
-				difference = null;
-			}
-		}
-		if(x == null) {
-			return null;
-		}
-		return new DataLine(x, values, difference != null);
-	}
-
-	private static boolean isSqz(char character) {
-
-		return SQZ_POSITIVE.indexOf(character) >= 0 || SQZ_NEGATIVE.indexOf(character) > 0;
-	}
-
-	private static boolean isDif(char character) {
-
-		return DIF_POSITIVE.indexOf(character) >= 0 || DIF_NEGATIVE.indexOf(character) > 0;
-	}
-
-	private static double sqz(String token) {
-
-		return value(token, SQZ_POSITIVE, SQZ_NEGATIVE);
-	}
-
-	private static double value(String token, String positive, String negative) {
-
-		char character = token.charAt(0);
-		int digit = positive.indexOf(character);
-		if(digit >= 0) {
-			return Double.parseDouble(digit + token.substring(1));
-		}
-		return -Double.parseDouble(negative.indexOf(character) + token.substring(1));
 	}
 }
