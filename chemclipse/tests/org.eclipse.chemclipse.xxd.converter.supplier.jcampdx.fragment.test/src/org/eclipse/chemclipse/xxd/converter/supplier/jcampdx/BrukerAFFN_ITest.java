@@ -38,7 +38,7 @@ public class BrukerAFFN_ITest {
 	@BeforeAll
 	public void setUp() {
 
-		File file = new File("testData/BRUKAFFN.DX");
+		File file = new File("testData/Bruker/BRUKAFFN.DX");
 		ScanImportConverterNMR importConverter = new ScanImportConverterNMR();
 		IProcessingInfo<ISpectrumNMR> processingInfo = importConverter.convert(file, new NullProgressMonitor());
 		complexSignalMeasurement = processingInfo.getProcessingResult().getComplexSignalMeasurements().iterator().next();

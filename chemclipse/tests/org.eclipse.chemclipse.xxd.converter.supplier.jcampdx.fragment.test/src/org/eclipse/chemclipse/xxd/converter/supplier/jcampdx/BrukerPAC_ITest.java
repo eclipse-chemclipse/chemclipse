@@ -45,7 +45,7 @@ public class BrukerPAC_ITest {
 	@BeforeAll
 	public void setUp() {
 
-		File file = new File("testData/BRUKPAC.DX");
+		File file = new File("testData/Bruker/BRUKPAC.DX");
 		ScanImportConverterNMR importConverter = new ScanImportConverterNMR();
 		IProcessingInfo<ISpectrumNMR> processingInfo = importConverter.convert(file, new NullProgressMonitor());
 		complexSignalMeasurement = processingInfo.getProcessingResult().getComplexSignalMeasurements().iterator().next();
