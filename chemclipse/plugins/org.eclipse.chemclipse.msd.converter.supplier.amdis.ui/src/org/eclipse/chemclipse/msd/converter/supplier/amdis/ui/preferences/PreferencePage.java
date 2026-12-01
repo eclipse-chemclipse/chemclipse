@@ -13,8 +13,8 @@
 package org.eclipse.chemclipse.msd.converter.supplier.amdis.ui.preferences;
 
 import org.eclipse.chemclipse.msd.converter.supplier.amdis.preferences.PreferenceSupplier;
-import org.eclipse.chemclipse.msd.converter.supplier.amdis.ui.Activator;
 import org.eclipse.chemclipse.support.text.CharsetNIO;
+import org.eclipse.chemclipse.support.ui.preferences.PreferenceStores;
 import org.eclipse.chemclipse.support.ui.preferences.fieldeditors.SpacerFieldEditor;
 import org.eclipse.jface.preference.BooleanFieldEditor;
 import org.eclipse.jface.preference.ComboFieldEditor;
@@ -27,7 +27,7 @@ public class PreferencePage extends FieldEditorPreferencePage implements IWorkbe
 	public PreferencePage() {
 
 		super(GRID);
-		setPreferenceStore(Activator.getDefault().getPreferenceStore());
+		setPreferenceStore(PreferenceStores.create(PreferenceSupplier.INSTANCE()));
 		setTitle("AMDIS Converter");
 		setDescription("");
 	}

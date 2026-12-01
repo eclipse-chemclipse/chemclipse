@@ -13,8 +13,8 @@
 package org.eclipse.chemclipse.chromatogram.xxd.identifier.supplier.file.ui.preferences;
 
 import org.eclipse.chemclipse.chromatogram.xxd.identifier.supplier.file.preferences.PreferenceSupplier;
-import org.eclipse.chemclipse.chromatogram.xxd.identifier.supplier.file.ui.Activator;
 import org.eclipse.chemclipse.chromatogram.xxd.identifier.supplier.file.ui.editors.IdentifierTableEditor;
+import org.eclipse.chemclipse.support.ui.preferences.PreferenceStores;
 import org.eclipse.chemclipse.support.ui.preferences.fieldeditors.SpacerFieldEditor;
 import org.eclipse.jface.preference.FieldEditorPreferencePage;
 import org.eclipse.swt.widgets.Composite;
@@ -26,7 +26,7 @@ public class PreferencePageFile extends FieldEditorPreferencePage implements IWo
 	public PreferencePageFile() {
 
 		super(GRID);
-		setPreferenceStore(Activator.getDefault().getPreferenceStore());
+		setPreferenceStore(PreferenceStores.create(PreferenceSupplier.INSTANCE()));
 		setTitle("File Identifier");
 		setDescription("");
 	}
