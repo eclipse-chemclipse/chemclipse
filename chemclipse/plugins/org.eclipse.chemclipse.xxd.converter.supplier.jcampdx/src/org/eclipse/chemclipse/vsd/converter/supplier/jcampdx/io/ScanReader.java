@@ -146,8 +146,9 @@ public class ScanReader {
 				/*
 				 * TRANSMITTANCE is either a fraction (e.g. Lab Calc) or in percent (e.g. Bruker).
 				 * The model holds it in percent, so a fraction, recognised by MAXY, gets scaled.
+				 * A fraction may slightly exceed 1 (e.g. Perkin-Elmer), a percentage never stays below 2.
 				 */
-				final double transmittanceScale = maxY <= 1 ? 100 : 1;
+				final double transmittanceScale = maxY < 2 ? 100 : 1;
 				decoder.decode(line, (wavenumber, y) -> {
 					if(signals.isEmpty() && !Precision.equalsWithRelativeTolerance(expectedFirstY, y, 0.1)) {
 						logger.warn("Expected first Y to be " + expectedFirstY + " but calculated " + y);
