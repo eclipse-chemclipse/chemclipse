@@ -4,7 +4,6 @@ Bundle-ManifestVersion: 2
 Bundle-Name: Peak Resolution Calculator UI
 Bundle-SymbolicName: org.eclipse.chemclipse.chromatogram.xxd.calculator.peak.resolution.ui;singleton:=true
 Bundle-Version: 0.9.0.qualifier
-Bundle-Activator: org.eclipse.chemclipse.chromatogram.xxd.calculator.peak.resolution.ui.Activator
 Bundle-Vendor: ChemClipse
 Require-Bundle: org.eclipse.swt,
  org.eclipse.jface,
