@@ -98,6 +98,20 @@
       </ChromatogramSupplier>
    </extension>
    <extension
+         point="org.eclipse.chemclipse.csd.converter.chromatogramSupplier">
+      <ChromatogramSupplier
+            description="Reads JCAMP-DX Ion Mobility Spectra."
+            fileExtension=".dx"
+            filterName="JCAMP-DX Ion Mobility Spectrum (*.dx)"
+            id="org.eclipse.chemclipse.csd.converter.supplier.jcampdx.ims"
+            importContentMatcher="org.eclipse.chemclipse.csd.converter.supplier.jcampdx.io.FileContentMatcherIMS"
+            importConverter="org.eclipse.chemclipse.csd.converter.supplier.jcampdx.converter.ChromatogramImportConverterIMS"
+            importMagicNumberMatcher="org.eclipse.chemclipse.xxd.converter.supplier.jcampdx.io.MagicNumberMatcherAbsorptionSpectroscopy"
+            isExportable="false"
+            isImportable="true">
+      </ChromatogramSupplier>
+   </extension>
+   <extension
          point="org.eclipse.chemclipse.vsd.converter.scanSupplier">
       <ScanSupplier
             description="Reads JCAMP-DX FT-IR (*.dx) scans."
