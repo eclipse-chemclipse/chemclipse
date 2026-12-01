@@ -1,5 +1,5 @@
 Manifest-Version: 1.0
-Model-Fragment: fragment.e4xmi
+Model-Fragment: fragment.e4xmi;apply=notexists
 Automatic-Module-Name: org.eclipse.chemclipse.ux.extension.dsd.ui
 Bundle-ManifestVersion: 2
 Bundle-Name: UX extension DSD UI
