@@ -24,8 +24,8 @@ import javax.xml.parsers.ParserConfigurationException;
 import org.apache.commons.lang3.StringUtils;
 import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.vsd.converter.supplier.cml.model.IVendorSpectrumVSD;
+import org.eclipse.chemclipse.vsd.converter.supplier.cml.model.VendorSignalInfrared;
 import org.eclipse.chemclipse.vsd.converter.supplier.cml.model.VendorSpectrumVSD;
-import org.eclipse.chemclipse.vsd.model.implementation.SignalInfrared;
 import org.eclipse.chemclipse.xxd.converter.supplier.cml.io.RootElement;
 import org.eclipse.chemclipse.xxd.converter.supplier.cml.model.v3.Array;
 import org.eclipse.chemclipse.xxd.converter.supplier.cml.model.v3.ConditionList;
@@ -135,29 +135,28 @@ public class ScanReader {
 					if(yAxis != null) {
 						Array array = yAxis.getArray();
 						if(array != null) {
-							if(array.getUnits().equals("cml:absorbance")) {
-								absorbances = Arrays.stream( //
-										StringUtils.split(array.getValue())) //
-													.map(Double::parseDouble) //
-													.toList();
-							} else if(array.getUnits().equals("jcampUnits:transmittance")) {
-								transmittances = Arrays.stream( //
-										StringUtils.split(array.getValue())) //
-														.map(Double::parseDouble) //
-														.toList(); //
+							String units = array.getUnits();
+							if("cml:absorbance".equals(units)) {
+								absorbances = parseValues(array);
+							} else if("jcampUnits:transmittance".equals(units)) {
+								transmittances = parseValues(array);
+							} else {
+								logger.warn("Unexpected intensity unit " + units);
 							}
 						}
 					}
-					if(!absorbances.isEmpty()) {
-						int scans = Math.min(waveNumbers.size(), absorbances.size());
-						for(int i = 0; i < scans; i++) {
-							vendorScan.getScanVSD().getProcessedSignals().add(new SignalInfrared(waveNumbers.get(i), absorbances.get(i)));
+					if(!absorbances.isEmpty() || !transmittances.isEmpty()) {
+						int scans = waveNumbers.size();
+						if(!absorbances.isEmpty()) {
+							scans = Math.min(scans, absorbances.size());
 						}
-					}
-					if(!transmittances.isEmpty()) {
-						int scans = Math.min(waveNumbers.size(), transmittances.size());
+						if(!transmittances.isEmpty()) {
+							scans = Math.min(scans, transmittances.size());
+						}
 						for(int i = 0; i < scans; i++) {
-							vendorScan.getScanVSD().getProcessedSignals().add(SignalInfrared.fromTransmittance(waveNumbers.get(i), transmittances.get(i)));
+							double absorbance = absorbances.isEmpty() ? Double.NaN : absorbances.get(i);
+							double transmittance = transmittances.isEmpty() ? Double.NaN : transmittances.get(i);
+							vendorScan.getScanVSD().getProcessedSignals().add(new VendorSignalInfrared(waveNumbers.get(i), absorbance, transmittance));
 						}
 					}
 				}
@@ -176,5 +175,13 @@ public class ScanReader {
 			logger.warn(e);
 		}
 		return vendorScan;
+	}
+
+	private static List<Double> parseValues(Array array) {
+
+		return Arrays.stream( //
+				StringUtils.split(array.getValue())) //
+							.map(Double::parseDouble) //
+							.toList();
 	}
 }
