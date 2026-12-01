@@ -4,7 +4,6 @@ Bundle-ManifestVersion: 2
 Bundle-Name: Classifier WNC UI
 Bundle-SymbolicName: org.eclipse.chemclipse.chromatogram.msd.classifier.supplier.wnc.ui;singleton:=true
 Bundle-Version: 0.9.0.qualifier
-Bundle-Activator: org.eclipse.chemclipse.chromatogram.msd.classifier.supplier.wnc.ui.Activator
 Bundle-Vendor: ChemClipse
 Require-Bundle: org.eclipse.swt,
  org.eclipse.jface,
@@ -22,7 +21,6 @@ Require-Bundle: org.eclipse.swt,
 Bundle-RequiredExecutionEnvironment: JavaSE-25
 Bundle-ActivationPolicy: lazy
 Import-Package: org.osgi.service.event;version="1.3.0",
- org.osgi.framework;version="1.3.0",
  org.osgi.service.component;version="1.5.1"
 Service-Component: OSGI-INF/org.eclipse.chemclipse.chromatogram.msd.classifier.supplier.wnc.ui.services.TargetTracesAnnotationService.xml
 
