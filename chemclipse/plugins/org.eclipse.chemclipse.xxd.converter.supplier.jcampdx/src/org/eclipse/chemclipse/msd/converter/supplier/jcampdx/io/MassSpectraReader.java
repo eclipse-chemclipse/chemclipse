@@ -202,8 +202,13 @@ public class MassSpectraReader extends AbstractMassSpectraReader {
 						String formula = line.replace(FORMULA, "").trim();
 						massSpectrum.getLibraryInformation().setFormula(formula);
 					} else if(line.startsWith(CAS_NAME)) {
+						/*
+						 * An empty CAS name must not overwrite the title.
+						 */
 						String casName = line.replace(CAS_NAME, "").trim();
-						extractNameAndReferenceIdentifier(massSpectrum, casName, referenceIdentifierMarker, referenceIdentifierPrefix);
+						if(!casName.isEmpty()) {
+							extractNameAndReferenceIdentifier(massSpectrum, casName, referenceIdentifierMarker, referenceIdentifierPrefix);
+						}
 					} else if(line.startsWith(CAS)) {
 						String casNumber = line.replace(CAS, "").trim();
 						massSpectrum.getLibraryInformation().setCasNumber(casNumber);
