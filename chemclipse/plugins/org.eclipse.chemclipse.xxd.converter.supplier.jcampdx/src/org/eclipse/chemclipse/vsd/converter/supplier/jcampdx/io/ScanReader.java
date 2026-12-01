@@ -48,6 +48,7 @@ public class ScanReader {
 	private static final String YFACTOR = "##YFACTOR=";
 	private static final String NPOINTS = "##NPOINTS=";
 	private static final String FIRSTY = "##FIRSTY=";
+	private static final String MAXY = "##MAXY=";
 	private static final String XYDATA = "##XYDATA=";
 
 	public IVendorSpectrumVSD read(File file) throws IOException {
@@ -57,6 +58,7 @@ public class ScanReader {
 
 		double firstX = 0;
 		double firstY = 0;
+		double maxY = Double.NaN;
 		double lastX = 0;
 		double deltaX = 0;
 		double xFactor = 1;
@@ -93,6 +95,9 @@ public class ScanReader {
 				}
 				if(line.startsWith(FIRSTY)) {
 					firstY = Double.parseDouble(line.replace(FIRSTY, "").trim());
+				}
+				if(line.startsWith(MAXY)) {
+					maxY = Double.parseDouble(line.replace(MAXY, "").trim());
 				}
 				if(line.startsWith(LASTX)) {
 					lastX = Double.parseDouble(line.replace(LASTX, "").trim());
@@ -138,12 +143,17 @@ public class ScanReader {
 				}
 				final double expectedFirstY = firstY;
 				final boolean transmittance = transmission;
+				/*
+				 * TRANSMITTANCE is either a fraction (e.g. Lab Calc) or in percent (e.g. Bruker).
+				 * The model holds it in percent, so a fraction, recognised by MAXY, gets scaled.
+				 */
+				final double transmittanceScale = maxY <= 1 ? 100 : 1;
 				decoder.decode(line, (wavenumber, y) -> {
 					if(signals.isEmpty() && !Precision.equalsWithRelativeTolerance(expectedFirstY, y, 0.1)) {
 						logger.warn("Expected first Y to be " + expectedFirstY + " but calculated " + y);
 					}
 					if(transmittance) {
-						signals.add(SignalInfrared.fromTransmittance(wavenumber, y));
+						signals.add(SignalInfrared.fromTransmittance(wavenumber, y * transmittanceScale));
 					} else {
 						signals.add(new SignalInfrared(wavenumber, y));
 					}
