@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2008, 2025 Lablicate GmbH.
+ * Copyright (c) 2008, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -61,7 +61,7 @@ public class WindowsSupport extends AbstractWindowsSupport implements IExtendedR
 			/*
 			 * taskkill only kills the NIST-DB application.
 			 */
-			return new ProcessBuilder("taskkill", "/IM", "nistms.exe");
+			return new ProcessBuilder("taskkill", "/F", "/T", "/IM", "nistms.exe");
 		}
 		return new ProcessBuilder();
 	}
