@@ -45,7 +45,7 @@ public class BrukerSQZ_ITest {
 	@BeforeAll
 	public void setUp() {
 
-		File file = new File("testData/BRUKSQZ.DX");
+		File file = new File("testData/Bruker/BRUKSQZ.DX");
 		ScanImportConverterNMR importConverter = new ScanImportConverterNMR();
 		IProcessingInfo<ISpectrumNMR> processingInfo = importConverter.convert(file, new NullProgressMonitor());
 		complexSignalMeasurement = processingInfo.getProcessingResult().getComplexSignalMeasurements().iterator().next();

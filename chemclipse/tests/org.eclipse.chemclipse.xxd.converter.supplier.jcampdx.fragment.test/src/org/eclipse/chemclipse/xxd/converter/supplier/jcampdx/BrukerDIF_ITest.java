@@ -44,7 +44,7 @@ public class BrukerDIF_ITest {
 	@BeforeAll
 	public void setUp() {
 
-		File file = new File("testData/BRUKDIF.DX");
+		File file = new File("testData/Bruker/BRUKDIF.DX");
 		ScanImportConverterNMR importConverter = new ScanImportConverterNMR();
 		IProcessingInfo<ISpectrumNMR> processingInfo = importConverter.convert(file, new NullProgressMonitor());
 		complexSignalMeasurement = processingInfo.getProcessingResult().getComplexSignalMeasurements().iterator().next();

@@ -46,7 +46,7 @@ public class BrukerAbsorbance_ITest {
 	@BeforeAll
 	public void setUp() {
 
-		File file = new File("testData/BRUKER2.JCM");
+		File file = new File("testData/Bruker/BRUKER2.JCM");
 		ScanImportConverter importConverter = new ScanImportConverter();
 		IProcessingInfo<ISpectrumVSD> processingInfo = importConverter.convert(file, new NullProgressMonitor());
 		spectrumVSD = processingInfo.getProcessingResult();
