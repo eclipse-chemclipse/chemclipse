@@ -20,6 +20,7 @@ import java.io.File;
 
 import org.eclipse.chemclipse.msd.converter.database.DatabaseConverter;
 import org.eclipse.chemclipse.msd.converter.supplier.jcampdx.io.FileContentMatcherLibrary;
+import org.eclipse.chemclipse.msd.converter.supplier.jcampdx.io.MagicNumberMatcherChromatogram;
 import org.eclipse.chemclipse.msd.model.core.IMassSpectra;
 import org.eclipse.chemclipse.processing.core.IProcessingInfo;
 import org.eclipse.core.runtime.NullProgressMonitor;
@@ -36,9 +37,10 @@ public class IsasMS2_ITest {
 	private final File file = new File("testData/ISAS_MS2.DX");
 
 	@Test
-	public void testFileContentMatcher() {
+	public void testMatchers() {
 
 		assertFalse(new FileContentMatcherLibrary().checkFileFormat(file));
+		assertFalse(new MagicNumberMatcherChromatogram().checkFileFormat(file));
 	}
 
 	@Test

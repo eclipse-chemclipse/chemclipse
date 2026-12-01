@@ -12,10 +12,7 @@
  *******************************************************************************/
 package org.eclipse.chemclipse.msd.converter.supplier.jcampdx.io;
 
-import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
 
 import org.eclipse.chemclipse.converter.core.AbstractFileContentMatcher;
 
@@ -26,28 +23,9 @@ import org.eclipse.chemclipse.converter.core.AbstractFileContentMatcher;
  */
 public class FileContentMatcherLibrary extends AbstractFileContentMatcher {
 
-	private static final String DATA_TYPE = "##DATA TYPE=";
-	private static final String MASS_SPECTRUM = "MASS SPECTRUM";
-	private static final String COMMENT_MARKER = "$$";
-
 	@Override
 	public boolean checkFileFormat(File file) {
 
-		try (BufferedReader bufferedReader = new BufferedReader(new FileReader(file))) {
-			String line;
-			for(int i = 0; i < 10 && (line = bufferedReader.readLine()) != null; i++) {
-				line = line.trim();
-				if(line.startsWith(DATA_TYPE)) {
-					String dataType = line.substring(DATA_TYPE.length());
-					if(dataType.contains(COMMENT_MARKER)) {
-						dataType = dataType.substring(0, dataType.indexOf(COMMENT_MARKER));
-					}
-					return dataType.trim().equalsIgnoreCase(MASS_SPECTRUM);
-				}
-			}
-		} catch(IOException e) {
-			return false;
-		}
-		return false;
+		return HeaderSupport.hasValue(file, HeaderSupport.DATA_TYPE, HeaderSupport.MASS_SPECTRUM);
 	}
 }
