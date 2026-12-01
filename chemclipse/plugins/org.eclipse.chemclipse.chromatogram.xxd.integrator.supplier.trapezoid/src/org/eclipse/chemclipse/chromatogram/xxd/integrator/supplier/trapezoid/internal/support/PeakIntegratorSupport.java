@@ -30,18 +30,15 @@ import org.eclipse.chemclipse.support.l10n.TranslationSupport;
 import org.eclipse.chemclipse.wsd.model.core.IChromatogramWSD;
 import org.eclipse.chemclipse.wsd.model.core.selection.IChromatogramSelectionWSD;
 import org.eclipse.core.runtime.IProgressMonitor;
-import org.eclipse.e4.core.services.translation.TranslationService;
 
 public class PeakIntegratorSupport {
-
-	private static TranslationService translationService = TranslationSupport.getTranslationService();
 
 	public IPeakIntegrationResults calculatePeakIntegrationResults(List<? extends IPeak> peaks, PeakIntegrationSettings peakIntegrationSettings, IProgressMonitor monitor) throws ValueMustNotBeNullException {
 
 		/*
 		 * Get the peak integration results.
 		 */
-		monitor.subTask(translationService.translate("%IntegratePeaks", TranslationSupport.getContributorURI(PeakIntegratorSupport.class)));
+		monitor.subTask(TranslationSupport.translate("%IntegratePeaks", PeakIntegratorSupport.class));
 		IPeakIntegrationResults peakIntegrationResults;
 		if(peaks != null) {
 			PeakIntegrator peakIntegrator = new PeakIntegrator();
@@ -74,7 +71,7 @@ public class PeakIntegratorSupport {
 
 	public IPeakIntegrationResult calculatePeakIntegrationResult(IPeak peak, PeakIntegrationSettings peakIntegrationSettings, IProgressMonitor monitor) throws ValueMustNotBeNullException {
 
-		monitor.subTask(translationService.translate("%IntegratePeak", TranslationSupport.getContributorURI(PeakIntegratorSupport.class)));
+		monitor.subTask(TranslationSupport.translate("%IntegratePeak", PeakIntegratorSupport.class));
 		PeakIntegrator peakIntegrator = new PeakIntegrator();
 		return peakIntegrator.integrate(peak, peakIntegrationSettings);
 	}

@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -48,6 +49,16 @@ public class TandemDataSupport {
 		Map<Integer, Map<TraceTandemMSD, List<IIon>>> scanRangesMap = new HashMap<>();
 		List<Integer> retentionTimes = new ArrayList<>();
 		Set<Integer> retentionTimesUnique = new HashSet<>();
+		/*
+		 * Index the traces by the compared key (see TandemKey) to avoid
+		 * comparing each ion with each trace. The ion transitions are shared
+		 * instances, hence the matching traces are cached per transition.
+		 */
+		Map<TandemKey, List<TraceTandemMSD>> traceIndex = new HashMap<>();
+		for(TraceTandemMSD trace : traces) {
+			traceIndex.computeIfAbsent(TandemKey.of(trace), _ -> new ArrayList<>()).add(trace);
+		}
+		Map<IIonTransition, List<TraceTandemMSD>> transitionTraces = new IdentityHashMap<>();
 
 		for(IScan scan : chromatogramMSD.getScans()) {
 			if(scan instanceof IScanMSD scanMSD) {
@@ -82,26 +93,29 @@ public class TandemDataSupport {
 						if(!(ion instanceof IIonMSn ionMSn)) {
 							continue;
 						}
-						for(TraceTandemMSD trace : traces) {
-							if(matches(trace, ionMSn)) {
-								/*
-								 * Collect
-								 */
-								Map<TraceTandemMSD, List<IIon>> traceIons = scanRangesMap.get(retentionTime);
-								if(traceIons == null) {
-									traceIons = new HashMap<>();
-									scanRangesMap.put(retentionTime, traceIons);
-								}
-								/*
-								 * 173 > 121.2 @15
-								 */
-								List<IIon> ions = traceIons.get(trace);
-								if(ions == null) {
-									ions = new ArrayList<>();
-									traceIons.put(trace, ions);
-								}
-								ions.add(ion);
+						IIonTransition ionTransition = ionMSn.getIonTransition();
+						if(ionTransition == null) {
+							continue;
+						}
+						List<TraceTandemMSD> tracesMatching = transitionTraces.computeIfAbsent(ionTransition, t -> traceIndex.getOrDefault(TandemKey.of(t), List.of()));
+						for(TraceTandemMSD trace : tracesMatching) {
+							/*
+							 * Collect
+							 */
+							Map<TraceTandemMSD, List<IIon>> traceIons = scanRangesMap.get(retentionTime);
+							if(traceIons == null) {
+								traceIons = new HashMap<>();
+								scanRangesMap.put(retentionTime, traceIons);
 							}
+							/*
+							 * 173 > 121.2 @15
+							 */
+							List<IIon> ions = traceIons.get(trace);
+							if(ions == null) {
+								ions = new ArrayList<>();
+								traceIons.put(trace, ions);
+							}
+							ions.add(ion);
 						}
 					}
 				}
@@ -172,24 +186,21 @@ public class TandemDataSupport {
 		}
 	}
 
-	private static boolean matches(TraceTandemMSD trace, IIonMSn ion) {
+	/*
+	 * A trace is defined nominal (parent) and with one decimal (daughter), e.g. 173 > 121.2 @15,
+	 * hence the transition is compared at that precision.
+	 */
+	private record TandemKey(int parent, double daughter, double collisionEnergy) {
 
-		IIonTransition ionTransition = ion.getIonTransition();
-		if(ionTransition != null) {
-			/*
-			 * The trace is defined nominal (parent) and with one decimal (daughter),
-			 * e.g. 173 > 121.2 @15, hence compare the transition at that precision.
-			 */
-			if(AbstractIon.getIon(trace.getValue()) == AbstractIon.getIon(ionTransition.getQ1Ion())) {
-				if(AbstractIon.getIon(trace.getDaughterMZ(), 1) == AbstractIon.getIon(ionTransition.getQ3Ion(), 1)) {
-					if(trace.getCollisionEnergy() == ionTransition.getCollisionEnergy()) {
-						return true;
-					}
-				}
-			}
+		static TandemKey of(TraceTandemMSD trace) {
+
+			return new TandemKey(AbstractIon.getIon(trace.getValue()), AbstractIon.getIon(trace.getDaughterMZ(), 1), trace.getCollisionEnergy());
 		}
 
-		return false;
+		static TandemKey of(IIonTransition ionTransition) {
+
+			return new TandemKey(AbstractIon.getIon(ionTransition.getQ1Ion()), AbstractIon.getIon(ionTransition.getQ3Ion(), 1), ionTransition.getCollisionEnergy());
+		}
 	}
 
 	/**

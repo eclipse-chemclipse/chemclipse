@@ -62,7 +62,6 @@ import org.eclipse.chemclipse.wsd.model.xwc.ITotalWavelengthSignalExtractor;
 import org.eclipse.chemclipse.wsd.model.xwc.TotalWavelengthSignalExtractor;
 import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.core.runtime.SubMonitor;
-import org.eclipse.e4.core.services.translation.TranslationService;
 
 public class PeakDetectorWSD extends BasePeakDetector implements IPeakDetectorWSD {
 
@@ -93,9 +92,8 @@ public class PeakDetectorWSD extends BasePeakDetector implements IPeakDetectorWS
 					chromatogram.getPeaks().add(peak);
 				}
 				chromatogram.setDirty(true);
-				TranslationService translationService = TranslationSupport.getTranslationService();
-				String peakDetectedMessage = MessageFormat.format(translationService.translate("%PeaksDetected", TranslationSupport.getContributorURI(PeakDetectorWSD.class)), String.valueOf(peaks.size()));
-				processingInfo.addMessage(new ProcessingMessage(MessageType.INFO, translationService.translate("%FirstDerivative", TranslationSupport.getContributorURI(PeakDetectorWSD.class)), peakDetectedMessage));
+				String peakDetectedMessage = MessageFormat.format(TranslationSupport.translate("%PeaksDetected", PeakDetectorWSD.class), String.valueOf(peaks.size()));
+				processingInfo.addMessage(new ProcessingMessage(MessageType.INFO, TranslationSupport.translate("%FirstDerivative", PeakDetectorWSD.class), peakDetectedMessage));
 			} else {
 				logger.warn("Settings is not of type: " + PeakDetectorSettingsWSD.class);
 			}
@@ -228,8 +226,7 @@ public class PeakDetectorWSD extends BasePeakDetector implements IPeakDetectorWS
 				 * Add the detector description.
 				 */
 				if(isValidPeak(peak)) {
-					TranslationService translationService = TranslationSupport.getTranslationService();
-					peak.setDetectorDescription(translationService.translate("%FirstDerivative", TranslationSupport.getContributorURI(PeakDetectorWSD.class)));
+					peak.setDetectorDescription(TranslationSupport.translate("%FirstDerivative", PeakDetectorWSD.class));
 					peaks.add(peak);
 				}
 			} catch(PeakException e) {
