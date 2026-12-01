@@ -20,13 +20,15 @@ import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import java.util.Scanner;
+import java.util.Set;
 
 import org.apache.commons.math3.util.Precision;
 import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.vsd.converter.supplier.jcampdx.model.IVendorSpectrumVSD;
 import org.eclipse.chemclipse.vsd.converter.supplier.jcampdx.model.VendorSpectrumVSD;
+import org.eclipse.chemclipse.vsd.model.core.ISignalVSD;
 import org.eclipse.chemclipse.vsd.model.implementation.SignalInfrared;
+import org.eclipse.chemclipse.xxd.converter.supplier.jcampdx.io.XYDataDecoder;
 
 import jakarta.activation.UnsupportedDataTypeException;
 
@@ -39,12 +41,9 @@ public class ScanReader {
 	private static final String DATE = "##DATE=";
 	private static final String XUNITS = "##XUNITS=";
 	private static final String YUNITS = "##YUNITS=";
-	// private static final String RESOLUTION = "##RESOLUTION=";
 	private static final String FIRSTX = "##FIRSTX=";
 	private static final String LASTX = "##LASTX=";
 	private static final String DELTAX = "##DELTAX=";
-	// private static final String MAXY = "##MAXY=";
-	// private static final String MINY = "##MINY=";
 	private static final String XFACTOR = "##XFACTOR=";
 	private static final String YFACTOR = "##YFACTOR=";
 	private static final String NPOINTS = "##NPOINTS=";
@@ -54,126 +53,109 @@ public class ScanReader {
 	public IVendorSpectrumVSD read(File file) throws IOException {
 
 		IVendorSpectrumVSD vendorScan = new VendorSpectrumVSD();
-		FileReader fileReader = new FileReader(file);
-		BufferedReader bufferedReader = new BufferedReader(fileReader);
-		String line;
-		float firstX = 0;
-		float firstY = 0;
-		float lastX = 0;
-		float deltaX = 0;
-		double xFactor = 0;
-		double yFactor = 0;
-		float rawX = 0;
+		Set<ISignalVSD> signals = vendorScan.getScanVSD().getProcessedSignals();
+
+		double firstX = 0;
+		double firstY = 0;
+		double lastX = 0;
+		double deltaX = 0;
+		double xFactor = 1;
+		double yFactor = 1;
 		int nPoints = 0;
-		boolean firstValue = true;
 		boolean transmission = false;
-		boolean absorbance = false;
-		while((line = bufferedReader.readLine()) != null) {
-			if(line.contains(COMMENT_MARKER)) {
-				line = line.substring(0, line.indexOf(COMMENT_MARKER));
-			}
-			if(line.startsWith(DATE)) {
-				String date = line.trim().replace(DATE, "");
-				SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy");
-				try {
-					Date parsedDate = format.parse(date);
-					vendorScan.setDate(parsedDate);
-				} catch(ParseException e) {
-					logger.warn(e);
+		boolean xyData = false;
+		XYDataDecoder decoder = null;
+
+		try (BufferedReader bufferedReader = new BufferedReader(new FileReader(file))) {
+			String line;
+			while((line = bufferedReader.readLine()) != null) {
+				if(line.contains(COMMENT_MARKER)) {
+					line = line.substring(0, line.indexOf(COMMENT_MARKER));
 				}
-			}
-			if(line.startsWith(NPOINTS)) {
-				nPoints = Integer.parseInt(line.replace(NPOINTS, "").trim());
-			}
-			if(line.startsWith(XYDATA)) {
-				if(!line.contains("(X++(Y..Y))")) {
-					bufferedReader.close();
-					fileReader.close();
-					throw new UnsupportedDataTypeException("Unknown line compression type: " + line);
+				if(line.startsWith(HEADER_MARKER)) {
+					xyData = false;
 				}
-			}
-			if(line.startsWith(FIRSTX)) {
-				firstX = Float.parseFloat(line.replace(FIRSTX, "").trim());
-			}
-			if(line.startsWith(FIRSTY)) {
-				firstY = Float.parseFloat(line.replace(FIRSTY, "").trim());
-			}
-			if(line.startsWith(LASTX)) {
-				lastX = Float.parseFloat(line.replace(LASTX, "").trim());
-			}
-			if(line.startsWith(DELTAX)) {
-				deltaX = Float.parseFloat(line.replace(DELTAX, "").trim());
-			}
-			if(line.startsWith(XFACTOR)) {
-				xFactor = Double.valueOf(line.replace(XFACTOR, "").trim());
-			}
-			if(line.startsWith(YFACTOR)) {
-				yFactor = Double.valueOf(line.replace(YFACTOR, "").trim());
-			}
-			if(line.startsWith(XUNITS)) {
-				String xUnit = line.replace(XUNITS, "").trim();
-				if(!(xUnit.equals("1/CM") || xUnit.equals("WAVENUMBERS"))) {
-					bufferedReader.close();
-					fileReader.close();
-					throw new UnsupportedDataTypeException("Unsupported X unit: " + xUnit);
+				if(line.startsWith(DATE)) {
+					String date = line.trim().replace(DATE, "");
+					SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy");
+					try {
+						Date parsedDate = format.parse(date);
+						vendorScan.setDate(parsedDate);
+					} catch(ParseException e) {
+						logger.warn(e);
+					}
 				}
-			}
-			if(line.startsWith(YUNITS)) {
-				String yUnit = line.replace(YUNITS, "").trim();
-				if(yUnit.equals("TRANSMITTANCE")) {
-					transmission = true;
-				} else if(yUnit.equals("ABSORBANCE")) {
-					absorbance = true;
-				} else {
-					bufferedReader.close();
-					fileReader.close();
-					throw new UnsupportedDataTypeException("Unsupported Y unit: " + yUnit);
+				if(line.startsWith(NPOINTS)) {
+					nPoints = Integer.parseInt(line.replace(NPOINTS, "").trim());
 				}
-			}
-			if(!line.startsWith(HEADER_MARKER)) {
-				if(deltaX == 0) {
-					if(firstX > lastX) {
-						deltaX = -1;
+				if(line.startsWith(FIRSTX)) {
+					firstX = Double.parseDouble(line.replace(FIRSTX, "").trim());
+				}
+				if(line.startsWith(FIRSTY)) {
+					firstY = Double.parseDouble(line.replace(FIRSTY, "").trim());
+				}
+				if(line.startsWith(LASTX)) {
+					lastX = Double.parseDouble(line.replace(LASTX, "").trim());
+				}
+				if(line.startsWith(DELTAX)) {
+					deltaX = Double.parseDouble(line.replace(DELTAX, "").trim());
+				}
+				if(line.startsWith(XFACTOR)) {
+					xFactor = Double.parseDouble(line.replace(XFACTOR, "").trim());
+				}
+				if(line.startsWith(YFACTOR)) {
+					yFactor = Double.parseDouble(line.replace(YFACTOR, "").trim());
+				}
+				if(line.startsWith(XUNITS)) {
+					String xUnit = line.replace(XUNITS, "").trim();
+					if(!(xUnit.equals("1/CM") || xUnit.equals("WAVENUMBERS"))) {
+						throw new UnsupportedDataTypeException("Unsupported X unit: " + xUnit);
+					}
+				}
+				if(line.startsWith(YUNITS)) {
+					String yUnit = line.replace(YUNITS, "").trim();
+					if(yUnit.equals("TRANSMITTANCE")) {
+						transmission = true;
+					} else if(yUnit.equals("ABSORBANCE")) {
+						transmission = false;
 					} else {
-						deltaX = +1;
+						throw new UnsupportedDataTypeException("Unsupported Y unit: " + yUnit);
 					}
 				}
-				try (Scanner scanner = new Scanner(line).useDelimiter("[^\\d]+")) {
-					if(!scanner.hasNextInt()) {
-						continue;
+				if(line.startsWith(XYDATA)) {
+					if(!line.contains("(X++(Y..Y))")) {
+						throw new UnsupportedDataTypeException("Unknown line compression type: " + line);
 					}
-					rawX = scanner.nextInt() - deltaX;
-					while(scanner.hasNextInt()) {
-						int rawY = scanner.nextInt();
-						rawX += deltaX;
-						double wavenumber = rawX * xFactor;
-						double y = rawY * yFactor;
-						if(firstValue) {
-							if(!Precision.equalsWithRelativeTolerance(firstY, y, 0.1)) {
-								logger.warn("Expected first Y to be " + firstY + " but calculated " + y);
-							}
-						}
-						if(absorbance) {
-							vendorScan.getScanVSD().getProcessedSignals().add(new SignalInfrared(wavenumber, y, 0));
-						} else if(transmission) {
-							vendorScan.getScanVSD().getProcessedSignals().add(new SignalInfrared(wavenumber, 0, y));
-						}
-						firstValue = false;
+					if(deltaX == 0) {
+						deltaX = nPoints > 1 ? (lastX - firstX) / (nPoints - 1) : (firstX > lastX ? -xFactor : xFactor);
 					}
+					decoder = new XYDataDecoder(xFactor, yFactor, deltaX);
+					xyData = true;
+					continue;
 				}
+				if(!xyData || line.isBlank()) {
+					continue;
+				}
+				final double expectedFirstY = firstY;
+				final boolean transmittance = transmission;
+				decoder.decode(line, (wavenumber, y) -> {
+					if(signals.isEmpty() && !Precision.equalsWithRelativeTolerance(expectedFirstY, y, 0.1)) {
+						logger.warn("Expected first Y to be " + expectedFirstY + " but calculated " + y);
+					}
+					if(transmittance) {
+						signals.add(new SignalInfrared(wavenumber, 0, y));
+					} else {
+						signals.add(new SignalInfrared(wavenumber, y, 0));
+					}
+				});
 			}
 		}
-		if(nPoints > 0) {
-			int signals = vendorScan.getScanVSD().getProcessedSignals().size();
-			if(signals != nPoints) {
-				logger.warn("Expected " + nPoints + " but got " + signals + " signals instead.");
-			}
+		if(nPoints > 0 && signals.size() != nPoints) {
+			logger.warn("Expected " + nPoints + " but got " + signals.size() + " signals instead.");
 		}
-		if(!Precision.equalsWithRelativeTolerance(lastX, rawX * xFactor, 0.1)) {
-			logger.warn("Expected last X to be " + lastX + " but calculated " + rawX * xFactor);
+		if(decoder != null && !Precision.equals(lastX, decoder.getLastX(), Math.abs(deltaX))) {
+			logger.warn("Expected last X to be " + lastX + " but calculated " + decoder.getLastX());
 		}
-		bufferedReader.close();
-		fileReader.close();
 		return vendorScan;
 	}
 }
