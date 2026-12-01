@@ -151,13 +151,13 @@ public class ScanReader {
 					if(!absorbances.isEmpty()) {
 						int scans = Math.min(waveNumbers.size(), absorbances.size());
 						for(int i = 0; i < scans; i++) {
-							vendorScan.getScanVSD().getProcessedSignals().add(new SignalInfrared(waveNumbers.get(i), absorbances.get(i), 0));
+							vendorScan.getScanVSD().getProcessedSignals().add(new SignalInfrared(waveNumbers.get(i), absorbances.get(i)));
 						}
 					}
 					if(!transmittances.isEmpty()) {
 						int scans = Math.min(waveNumbers.size(), transmittances.size());
 						for(int i = 0; i < scans; i++) {
-							vendorScan.getScanVSD().getProcessedSignals().add(new SignalInfrared(waveNumbers.get(i), 0, transmittances.get(i)));
+							vendorScan.getScanVSD().getProcessedSignals().add(SignalInfrared.fromTransmittance(waveNumbers.get(i), transmittances.get(i)));
 						}
 					}
 				}

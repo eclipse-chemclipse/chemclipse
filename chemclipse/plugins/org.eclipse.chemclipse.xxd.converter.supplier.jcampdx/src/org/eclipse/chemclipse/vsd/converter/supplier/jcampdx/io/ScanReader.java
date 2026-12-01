@@ -143,9 +143,9 @@ public class ScanReader {
 						logger.warn("Expected first Y to be " + expectedFirstY + " but calculated " + y);
 					}
 					if(transmittance) {
-						signals.add(new SignalInfrared(wavenumber, 0, y));
+						signals.add(SignalInfrared.fromTransmittance(wavenumber, y));
 					} else {
-						signals.add(new SignalInfrared(wavenumber, y, 0));
+						signals.add(new SignalInfrared(wavenumber, y));
 					}
 				});
 			}
