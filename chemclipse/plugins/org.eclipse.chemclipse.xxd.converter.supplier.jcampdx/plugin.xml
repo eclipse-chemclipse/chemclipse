@@ -43,6 +43,20 @@
       </DatabaseSupplier>
    </extension>
    <extension
+         point="org.eclipse.chemclipse.msd.converter.databaseSupplier">
+      <DatabaseSupplier
+            description="Reads JCAMP-DX (DX) library."
+            fileExtension=".dx"
+            filterName="JCAMP-DX Library (*.dx)"
+            id="org.eclipse.chemclipse.msd.converter.supplier.jcampdx.library.dx"
+            importContentMatcher="org.eclipse.chemclipse.msd.converter.supplier.jcampdx.io.FileContentMatcherLibrary"
+            importConverter="org.eclipse.chemclipse.msd.converter.supplier.jcampdx.converter.DatabaseImportConverterJDX"
+            importMagicNumberMatcher="org.eclipse.chemclipse.msd.converter.supplier.jcampdx.io.MagicNumberMatcherLibrary"
+            isExportable="false"
+            isImportable="true">
+      </DatabaseSupplier>
+   </extension>
+   <extension
          point="org.eclipse.chemclipse.msd.converter.massSpectrumSupplier">
       <MassSpectrumSupplier
             description="Reads and writes JCAMP-DX Mass Spectra"
