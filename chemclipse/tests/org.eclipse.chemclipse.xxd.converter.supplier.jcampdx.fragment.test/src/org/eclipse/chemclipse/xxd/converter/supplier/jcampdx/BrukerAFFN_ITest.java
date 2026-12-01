@@ -16,7 +16,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.io.File;
+import java.util.List;
 
+import org.eclipse.chemclipse.model.core.IComplexSignal;
 import org.eclipse.chemclipse.model.core.IComplexSignalMeasurement;
 import org.eclipse.chemclipse.nmr.converter.supplier.jcampdx.converter.ScanImportConverterNMR;
 import org.eclipse.chemclipse.nmr.model.core.ISpectrumNMR;
@@ -27,6 +29,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.TestInstance.Lifecycle;
 
+// ASCII free format numeric
 @TestInstance(Lifecycle.PER_CLASS)
 public class BrukerAFFN_ITest {
 
@@ -50,6 +53,31 @@ public class BrukerAFFN_ITest {
 	@Test
 	public void testSignals() {
 
-		assertEquals(16754, complexSignalMeasurement.getSignals().size());
+		assertEquals(16384, complexSignalMeasurement.getSignals().size());
+	}
+
+	@Test
+	public void testFirstSignal() {
+
+		IComplexSignal signal = complexSignalMeasurement.getSignals().get(0);
+		assertEquals(24038.5, signal.getX(), 0.01);
+		assertEquals(2259260, signal.getY());
+	}
+
+	@Test
+	public void testNegativeSignal() {
+
+		IComplexSignal signal = complexSignalMeasurement.getSignals().get(1);
+		assertEquals(24038.5 - 1.46728315937252, signal.getX(), 0.01);
+		assertEquals(-5242968, signal.getY());
+	}
+
+	@Test
+	public void testLastSignal() {
+
+		List<? extends IComplexSignal> signals = complexSignalMeasurement.getSignals();
+		IComplexSignal signal = signals.get(signals.size() - 1);
+		assertEquals(0, signal.getX(), 0.01);
+		assertEquals(1505988, signal.getY());
 	}
 }
