@@ -14,7 +14,10 @@
 package org.eclipse.chemclipse.chromatogram.xxd.filter.supplier.baselinesubtract.processor;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Set;
 
 import org.eclipse.chemclipse.model.baseline.IBaselineModel;
 import org.eclipse.chemclipse.model.core.IChromatogram;
@@ -55,11 +58,16 @@ public class BaselineSubtractProcessor {
 		/*
 		 * Remove scans and the baseline.
 		 */
-		int offset = 0;
-		for(int i : scansToRemove) {
-			int scan = i + offset;
-			chromatogram.removeScan(scan);
-			offset--;
+		if(!scansToRemove.isEmpty()) {
+			/*
+			 * Removing the scans one by one is O(n^2), as each removal shifts the list.
+			 * Trace chromatograms (e.g. MS/MS) often contain a lot of empty scans.
+			 */
+			Set<IScan> scansRemove = Collections.newSetFromMap(new IdentityHashMap<>());
+			for(int i : scansToRemove) {
+				scansRemove.add(chromatogram.getScan(i));
+			}
+			chromatogram.getScans().removeIf(scansRemove::contains);
 		}
 		/*
 		 * Reset the chromatogram selection if scans are removed.

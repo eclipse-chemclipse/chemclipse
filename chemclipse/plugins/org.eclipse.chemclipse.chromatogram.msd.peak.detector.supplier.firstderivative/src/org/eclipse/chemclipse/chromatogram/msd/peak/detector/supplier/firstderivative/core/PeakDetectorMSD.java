@@ -62,7 +62,6 @@ import org.eclipse.chemclipse.support.l10n.TranslationSupport;
 import org.eclipse.chemclipse.support.traces.ITrace;
 import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.core.runtime.SubMonitor;
-import org.eclipse.e4.core.services.translation.TranslationService;
 
 public class PeakDetectorMSD extends BasePeakDetector implements IPeakDetectorMSD {
 
@@ -91,9 +90,8 @@ public class PeakDetectorMSD extends BasePeakDetector implements IPeakDetectorMS
 					chromatogram.getPeaks().add(peak);
 				}
 				chromatogram.setDirty(true);
-				TranslationService translationService = TranslationSupport.getTranslationService();
-				String peakDetectedMessage = MessageFormat.format(translationService.translate("%PeaksDetected", TranslationSupport.getContributorURI(PeakDetectorMSD.class)), String.valueOf(peaks.size()));
-				processingInfo.addMessage(new ProcessingMessage(MessageType.INFO, translationService.translate("%FirstDerivative", TranslationSupport.getContributorURI(PeakDetectorMSD.class)), peakDetectedMessage));
+				String peakDetectedMessage = MessageFormat.format(TranslationSupport.translate("%PeaksDetected", PeakDetectorMSD.class), String.valueOf(peaks.size()));
+				processingInfo.addMessage(new ProcessingMessage(MessageType.INFO, TranslationSupport.translate("%FirstDerivative", PeakDetectorMSD.class), peakDetectedMessage));
 			} else {
 				logger.warn("Settings is not of type: " + PeakDetectorSettingsMSD.class);
 			}
@@ -243,8 +241,7 @@ public class PeakDetectorMSD extends BasePeakDetector implements IPeakDetectorMS
 				 * Add the detector description.
 				 */
 				if(isValidPeak(peak, peakDetectorSettings)) {
-					TranslationService translationService = TranslationSupport.getTranslationService();
-					peak.setDetectorDescription(translationService.translate("%FirstDerivative", TranslationSupport.getContributorURI(PeakDetectorMSD.class)));
+					peak.setDetectorDescription(TranslationSupport.translate("%FirstDerivative", PeakDetectorMSD.class));
 					peaks.add(peak);
 				}
 			} catch(Exception e) {

@@ -54,7 +54,6 @@ import org.eclipse.chemclipse.processing.core.ProcessingMessage;
 import org.eclipse.chemclipse.support.l10n.TranslationSupport;
 import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.core.runtime.SubMonitor;
-import org.eclipse.e4.core.services.translation.TranslationService;
 
 public class PeakDetectorCSD extends BasePeakDetector implements IPeakDetectorCSD {
 
@@ -86,9 +85,8 @@ public class PeakDetectorCSD extends BasePeakDetector implements IPeakDetectorCS
 					chromatogram.getPeaks().add(peak);
 				}
 				chromatogramSelection.getChromatogram().setDirty(true);
-				TranslationService translationService = TranslationSupport.getTranslationService();
-				String peakDetectedMessage = MessageFormat.format(translationService.translate("%PeaksDetected", TranslationSupport.getContributorURI(PeakDetectorCSD.class)), String.valueOf(peaks.size()));
-				processingInfo.addMessage(new ProcessingMessage(MessageType.INFO, translationService.translate("%FirstDerivative", TranslationSupport.getContributorURI(PeakDetectorCSD.class)), peakDetectedMessage));
+				String peakDetectedMessage = MessageFormat.format(TranslationSupport.translate("%PeaksDetected", PeakDetectorCSD.class), String.valueOf(peaks.size()));
+				processingInfo.addMessage(new ProcessingMessage(MessageType.INFO, TranslationSupport.translate("%FirstDerivative", PeakDetectorCSD.class), peakDetectedMessage));
 			} else {
 				logger.warn("Settings is not of type: " + PeakDetectorSettingsCSD.class);
 			}
@@ -215,8 +213,7 @@ public class PeakDetectorCSD extends BasePeakDetector implements IPeakDetectorCS
 				 * Add the detector description.
 				 */
 				if(isValidPeak(peak, peakDetectorSettings)) {
-					TranslationService translationService = TranslationSupport.getTranslationService();
-					peak.setDetectorDescription(translationService.translate("%FirstDerivative", TranslationSupport.getContributorURI(PeakDetectorCSD.class)));
+					peak.setDetectorDescription(TranslationSupport.translate("%FirstDerivative", PeakDetectorCSD.class));
 					peaks.add(peak);
 				}
 			} catch(PeakException e) {

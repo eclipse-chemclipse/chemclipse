@@ -54,7 +54,6 @@ import org.eclipse.chemclipse.wsd.model.core.IPeakWSD;
 import org.eclipse.chemclipse.wsd.model.core.IScanWSD;
 import org.eclipse.chemclipse.wsd.model.core.support.WavelengthPercentages;
 import org.eclipse.core.runtime.IProgressMonitor;
-import org.eclipse.e4.core.services.translation.TranslationService;
 
 /**
  * This integrator implements the chemstation peak integrator routines.<br/>
@@ -69,8 +68,7 @@ public class PeakIntegrator extends AbstractIntegrator {
 	 * The FirstDerivative seems to use a correction factor.
 	 * Otherwise, the peak areas are too high.
 	 */
-	private static TranslationService translationService = TranslationSupport.getTranslationService();
-	private static final String INTEGRATOR_DESCRIPTION = translationService.translate("%Trapezoid", TranslationSupport.getContributorURI(PeakIntegrator.class));
+	private static final String INTEGRATOR_DESCRIPTION = TranslationSupport.translate("%Trapezoid", PeakIntegrator.class);
 
 	public IPeakIntegrationResult integrate(IPeak peak, PeakIntegrationSettings peakIntegrationSettings) throws ValueMustNotBeNullException {
 
@@ -107,7 +105,7 @@ public class PeakIntegrator extends AbstractIntegrator {
 		 * Iterate through all peaks and decide if they should be reported.
 		 */
 		for(IPeak peak : peaks) {
-			monitor.subTask(MessageFormat.format(translationService.translate("%IntegratePeakNumber", TranslationSupport.getContributorURI(PeakIntegrator.class)), peakNumber++));
+			monitor.subTask(MessageFormat.format(TranslationSupport.translate("%IntegratePeakNumber", PeakIntegrator.class), peakNumber++));
 			try {
 				peakIntegrationResult = integrate(peak, peakIntegrationSettings);
 			} catch(ValueMustNotBeNullException e) {
@@ -491,7 +489,7 @@ public class PeakIntegrator extends AbstractIntegrator {
 		 * Reset some values. A summed peak has no S/N ration, respectively
 		 * purity ...
 		 */
-		peakIntegrationSumResult.setPeakType(translationService.translate("%SummedIntegratedArea", TranslationSupport.getContributorURI(PeakIntegrator.class)));
+		peakIntegrationSumResult.setPeakType(TranslationSupport.translate("%SummedIntegratedArea", PeakIntegrator.class));
 		peakIntegrationSumResult.setPurity(0.0f);
 		peakIntegrationSumResult.setSN(0.0f);
 		peakIntegrationSumResult.setTailing(0.0f);
