@@ -1,8 +1,7 @@
 Manifest-Version: 1.0
 Automatic-Module-Name: org.eclipse.chemclipse.xxd.identifier.supplier.wikidata
 Eclipse-RegisterBuddy: org.eclipse.chemclipse.xxd.identifier.supplier.wikidata.feature
-Export-Package: org.eclipse.chemclipse.xxd.identifier.supplier.wikidata.preferences,
- org.eclipse.chemclipse.xxd.identifier.supplier.wikidata.query
+Export-Package: org.eclipse.chemclipse.xxd.identifier.supplier.wikidata.query
 Bundle-ManifestVersion: 2
 Bundle-Name: Wikidata Identifier
 Bundle-SymbolicName: org.eclipse.chemclipse.xxd.identifier.supplier.wikidata;singleton:=true
