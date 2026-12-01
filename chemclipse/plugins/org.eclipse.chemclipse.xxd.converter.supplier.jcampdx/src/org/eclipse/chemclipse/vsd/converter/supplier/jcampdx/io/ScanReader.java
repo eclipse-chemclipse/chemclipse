@@ -19,7 +19,9 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.Set;
 
 import org.apache.commons.math3.util.Precision;
@@ -48,7 +50,6 @@ public class ScanReader {
 	private static final String YFACTOR = "##YFACTOR=";
 	private static final String NPOINTS = "##NPOINTS=";
 	private static final String FIRSTY = "##FIRSTY=";
-	private static final String MAXY = "##MAXY=";
 	private static final String XYDATA = "##XYDATA=";
 
 	public IVendorSpectrumVSD read(File file) throws IOException {
@@ -56,9 +57,10 @@ public class ScanReader {
 		IVendorSpectrumVSD vendorScan = new VendorSpectrumVSD();
 		Set<ISignalVSD> signals = vendorScan.getScanVSD().getProcessedSignals();
 
+		List<double[]> points = new ArrayList<>();
+
 		double firstX = 0;
 		double firstY = 0;
-		double maxY = Double.NaN;
 		double lastX = 0;
 		double deltaX = 0;
 		double xFactor = 1;
@@ -96,9 +98,6 @@ public class ScanReader {
 				if(line.startsWith(FIRSTY)) {
 					firstY = Double.parseDouble(line.replace(FIRSTY, "").trim());
 				}
-				if(line.startsWith(MAXY)) {
-					maxY = Double.parseDouble(line.replace(MAXY, "").trim());
-				}
 				if(line.startsWith(LASTX)) {
 					lastX = Double.parseDouble(line.replace(LASTX, "").trim());
 				}
@@ -111,17 +110,20 @@ public class ScanReader {
 				if(line.startsWith(YFACTOR)) {
 					yFactor = Double.parseDouble(line.replace(YFACTOR, "").trim());
 				}
+				/*
+				 * Units are case insensitive, e.g. Mattson and GALAXY write "Absorbance" and "Transmittance".
+				 */
 				if(line.startsWith(XUNITS)) {
 					String xUnit = line.replace(XUNITS, "").trim();
-					if(!(xUnit.equals("1/CM") || xUnit.equals("WAVENUMBERS"))) {
+					if(!(xUnit.equalsIgnoreCase("1/CM") || xUnit.equalsIgnoreCase("WAVENUMBERS"))) {
 						throw new UnsupportedDataTypeException("Unsupported X unit: " + xUnit);
 					}
 				}
 				if(line.startsWith(YUNITS)) {
 					String yUnit = line.replace(YUNITS, "").trim();
-					if(yUnit.equals("TRANSMITTANCE")) {
+					if(yUnit.equalsIgnoreCase("TRANSMITTANCE")) {
 						transmission = true;
-					} else if(yUnit.equals("ABSORBANCE")) {
+					} else if(yUnit.equalsIgnoreCase("ABSORBANCE")) {
 						transmission = false;
 					} else {
 						throw new UnsupportedDataTypeException("Unsupported Y unit: " + yUnit);
@@ -133,6 +135,11 @@ public class ScanReader {
 					}
 					if(deltaX == 0) {
 						deltaX = nPoints > 1 ? (lastX - firstX) / (nPoints - 1) : (firstX > lastX ? -xFactor : xFactor);
+					} else if(firstX != lastX) {
+						/*
+						 * The direction follows FIRSTX and LASTX, some writers give DELTAX unsigned (e.g. Perkin-Elmer 280).
+						 */
+						deltaX = Math.copySign(deltaX, lastX - firstX);
 					}
 					decoder = new XYDataDecoder(xFactor, yFactor, deltaX);
 					xyData = true;
@@ -142,23 +149,27 @@ public class ScanReader {
 					continue;
 				}
 				final double expectedFirstY = firstY;
-				final boolean transmittance = transmission;
-				/*
-				 * TRANSMITTANCE is either a fraction (e.g. Lab Calc) or in percent (e.g. Bruker).
-				 * The model holds it in percent, so a fraction, recognised by MAXY, gets scaled.
-				 * A fraction may slightly exceed 1 (e.g. Perkin-Elmer), a percentage never stays below 2.
-				 */
-				final double transmittanceScale = maxY < 2 ? 100 : 1;
 				decoder.decode(line, (wavenumber, y) -> {
-					if(signals.isEmpty() && !Precision.equalsWithRelativeTolerance(expectedFirstY, y, 0.1)) {
+					if(points.isEmpty() && !Precision.equalsWithRelativeTolerance(expectedFirstY, y, 0.1)) {
 						logger.warn("Expected first Y to be " + expectedFirstY + " but calculated " + y);
 					}
-					if(transmittance) {
-						signals.add(SignalInfrared.fromTransmittance(wavenumber, y * transmittanceScale));
-					} else {
-						signals.add(new SignalInfrared(wavenumber, y));
-					}
+					points.add(new double[]{wavenumber, y});
 				});
+			}
+		}
+		/*
+		 * TRANSMITTANCE is either a fraction (e.g. Lab Calc) or in percent (e.g. Bruker).
+		 * The model holds it in percent, so a fraction gets scaled. It is recognised by the data,
+		 * because MAXY may disagree with it (e.g. Bio-Rad gives MAXY in percent with fractional data).
+		 * A fraction may slightly exceed 1 (e.g. Perkin-Elmer), a percentage never stays below 2.
+		 */
+		double maxY = points.stream().mapToDouble(point -> point[1]).max().orElse(Double.NaN);
+		double transmittanceScale = maxY < 2 ? 100 : 1;
+		for(double[] point : points) {
+			if(transmission) {
+				signals.add(SignalInfrared.fromTransmittance(point[0], point[1] * transmittanceScale));
+			} else {
+				signals.add(new SignalInfrared(point[0], point[1]));
 			}
 		}
 		if(nPoints > 0 && signals.size() != nPoints) {
