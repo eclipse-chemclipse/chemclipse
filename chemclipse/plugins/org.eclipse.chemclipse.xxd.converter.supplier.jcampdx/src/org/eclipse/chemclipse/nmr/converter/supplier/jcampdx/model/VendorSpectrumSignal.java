@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025 Lablicate GmbH.
+ * Copyright (c) 2025, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -20,11 +20,18 @@ public class VendorSpectrumSignal implements ISpectrumSignal {
 
 	private double frequency;
 	private double real;
+	private double imaginary;
 
 	public VendorSpectrumSignal(double frequency, double real) {
 
+		this(frequency, real, 0);
+	}
+
+	public VendorSpectrumSignal(double frequency, double real, double imaginary) {
+
 		this.frequency = frequency;
 		this.real = real;
+		this.imaginary = imaginary;
 	}
 
 	@Override
@@ -42,6 +49,6 @@ public class VendorSpectrumSignal implements ISpectrumSignal {
 	@Override
 	public Number getDispersiveIntensity() {
 
-		return BigDecimal.ZERO;
+		return imaginary;
 	}
 }
