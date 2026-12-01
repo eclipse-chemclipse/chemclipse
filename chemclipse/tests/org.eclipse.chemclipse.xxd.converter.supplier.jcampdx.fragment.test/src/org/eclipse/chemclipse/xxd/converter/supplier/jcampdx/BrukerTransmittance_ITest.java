@@ -15,8 +15,10 @@ package org.eclipse.chemclipse.xxd.converter.supplier.jcampdx;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
+import java.util.Comparator;
 import java.util.TreeSet;
 
 import org.eclipse.chemclipse.processing.core.IProcessingInfo;
@@ -26,7 +28,6 @@ import org.eclipse.chemclipse.vsd.model.core.ISignalVSD;
 import org.eclipse.chemclipse.vsd.model.core.ISpectrumVSD;
 import org.eclipse.core.runtime.NullProgressMonitor;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.TestInstance.Lifecycle;
@@ -73,6 +74,8 @@ public class BrukerTransmittance_ITest {
 		ISignalInfrared signal = assertInstanceOf(ISignalInfrared.class, signals.last());
 		assertEquals(4000.655017, signal.getWavenumber(), X_TOLERANCE);
 		assertEquals(91.06659889, signal.getTransmittance(), Y_TOLERANCE);
+		// Same spectrum as BRUKER2.JCM, whose FIRSTY is the absorbance.
+		assertEquals(4.064083099E-2, signal.getAbsorbance(), 1E-4);
 	}
 
 	@Test
@@ -90,10 +93,19 @@ public class BrukerTransmittance_ITest {
 	}
 
 	@Test
-	@Disabled("SignalInfrared treats a transmittance <= 0 as missing, so the negative minimum can't be represented.")
 	public void testMinimum() {
 
 		double minimum = signals.stream().mapToDouble(ISignalVSD::getY).min().orElseThrow();
 		assertEquals(-2.87246704E-1, minimum, Y_TOLERANCE);
+	}
+
+	@Test
+	public void testNegativeTransmittance() {
+
+		ISignalVSD minimum = signals.stream().min(Comparator.comparingDouble(ISignalVSD::getY)).orElseThrow();
+		ISignalInfrared signal = assertInstanceOf(ISignalInfrared.class, minimum);
+		assertTrue(signal.isTransmittance());
+		assertEquals(signal.getY(), signal.getTransmittance());
+		assertTrue(Double.isNaN(signal.getAbsorbance()));
 	}
 }

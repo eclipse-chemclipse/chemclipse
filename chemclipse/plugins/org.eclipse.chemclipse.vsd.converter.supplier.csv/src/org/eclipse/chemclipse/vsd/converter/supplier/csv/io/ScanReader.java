@@ -41,7 +41,7 @@ public class ScanReader {
 					try {
 						double wavelength = Double.parseDouble(values[0].trim());
 						double absorbance = Double.parseDouble(values[1].trim());
-						vendorScan.getScanVSD().getProcessedSignals().add(new SignalInfrared(wavelength, absorbance, 0));
+						vendorScan.getScanVSD().getProcessedSignals().add(new SignalInfrared(wavelength, absorbance));
 					} catch(NumberFormatException e) {
 
 					}

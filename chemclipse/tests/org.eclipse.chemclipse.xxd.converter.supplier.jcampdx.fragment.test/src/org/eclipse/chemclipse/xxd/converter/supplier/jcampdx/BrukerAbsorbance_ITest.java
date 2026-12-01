@@ -72,6 +72,8 @@ public class BrukerAbsorbance_ITest {
 		ISignalInfrared signal = assertInstanceOf(ISignalInfrared.class, signals.last());
 		assertEquals(4000.655017, signal.getWavenumber(), X_TOLERANCE);
 		assertEquals(4.064083099E-2, signal.getAbsorbance(), Y_TOLERANCE);
+		// Same spectrum as BRUKER1.JCM, whose FIRSTY is the transmittance in percent.
+		assertEquals(91.06659889, signal.getTransmittance(), 0.1);
 	}
 
 	@Test

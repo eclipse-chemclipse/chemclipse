@@ -210,7 +210,11 @@ public class ChromatogramFilterReshape extends AbstractChromatogramFilter {
 				copyVSD.setRetentionTime(scan.getRetentionTime());
 				for(ISignalVSD signalVSD : scanVSD.getProcessedSignals()) {
 					if(signalVSD instanceof ISignalInfrared signalInfrared) {
-						copyVSD.getProcessedSignals().add(new SignalInfrared(signalInfrared.getWavenumber(), signalInfrared.getAbsorbance()));
+						if(signalInfrared.isTransmittance()) {
+							copyVSD.getProcessedSignals().add(SignalInfrared.fromTransmittance(signalInfrared.getWavenumber(), signalInfrared.getTransmittance()));
+						} else {
+							copyVSD.getProcessedSignals().add(new SignalInfrared(signalInfrared.getWavenumber(), signalInfrared.getAbsorbance()));
+						}
 					} else if(signalVSD instanceof ISignalRaman signalRaman) {
 						copyVSD.getProcessedSignals().add(new SignalRaman(signalRaman.getWavenumber(), signalRaman.getScattering()));
 					}
