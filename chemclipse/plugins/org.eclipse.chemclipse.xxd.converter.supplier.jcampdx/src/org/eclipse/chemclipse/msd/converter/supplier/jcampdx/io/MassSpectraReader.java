@@ -9,6 +9,7 @@
  *
  * Contributors:
  * Philip Wenig - initial API and implementation
+ * Matthias Mailänder - read NTUPLES pages
  *******************************************************************************/
 package org.eclipse.chemclipse.msd.converter.supplier.jcampdx.io;
 
@@ -67,6 +68,16 @@ public class MassSpectraReader extends AbstractMassSpectraReader {
 	private static final String XYDATA_MARKER_NOMINAL = "##XYDATA=(X Y)";
 	private static final String PEAK_TABLE_MARKER_TYPE1 = "##PEAK TABLE=(XY..XY)";
 	private static final String PEAK_TABLE_MARKER_TYPE2 = "##PEAK TABLE= (XY..XY)";
+	/*
+	 * NTUPLES, one page per mass spectrum, the time is given in seconds
+	 * ##PAGE= T= 272
+	 * ##NPOINTS= 18
+	 * ##DATA TABLE= (XY..XY), PEAKS
+	 * 50, 2.52; 51, 9.32; 52, 7.42
+	 */
+	private static final String PAGE_MARKER = "##PAGE=";
+	private static final String PAGE_TIME = "T=";
+	private static final String DATA_TABLE_MARKER = "##DATA TABLE= (XY..XY)";
 
 	private static final Pattern ION_PATTERN = Pattern.compile("(\\d+\\.?\\d{0,5})(.*?)(\\d+\\.?\\d{0,5})");
 
@@ -93,6 +104,7 @@ public class MassSpectraReader extends AbstractMassSpectraReader {
 			String line;
 			boolean readIons = false;
 			Set<String> synonyms = null;
+			String name = null;
 			IVendorLibraryMassSpectrum massSpectrum = null;
 			/*
 			 * Parse each line
@@ -122,7 +134,6 @@ public class MassSpectraReader extends AbstractMassSpectraReader {
 					/*
 					 * Try to get the identification.
 					 */
-					String name;
 					if(isNameMarkerAvailable) {
 						if(line.startsWith(NAME_MARKER)) {
 							name = line.replace(NAME_MARKER, "").trim();
@@ -142,16 +153,24 @@ public class MassSpectraReader extends AbstractMassSpectraReader {
 					/*
 					 * Create a new scan.
 					 */
-					massSpectrum = new VendorLibraryMassSpectrum();
-					ILibraryInformation libraryInformation = new LibraryInformation();
-					libraryInformation.setName(name);
-					libraryInformation.setComments("JCAMP-DX");
-					massSpectrum.setLibraryInformation(libraryInformation);
-
+					massSpectrum = createMassSpectrum(name);
 					readIons = false;
 					/*
 					 * Read the next line.
 					 */
+					continue;
+				}
+				/*
+				 * Each page of an NTUPLES block is a mass spectrum of its own
+				 * and carries its retention time.
+				 */
+				if(massSpectrum != null && line.startsWith(PAGE_MARKER)) {
+					if(!massSpectrum.getIons().isEmpty()) {
+						massSpectra.addMassSpectrum(massSpectrum);
+					}
+					massSpectrum = createMassSpectrum(name);
+					massSpectrum.setRetentionTime(getRetentionTime(line));
+					readIons = false;
 					continue;
 				}
 				/*
@@ -183,8 +202,8 @@ public class MassSpectraReader extends AbstractMassSpectraReader {
 						String formula = line.replace(FORMULA, "").trim();
 						massSpectrum.getLibraryInformation().setFormula(formula);
 					} else if(line.startsWith(CAS_NAME)) {
-						String name = line.replace(CAS_NAME, "").trim();
-						extractNameAndReferenceIdentifier(massSpectrum, name, referenceIdentifierMarker, referenceIdentifierPrefix);
+						String casName = line.replace(CAS_NAME, "").trim();
+						extractNameAndReferenceIdentifier(massSpectrum, casName, referenceIdentifierMarker, referenceIdentifierPrefix);
 					} else if(line.startsWith(CAS)) {
 						String casNumber = line.replace(CAS, "").trim();
 						massSpectrum.getLibraryInformation().setCasNumber(casNumber);
@@ -235,9 +254,19 @@ public class MassSpectraReader extends AbstractMassSpectraReader {
 		return massSpectra;
 	}
 
+	private IVendorLibraryMassSpectrum createMassSpectrum(String name) {
+
+		IVendorLibraryMassSpectrum massSpectrum = new VendorLibraryMassSpectrum();
+		ILibraryInformation libraryInformation = new LibraryInformation();
+		libraryInformation.setName(name);
+		libraryInformation.setComments("JCAMP-DX");
+		massSpectrum.setLibraryInformation(libraryInformation);
+		return massSpectrum;
+	}
+
 	private boolean isReadIons(String line) {
 
-		return (line.startsWith(XYDATA_MARKER_SPACE_TYPE1) || line.startsWith(XYDATA_MARKER_SPACE_TYPE2) || line.startsWith(XYDATA_MARKER_SHORT) || line.startsWith(XYDATA_MARKER_NOMINAL) || line.startsWith(PEAK_TABLE_MARKER_TYPE1) || line.startsWith(PEAK_TABLE_MARKER_TYPE2));
+		return (line.startsWith(XYDATA_MARKER_SPACE_TYPE1) || line.startsWith(XYDATA_MARKER_SPACE_TYPE2) || line.startsWith(XYDATA_MARKER_SHORT) || line.startsWith(XYDATA_MARKER_NOMINAL) || line.startsWith(PEAK_TABLE_MARKER_TYPE1) || line.startsWith(PEAK_TABLE_MARKER_TYPE2) || line.startsWith(DATA_TABLE_MARKER));
 	}
 
 	private boolean addNewMassSpectrum(String line, boolean isNameMarkerAvailable) {
@@ -269,6 +298,12 @@ public class MassSpectraReader extends AbstractMassSpectraReader {
 			} else if(line.startsWith(TIME_MARKER)) {
 				String value = line.replace(TIME_MARKER, "").trim();
 				retentionTime = (int)(Double.parseDouble(value) * IChromatogramOverview.MINUTE_CORRELATION_FACTOR);
+			} else if(line.startsWith(PAGE_MARKER)) {
+				String value = line.replace(PAGE_MARKER, "").trim();
+				if(value.startsWith(PAGE_TIME)) {
+					value = value.substring(PAGE_TIME.length()).trim();
+					retentionTime = (int)(Double.parseDouble(value) * 1000.0d);
+				}
 			}
 		} catch(NumberFormatException e) {
 			logger.warn(e);
