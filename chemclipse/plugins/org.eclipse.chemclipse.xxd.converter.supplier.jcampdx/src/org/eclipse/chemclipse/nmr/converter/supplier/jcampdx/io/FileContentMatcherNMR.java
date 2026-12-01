@@ -27,7 +27,7 @@ public class FileContentMatcherNMR extends AbstractFileContentMatcher {
 		try (BufferedReader bufferedReader = new BufferedReader(new FileReader(file))) {
 			for(int i = 0; i < 10; i++) {
 				String line = bufferedReader.readLine().trim();
-				if(line.startsWith("##DATA TYPE") && line.contains("NMR Spectrum")) {
+				if(line.startsWith("##DATA TYPE") && line.toUpperCase().contains("NMR SPECTRUM")) {
 					return true;
 				}
 			}
