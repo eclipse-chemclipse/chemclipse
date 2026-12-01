@@ -13,6 +13,7 @@
 package org.eclipse.chemclipse.xxd.converter.supplier.jcampdx;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -21,6 +22,7 @@ import java.io.File;
 import org.eclipse.chemclipse.model.identifier.ILibraryInformation;
 import org.eclipse.chemclipse.msd.converter.database.DatabaseConverter;
 import org.eclipse.chemclipse.msd.converter.supplier.jcampdx.io.FileContentMatcherLibrary;
+import org.eclipse.chemclipse.msd.converter.supplier.jcampdx.io.MagicNumberMatcherChromatogram;
 import org.eclipse.chemclipse.msd.converter.supplier.jcampdx.io.MagicNumberMatcherLibrary;
 import org.eclipse.chemclipse.msd.model.core.ILibraryMassSpectrum;
 import org.eclipse.chemclipse.msd.model.core.IMassSpectra;
@@ -54,6 +56,7 @@ public class IsasMS1_ITest {
 
 		assertTrue(new MagicNumberMatcherLibrary().checkFileFormat(file));
 		assertTrue(new FileContentMatcherLibrary().checkFileFormat(file));
+		assertFalse(new MagicNumberMatcherChromatogram().checkFileFormat(file));
 	}
 
 	@Test

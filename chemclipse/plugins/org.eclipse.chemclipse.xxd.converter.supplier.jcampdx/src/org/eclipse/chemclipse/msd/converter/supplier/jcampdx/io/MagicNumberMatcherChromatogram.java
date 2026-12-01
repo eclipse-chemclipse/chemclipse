@@ -13,17 +13,11 @@
  *******************************************************************************/
 package org.eclipse.chemclipse.msd.converter.supplier.jcampdx.io;
 
-import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
 
 import org.eclipse.chemclipse.converter.core.AbstractMagicNumberMatcher;
 
 public class MagicNumberMatcherChromatogram extends AbstractMagicNumberMatcher {
-
-	private static final String DATA_TYPE = "##DATA TYPE";
-	private static final String MASS_SPECTRUM = "MASS SPECTRUM";
 
 	@Override
 	public boolean checkFileFormat(File file) {
@@ -33,23 +27,9 @@ public class MagicNumberMatcherChromatogram extends AbstractMagicNumberMatcher {
 		}
 		/*
 		 * *.dx is shared with FT-IR, UV-Vis and NMR, so the data type decides.
+		 * A run of mass spectra is stored as NTUPLES with one page per scan.
+		 * A single peak table or a continuous (profile) mass spectrum is no chromatogram.
 		 */
-		return checkFileExtension(file, ".dx") && isMassSpectrum(file);
-	}
-
-	private boolean isMassSpectrum(File file) {
-
-		try (BufferedReader bufferedReader = new BufferedReader(new FileReader(file))) {
-			String line;
-			for(int i = 0; i < 10 && (line = bufferedReader.readLine()) != null; i++) {
-				line = line.trim();
-				if(line.startsWith(DATA_TYPE)) {
-					return line.toUpperCase().contains(MASS_SPECTRUM);
-				}
-			}
-		} catch(IOException e) {
-			return false;
-		}
-		return false;
+		return checkFileExtension(file, ".dx") && HeaderSupport.hasValue(file, HeaderSupport.DATA_TYPE, HeaderSupport.MASS_SPECTRUM) && HeaderSupport.hasValue(file, HeaderSupport.DATA_CLASS, HeaderSupport.NTUPLES);
 	}
 }
