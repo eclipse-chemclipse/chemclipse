@@ -24,6 +24,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.apache.commons.math3.util.Precision;
 import org.eclipse.chemclipse.csd.converter.io.AbstractChromatogramCSDReader;
@@ -33,6 +35,12 @@ import org.eclipse.chemclipse.csd.converter.supplier.jcampdx.model.VendorScan;
 import org.eclipse.chemclipse.csd.model.core.IChromatogramCSD;
 import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.model.core.IChromatogramOverview;
+import org.eclipse.chemclipse.model.core.IScan;
+import org.eclipse.chemclipse.model.exceptions.ReferenceMustNotBeNullException;
+import org.eclipse.chemclipse.model.identifier.ComparisonResult;
+import org.eclipse.chemclipse.model.identifier.ILibraryInformation;
+import org.eclipse.chemclipse.model.identifier.LibraryInformation;
+import org.eclipse.chemclipse.model.implementation.IdentificationTarget;
 import org.eclipse.chemclipse.xxd.converter.supplier.jcampdx.io.XYDataDecoder;
 import org.eclipse.core.runtime.IProgressMonitor;
 
@@ -68,6 +76,14 @@ public class ChromatogramReaderIMS extends AbstractChromatogramCSDReader {
 	private static final String XYDATA = "XYDATA";
 	private static final String END = "END";
 	private static final String XY_TABLE = "(X++(Y..Y))";
+	private static final String PEAK_ASSIGNMENT = "PEAK ASSIGNMENT";
+	private static final String IDENTIFIER = "JCAMP-DX Peak Assignment";
+	/*
+	 * (X, Y, [W,] <A>) with optional parentheses, the assignment may span several lines.
+	 */
+	private static final Pattern ASSIGNMENT = Pattern.compile("\\(?\\s*([^,<()]+),\\s*([^,<()]+),(?:\\s*([^,<()]+),)?\\s*<([^>]*)>\\s*\\)?");
+	private static final Pattern MOLECULE_FILE = Pattern.compile("load\\s+\"([^\"]+)\"", Pattern.CASE_INSENSITIVE);
+	private static final String NO_DATA = "no data";
 
 	private record Point(double x, double y) {
 	}
@@ -194,6 +210,9 @@ public class ChromatogramReaderIMS extends AbstractChromatogramCSDReader {
 			int retentionTime = (int)Math.round(point.x() * microseconds);
 			chromatogram.addScan(new VendorScan(retentionTime, (float)point.y()));
 		}
+		if(labels.containsKey(PEAK_ASSIGNMENT)) {
+			addPeakAssignments(chromatogram, labels.get(PEAK_ASSIGNMENT), microseconds);
+		}
 		/*
 		 * ChromatogramSupport.calculateScanIntervalAndDelay rounds to steps of 10 ms, far too coarse here.
 		 */
@@ -202,6 +221,77 @@ public class ChromatogramReaderIMS extends AbstractChromatogramCSDReader {
 		chromatogram.setFile(file);
 		chromatogram.setConverterId(CONVERTER_ID);
 		return chromatogram;
+	}
+
+	/**
+	 * Adds each ##PEAK ASSIGNMENT as identification target to the strongest scan within the peak width around its drift time.
+	 * The scan is chosen by the absolute signal, as some files record the ion current with an inverted sign.
+	 * The names are taken as stated: in imsdemo.dx they contradict the ##.REDUCED MOBILITY values,
+	 * which place acetone (1.73) before pentane (1.44), while the assignment lists pentane first.
+	 */
+	private static void addPeakAssignments(IVendorChromatogram chromatogram, String peakAssignment, double microseconds) {
+
+		String table = peakAssignment.replace('\n', ' ');
+		if(table.startsWith("(XYWA)") || table.startsWith("(XYA)")) {
+			table = table.substring(table.indexOf(')') + 1);
+		} else {
+			logger.warn("Unsupported peak assignment table: " + peakAssignment);
+			return;
+		}
+		Matcher matcher = ASSIGNMENT.matcher(table);
+		while(matcher.find()) {
+			String name = getAssignedName(matcher.group(4));
+			if(name.isEmpty() || name.equalsIgnoreCase(NO_DATA)) {
+				continue;
+			}
+			try {
+				double driftTime = Double.parseDouble(matcher.group(1).replaceAll("\\s", "")) * microseconds;
+				double width = matcher.group(3) != null ? Double.parseDouble(matcher.group(3).replaceAll("\\s", "")) * microseconds : 0;
+				IScan scan = getStrongestScan(chromatogram, driftTime, width);
+				if(scan == null) {
+					logger.warn("No scan found for the peak assignment " + name + " at " + matcher.group(1));
+					continue;
+				}
+				ILibraryInformation libraryInformation = new LibraryInformation();
+				libraryInformation.setName(name);
+				scan.getTargets().add(new IdentificationTarget(libraryInformation, ComparisonResult.COMPARISON_RESULT_BEST_MATCH, IDENTIFIER));
+			} catch(NumberFormatException | ReferenceMustNotBeNullException e) {
+				logger.warn(e);
+			}
+		}
+	}
+
+	/**
+	 * @return the molecule of a CHIME script (load "pentane.mol"; ...) or else the assignment text
+	 */
+	private static String getAssignedName(String assignment) {
+
+		Matcher matcher = MOLECULE_FILE.matcher(assignment);
+		if(matcher.find()) {
+			String fileName = matcher.group(1).trim();
+			int extension = fileName.lastIndexOf('.');
+			return extension > 0 ? fileName.substring(0, extension) : fileName;
+		}
+		return assignment.trim();
+	}
+
+	/**
+	 * @return the scan with the largest absolute signal within the window, or the nearest scan for a window of zero width
+	 */
+	private static IScan getStrongestScan(IVendorChromatogram chromatogram, double driftTime, double width) {
+
+		IScan result = null;
+		for(IScan scan : chromatogram.getScans()) {
+			double distance = Math.abs(scan.getRetentionTime() - driftTime);
+			if(width > 0) {
+				if(distance <= width / 2 && (result == null || Math.abs(scan.getTotalSignal()) > Math.abs(result.getTotalSignal()))) {
+					result = scan;
+				}
+			} else if(result == null || distance < Math.abs(result.getRetentionTime() - driftTime)) {
+				result = scan;
+			}
+		}
+		return result;
 	}
 
 	/**
