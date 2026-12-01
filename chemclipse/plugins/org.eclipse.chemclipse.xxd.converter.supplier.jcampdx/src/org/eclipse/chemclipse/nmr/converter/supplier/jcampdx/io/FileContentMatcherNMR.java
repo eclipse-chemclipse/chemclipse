@@ -25,10 +25,12 @@ public class FileContentMatcherNMR extends AbstractFileContentMatcher {
 	public boolean checkFileFormat(File file) {
 
 		try (BufferedReader bufferedReader = new BufferedReader(new FileReader(file))) {
-			for(int i = 0; i < 10; i++) {
-				String line = bufferedReader.readLine().trim();
-				if(line.startsWith("##DATA TYPE") && line.toUpperCase().contains("NMR SPECTRUM")) {
-					return true;
+			String line;
+			for(int i = 0; i < 10 && (line = bufferedReader.readLine()) != null; i++) {
+				line = line.trim();
+				if(line.startsWith("##DATA TYPE")) {
+					String dataType = line.toUpperCase();
+					return dataType.contains("NMR SPECTRUM") || dataType.contains("NMR FID");
 				}
 			}
 		} catch(IOException e) {

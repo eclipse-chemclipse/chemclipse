@@ -24,6 +24,8 @@ import java.util.regex.Pattern;
 import org.apache.commons.math3.util.Precision;
 import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.model.core.IComplexSignalMeasurement;
+import org.eclipse.chemclipse.nmr.converter.supplier.jcampdx.model.VendorFIDMeasurement;
+import org.eclipse.chemclipse.nmr.converter.supplier.jcampdx.model.VendorFIDSignal;
 import org.eclipse.chemclipse.nmr.converter.supplier.jcampdx.model.VendorSpectrumMeasurement;
 import org.eclipse.chemclipse.nmr.converter.supplier.jcampdx.model.VendorSpectrumSignal;
 import org.eclipse.chemclipse.xxd.converter.supplier.jcampdx.io.XYDataDecoder;
@@ -48,6 +50,7 @@ public class ScanReaderNMR {
 	private static final String NPOINTS = "##NPOINTS=";
 	private static final String FIRSTY = "##FIRSTY=";
 	private static final String XYDATA = "##XYDATA=";
+	private static final String OBSERVE_FREQUENCY = "##.OBSERVE FREQUENCY=";
 	/*
 	 * NTUPLES (JCAMP-DX 5.x), one column per symbol, e.g. a complex spectrum
 	 * with the real and the imaginary part on separate pages:
@@ -70,6 +73,7 @@ public class ScanReaderNMR {
 	private static final String SYMBOL_IMAGINARY = "I";
 
 	private static final String HZ = "HZ";
+	private static final String SECONDS = "SECONDS";
 	private static final String ARBITRARY_UNITS = "ARBITRARY UNITS";
 
 	private record Point(double x, double y) {
@@ -126,6 +130,8 @@ public class ScanReaderNMR {
 		double xFactor = 1;
 		double yFactor = 1;
 		int nPoints = 0;
+		double observeFrequency = 0;
+		boolean timeDomain = false;
 
 		String[] symbols = new String[0];
 		String[] units = new String[0];
@@ -172,8 +178,17 @@ public class ScanReaderNMR {
 				if(line.startsWith(YFACTOR)) {
 					yFactor = Double.parseDouble(line.replace(YFACTOR, "").trim());
 				}
+				if(line.startsWith(OBSERVE_FREQUENCY)) {
+					/*
+					 * Can be left empty, e.g. "##.OBSERVE FREQUENCY= $$ unknown"
+					 */
+					String value = line.replace(OBSERVE_FREQUENCY, "").trim();
+					if(!value.isEmpty()) {
+						observeFrequency = Double.parseDouble(value);
+					}
+				}
 				if(line.startsWith(XUNITS)) {
-					checkXUnit(line.replace(XUNITS, "").trim());
+					timeDomain = isTimeDomain(line.replace(XUNITS, "").trim());
 				}
 				if(line.startsWith(YUNITS)) {
 					checkYUnit(line.replace(YUNITS, "").trim());
@@ -217,7 +232,7 @@ public class ScanReaderNMR {
 					int yColumn = column(symbols, symbol);
 					String xUnit = value(units, xColumn);
 					if(!xUnit.isEmpty()) {
-						checkXUnit(xUnit);
+						timeDomain = isTimeDomain(xUnit);
 					}
 					String yUnit = value(units, yColumn);
 					if(!yUnit.isEmpty()) {
@@ -244,9 +259,8 @@ public class ScanReaderNMR {
 				table.decode(line);
 			}
 		}
-		VendorSpectrumMeasurement measurement = new VendorSpectrumMeasurement();
 		if(real == null) {
-			return measurement;
+			return new VendorSpectrumMeasurement();
 		}
 		real.validate();
 		if(imaginary != null) {
@@ -255,19 +269,43 @@ public class ScanReaderNMR {
 				logger.warn("Got " + real.points.size() + " real but " + imaginary.points.size() + " imaginary points.");
 			}
 		}
+		if(timeDomain) {
+			if(observeFrequency == 0) {
+				logger.warn("Missing " + OBSERVE_FREQUENCY + " of the FID.");
+			}
+			/*
+			 * The spectral width is the reciprocal of the dwell time.
+			 */
+			VendorFIDMeasurement measurement = new VendorFIDMeasurement(1 / Math.abs(real.deltaX), observeFrequency);
+			for(int i = 0; i < real.points.size(); i++) {
+				Point point = real.points.get(i);
+				measurement.addSignal(new VendorFIDSignal(point.x(), point.y(), imaginaryY(imaginary, i)));
+			}
+			return measurement;
+		}
+		VendorSpectrumMeasurement measurement = new VendorSpectrumMeasurement();
 		for(int i = 0; i < real.points.size(); i++) {
 			Point point = real.points.get(i);
-			double imaginaryY = imaginary != null && i < imaginary.points.size() ? imaginary.points.get(i).y() : 0;
-			measurement.addSignal(new VendorSpectrumSignal(point.x(), point.y(), imaginaryY));
+			measurement.addSignal(new VendorSpectrumSignal(point.x(), point.y(), imaginaryY(imaginary, i)));
 		}
 		return measurement;
 	}
 
-	private static void checkXUnit(String xUnit) throws UnsupportedDataTypeException {
+	private static double imaginaryY(DataTable imaginary, int index) {
 
-		if(!xUnit.equals(HZ)) {
-			throw new UnsupportedDataTypeException("Unsupported X unit: " + xUnit);
-		}
+		return imaginary != null && index < imaginary.points.size() ? imaginary.points.get(index).y() : 0;
+	}
+
+	/**
+	 * A spectrum is given in Hz, a free induction decay in seconds.
+	 */
+	private static boolean isTimeDomain(String xUnit) throws UnsupportedDataTypeException {
+
+		return switch(xUnit) {
+			case HZ -> false;
+			case SECONDS -> true;
+			default -> throw new UnsupportedDataTypeException("Unsupported X unit: " + xUnit);
+		};
 	}
 
 	private static void checkYUnit(String yUnit) throws UnsupportedDataTypeException {
