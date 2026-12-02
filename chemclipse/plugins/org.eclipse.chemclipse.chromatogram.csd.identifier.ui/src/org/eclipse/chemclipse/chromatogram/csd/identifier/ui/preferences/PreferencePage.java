@@ -12,7 +12,6 @@
  *******************************************************************************/
 package org.eclipse.chemclipse.chromatogram.csd.identifier.ui.preferences;
 
-import org.eclipse.chemclipse.chromatogram.csd.identifier.ui.Activator;
 import org.eclipse.chemclipse.chromatogram.csd.identifier.ui.l10n.Messages;
 import org.eclipse.jface.preference.FieldEditorPreferencePage;
 import org.eclipse.ui.IWorkbench;
@@ -23,7 +22,6 @@ public class PreferencePage extends FieldEditorPreferencePage implements IWorkbe
 	public PreferencePage() {
 
 		super(GRID);
-		setPreferenceStore(Activator.getDefault().getPreferenceStore());
 		setTitle(Messages.csdIdentifierPreferences);
 	}
 
