@@ -14,12 +14,17 @@
       <page
             class="org.eclipse.chemclipse.rcp.app.ui.preferences.PreferencePage"
             id="org.eclipse.chemclipse.rcp.app.ui.preferences.preferencePage"
-            name="Chromatography/Spectrometry">
+            name="Chromatography">
       </page>
       <page
             class="org.eclipse.chemclipse.rcp.app.ui.preferences.PreferencePage"
             id="org.eclipse.chemclipse.rcp.app.ui.preferences.preferencePageMolecularBiology"
             name="Molecular Biology">
+      </page>
+      <page
+            class="org.eclipse.chemclipse.rcp.app.ui.preferences.PreferencePage"
+            id="org.eclipse.chemclipse.rcp.app.ui.preferences.preferencePageSpectrometry"
+            name="Spectrometry">
       </page>
       <page
             class="org.eclipse.chemclipse.rcp.app.ui.preferences.PreferencePage"

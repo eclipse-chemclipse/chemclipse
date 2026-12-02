@@ -4,7 +4,7 @@
    <extension
          point="org.eclipse.ui.preferencePages">
       <page
-            category="org.eclipse.chemclipse.rcp.app.ui.preferences.settingsPreferencePage"
+            category="org.eclipse.chemclipse.rcp.app.ui.preferences.preferencePageSpectrometry"
             class="org.eclipse.chemclipse.msd.swt.ui.preferences.PreferencePage"
             id="org.eclipse.chemclipse.msd.swt.ui.preferences.preferencePage"
             name="Mass Spectrum View">
