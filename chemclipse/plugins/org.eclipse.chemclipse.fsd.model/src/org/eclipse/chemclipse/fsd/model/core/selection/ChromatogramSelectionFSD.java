@@ -127,7 +127,7 @@ public class ChromatogramSelectionFSD extends AbstractChromatogramSelection impl
 	public void setSelectedScan(IScanFSD selectedScan, boolean update) {
 
 		if(selectedScan != null) {
-			setSelectedScan(selectedScan);
+			super.setSelectedScan(selectedScan, false);
 			/*
 			 * Fire update change if necessary.
 			 */
