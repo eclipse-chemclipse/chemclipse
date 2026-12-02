@@ -22,10 +22,10 @@ import org.eclipse.chemclipse.chromatogram.wsd.identifier.supplier.blastn.downlo
 import org.eclipse.chemclipse.chromatogram.wsd.identifier.supplier.blastn.download.BlastDatabaseDownloader;
 import org.eclipse.chemclipse.chromatogram.wsd.identifier.supplier.blastn.download.Mirror;
 import org.eclipse.chemclipse.chromatogram.wsd.identifier.supplier.blastn.preferences.PreferenceSupplier;
-import org.eclipse.chemclipse.chromatogram.wsd.identifier.supplier.blastn.ui.Activator;
 import org.eclipse.chemclipse.chromatogram.wsd.identifier.supplier.blastn.ui.dialogs.BlastDatabaseDialog;
 import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.support.text.ILabel;
+import org.eclipse.chemclipse.support.ui.preferences.PreferenceStores;
 import org.eclipse.chemclipse.support.ui.preferences.fieldeditors.ButtonFieldEditor;
 import org.eclipse.chemclipse.support.ui.preferences.fieldeditors.LabelFieldEditor;
 import org.eclipse.chemclipse.support.ui.preferences.fieldeditors.SpacerFieldEditor;
@@ -54,7 +54,7 @@ public class PreferencePage extends FieldEditorPreferencePage implements IWorkbe
 	public PreferencePage() {
 
 		super(GRID);
-		setPreferenceStore(Activator.getDefault().getPreferenceStore());
+		setPreferenceStore(PreferenceStores.create(PreferenceSupplier.INSTANCE()));
 		setTitle(TITLE);
 		setDescription("Basic Local Alignment Search Tool");
 	}

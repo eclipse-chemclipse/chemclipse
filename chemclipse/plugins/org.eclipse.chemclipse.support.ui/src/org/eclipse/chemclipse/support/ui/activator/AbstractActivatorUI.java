@@ -17,6 +17,7 @@ import java.util.Map;
 
 import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.support.preferences.IPreferenceSupplier;
+import org.eclipse.chemclipse.support.ui.preferences.PreferenceStores;
 import org.eclipse.core.runtime.FileLocator;
 import org.eclipse.core.runtime.IPath;
 import org.eclipse.core.runtime.Path;
@@ -31,7 +32,6 @@ import org.eclipse.jface.resource.ImageDescriptor;
 import org.eclipse.jface.resource.ImageRegistry;
 import org.eclipse.swt.graphics.Image;
 import org.eclipse.ui.plugin.AbstractUIPlugin;
-import org.eclipse.ui.preferences.ScopedPreferenceStore;
 import org.osgi.framework.Bundle;
 import org.osgi.framework.BundleContext;
 
@@ -42,7 +42,7 @@ public abstract class AbstractActivatorUI extends AbstractUIPlugin {
 	 * This preference store uses the model store instead of the GUI store
 	 * achieve a clean separation of concerns.
 	 */
-	private ScopedPreferenceStore preferenceStore;
+	private IPreferenceStore preferenceStore;
 	/*
 	 * The event broker is initialized on first use.
 	 */
@@ -147,14 +147,7 @@ public abstract class AbstractActivatorUI extends AbstractUIPlugin {
 	protected void initializePreferenceStore(IPreferenceSupplier preferenceSupplier) {
 
 		if(preferenceSupplier != null) {
-			/*
-			 * Set the default values.
-			 */
-			preferenceStore = new ScopedPreferenceStore(preferenceSupplier.getScopeContext(), preferenceSupplier.getPreferenceNode());
-			Map<String, String> initializationEntries = preferenceSupplier.getDefaultValues();
-			for(Map.Entry<String, String> entry : initializationEntries.entrySet()) {
-				preferenceStore.setDefault(entry.getKey(), entry.getValue());
-			}
+			preferenceStore = PreferenceStores.create(preferenceSupplier);
 		}
 	}
 
