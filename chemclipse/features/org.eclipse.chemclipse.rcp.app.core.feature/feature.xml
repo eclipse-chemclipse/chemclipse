@@ -197,19 +197,11 @@
          version="0.0.0"/>
 
    <plugin
-         id="org.eclipse.ui.intro.quicklinks"
-         version="0.0.0"/>
-
-   <plugin
          id="org.eclipse.ui.monitoring"
          version="0.0.0"/>
 
    <plugin
          id="org.eclipse.ui.themes"
-         version="0.0.0"/>
-
-   <plugin
-         id="org.eclipse.ui.intro"
          version="0.0.0"/>
 
    <plugin
