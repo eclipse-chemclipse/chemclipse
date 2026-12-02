@@ -15,7 +15,7 @@
             category="org.eclipse.chemclipse.rcp.app.ui.preferences.overlayPreferencePage"
             class="org.eclipse.chemclipse.ux.extension.wsd.ui.preferences.PreferencePage"
             id="org.eclipse.chemclipse.ux.extension.wsd.ui.preferencePage"
-            name="Wavelength Selective Detector (MSD)">
+            name="Wavelength Selective Detector (WSD)">
       </page>
    </extension>
 </plugin>
