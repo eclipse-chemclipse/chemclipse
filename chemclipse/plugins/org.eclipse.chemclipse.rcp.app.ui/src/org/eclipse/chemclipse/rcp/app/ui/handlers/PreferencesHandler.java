@@ -12,11 +12,7 @@
  *******************************************************************************/
 package org.eclipse.chemclipse.rcp.app.ui.handlers;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import org.eclipse.chemclipse.logging.core.Logger;
-import org.eclipse.chemclipse.support.ui.workbench.PreferencesSupport;
 import org.eclipse.core.commands.ParameterizedCommand;
 import org.eclipse.e4.core.commands.ECommandService;
 import org.eclipse.e4.core.commands.EHandlerService;
@@ -31,21 +27,6 @@ public class PreferencesHandler {
 
 		ParameterizedCommand command = commandService.createCommand("org.eclipse.ui.window.preferences");
 		if(handlerService.canExecute(command)) {
-
-			List<String> preservePreferencePrefixes = new ArrayList<>();
-			preservePreferencePrefixes.add("org.eclipse.chemclipse");
-			preservePreferencePrefixes.add("org.eclipse.swtchart");
-
-			List<String> preservePreferenceNodes = new ArrayList<>();
-			preservePreferenceNodes.add("org.eclipse.equinox.internal.p2.ui.sdk.ProvisioningPreferencePage"); // Install/Update
-			preservePreferenceNodes.add("org.eclipse.equinox.internal.p2.ui.sdk.SitesPreferencePage"); // Available Software Sites
-			preservePreferenceNodes.add("org.eclipse.equinox.internal.p2.ui.sdk.scheduler.AutomaticUpdatesPreferencePage"); // Automatic Updates
-			preservePreferenceNodes.add("org.eclipse.ui.preferencePages.Workbench"); // General
-			preservePreferenceNodes.add("org.eclipse.ui.net.NetPreferences"); // Network Connections
-			preservePreferenceNodes.add("org.eclipse.jsch.ui.SSHPreferences"); // SSH2
-
-			PreferencesSupport.cleanPreferences(preservePreferencePrefixes, preservePreferenceNodes);
-
 			handlerService.executeHandler(command);
 		} else {
 			logger.warn("Can't handle to open the preference dialog.");
