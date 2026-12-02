@@ -22,6 +22,11 @@
             name="Molecular Biology">
       </page>
       <page
+            class="org.eclipse.chemclipse.rcp.app.ui.preferences.PreferencePage"
+            id="org.eclipse.chemclipse.rcp.app.ui.preferences.preferencePageSpectroscopy"
+            name="Spectroscopy">
+      </page>
+      <page
             category="org.eclipse.chemclipse.rcp.app.ui.preferences.preferencePage"
             class="org.eclipse.chemclipse.rcp.app.ui.preferences.SettingsPreferencePage"
             id="org.eclipse.chemclipse.rcp.app.ui.preferences.settingsPreferencePage"

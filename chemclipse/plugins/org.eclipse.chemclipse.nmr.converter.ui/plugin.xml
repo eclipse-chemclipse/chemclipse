@@ -4,7 +4,7 @@
    <extension
          point="org.eclipse.ui.preferencePages">
       <page
-            category="org.eclipse.chemclipse.converter.ui.converterPreferencePage"      
+            category="org.eclipse.chemclipse.rcp.app.ui.preferences.preferencePageSpectroscopy"
             class="org.eclipse.chemclipse.nmr.converter.ui.preferences.PreferencePage"
             id="org.eclipse.chemclipse.nmr.converter.ui.converterPreferencePage"
             name="Converter NMR">
