@@ -53,6 +53,7 @@ public class ModelMessages extends NLS {
 	public static String fluorescenceSpectroscopyScan;
 	public static String formula;
 	public static String greaterThanMaxArea;
+	public static String greaterThanMaxAreaQuadratic;
 	public static String helium;
 	public static String hydrogen;
 	public static String identifierIsEmpty;
@@ -64,6 +65,7 @@ public class ModelMessages extends NLS {
 	public static String integerType;
 	public static String internalStandard;
 	public static String lessThanMinArea;
+	public static String lessThanMinAreaQuadratic;
 	public static String linear;
 	public static String massSelectiveDataMsd;
 	public static String massSpectralDatabases;

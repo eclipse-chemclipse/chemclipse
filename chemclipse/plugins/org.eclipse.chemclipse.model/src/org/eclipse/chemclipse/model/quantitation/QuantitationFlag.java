@@ -20,7 +20,9 @@ public enum QuantitationFlag implements ILabel {
 	ZERO("0", "Z"), // //$NON-NLS-1$ //$NON-NLS-2$
 	NEGATIVE("< 0", "N"), // //$NON-NLS-1$ //$NON-NLS-2$
 	LOWER_MIN_AREA(ModelMessages.lessThanMinArea, "L"), // //$NON-NLS-1$
-	HIGHER_MAX_AREA(ModelMessages.greaterThanMaxArea, "H"); //$NON-NLS-1$
+	HIGHER_MAX_AREA(ModelMessages.greaterThanMaxArea, "H"), // //$NON-NLS-1$
+	QUADRATIC_LOWER_MIN_AREA(ModelMessages.lessThanMinAreaQuadratic, "Q"), // //$NON-NLS-1$
+	QUADRATIC_HIGHER_MAX_AREA(ModelMessages.greaterThanMaxAreaQuadratic, "Q"); //$NON-NLS-1$
 
 	private String label = ""; //$NON-NLS-1$
 	private String shortcut = ""; //$NON-NLS-1$
