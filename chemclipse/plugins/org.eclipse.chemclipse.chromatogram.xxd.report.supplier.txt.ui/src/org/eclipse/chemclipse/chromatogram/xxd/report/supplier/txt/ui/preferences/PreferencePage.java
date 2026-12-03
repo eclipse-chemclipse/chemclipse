@@ -13,7 +13,7 @@
 package org.eclipse.chemclipse.chromatogram.xxd.report.supplier.txt.ui.preferences;
 
 import org.eclipse.chemclipse.chromatogram.xxd.report.supplier.txt.preferences.PreferenceSupplier;
-import org.eclipse.chemclipse.chromatogram.xxd.report.supplier.txt.ui.Activator;
+import org.eclipse.chemclipse.support.ui.preferences.PreferenceStores;
 import org.eclipse.chemclipse.support.ui.preferences.fieldeditors.LabelFieldEditor;
 import org.eclipse.chemclipse.support.ui.preferences.fieldeditors.SpacerFieldEditor;
 import org.eclipse.jface.preference.BooleanFieldEditor;
@@ -27,7 +27,7 @@ public class PreferencePage extends FieldEditorPreferencePage implements IWorkbe
 	public PreferencePage() {
 
 		super(GRID);
-		setPreferenceStore(Activator.getDefault().getPreferenceStore());
+		setPreferenceStore(PreferenceStores.create(PreferenceSupplier.INSTANCE()));
 		setTitle("Reports");
 		setDescription("");
 	}

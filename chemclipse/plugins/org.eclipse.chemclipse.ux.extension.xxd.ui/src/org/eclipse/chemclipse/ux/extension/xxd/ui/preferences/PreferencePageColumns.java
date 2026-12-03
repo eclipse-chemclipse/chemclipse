@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2017, 2025 Lablicate GmbH.
+ * Copyright (c) 2017, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -14,7 +14,7 @@ package org.eclipse.chemclipse.ux.extension.xxd.ui.preferences;
 
 import org.eclipse.chemclipse.model.core.support.ColumnField;
 import org.eclipse.chemclipse.model.preferences.PreferenceSupplier;
-import org.eclipse.chemclipse.swt.ui.Activator;
+import org.eclipse.chemclipse.support.ui.preferences.PreferenceStores;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.fieldeditors.ColumnMappingFieldEditor;
 import org.eclipse.jface.preference.BooleanFieldEditor;
 import org.eclipse.jface.preference.ComboFieldEditor;
@@ -29,13 +29,13 @@ public class PreferencePageColumns extends FieldEditorPreferencePage implements 
 		super(GRID);
 		/*
 		 * Caution:
-		 * Use strictly the 'org.eclipse.chemclipse.swt.ui.Activator'.
+		 * Use strictly the store of the model preference supplier.
 		 * Historically, the system column settings were stored in 'chemclipse.model'
 		 * to allow to use them whilst importing chromatograms. But the
 		 * ColumnMappingFieldEditor requires elements from 'xxd.ui' to create the
 		 * process method settings UI editor.
 		 */
-		setPreferenceStore(Activator.getDefault().getPreferenceStore());
+		setPreferenceStore(PreferenceStores.create(PreferenceSupplier.INSTANCE()));
 		setTitle("Columns");
 		setDescription("");
 	}

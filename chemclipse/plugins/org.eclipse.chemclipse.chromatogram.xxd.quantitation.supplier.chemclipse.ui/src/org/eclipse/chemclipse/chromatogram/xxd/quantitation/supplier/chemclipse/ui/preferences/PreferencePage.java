@@ -13,7 +13,7 @@
 package org.eclipse.chemclipse.chromatogram.xxd.quantitation.supplier.chemclipse.ui.preferences;
 
 import org.eclipse.chemclipse.chromatogram.xxd.quantitation.supplier.chemclipse.preferences.PreferenceSupplier;
-import org.eclipse.chemclipse.chromatogram.xxd.quantitation.supplier.chemclipse.ui.Activator;
+import org.eclipse.chemclipse.support.ui.preferences.PreferenceStores;
 import org.eclipse.chemclipse.support.ui.preferences.fieldeditors.DoubleFieldEditor;
 import org.eclipse.chemclipse.support.ui.preferences.fieldeditors.FloatFieldEditor;
 import org.eclipse.chemclipse.support.ui.preferences.fieldeditors.SpacerFieldEditor;
@@ -30,7 +30,7 @@ public class PreferencePage extends FieldEditorPreferencePage implements IWorkbe
 	public PreferencePage() {
 
 		super(GRID);
-		setPreferenceStore(Activator.getDefault().getPreferenceStore());
+		setPreferenceStore(PreferenceStores.create(PreferenceSupplier.INSTANCE()));
 		setTitle("Quantitation Support");
 		setDescription("");
 	}

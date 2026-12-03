@@ -13,7 +13,7 @@
 package org.eclipse.chemclipse.msd.converter.ui.preferences;
 
 import org.eclipse.chemclipse.msd.converter.preferences.PreferenceSupplier;
-import org.eclipse.chemclipse.msd.converter.ui.Activator;
+import org.eclipse.chemclipse.support.ui.preferences.PreferenceStores;
 import org.eclipse.jface.preference.FieldEditorPreferencePage;
 import org.eclipse.jface.preference.StringFieldEditor;
 import org.eclipse.ui.IWorkbench;
@@ -24,7 +24,7 @@ public class ConverterPreferencePage extends FieldEditorPreferencePage implement
 	public ConverterPreferencePage() {
 
 		super(GRID);
-		setPreferenceStore(Activator.getDefault().getPreferenceStore());
+		setPreferenceStore(PreferenceStores.create(PreferenceSupplier.INSTANCE()));
 		setTitle("Converter (MSD)");
 		setDescription("");
 	}

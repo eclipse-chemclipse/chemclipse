@@ -13,7 +13,7 @@
 package org.eclipse.chemclipse.converter.ui.preferences;
 
 import org.eclipse.chemclipse.converter.preferences.PreferenceSupplier;
-import org.eclipse.chemclipse.converter.ui.Activator;
+import org.eclipse.chemclipse.support.ui.preferences.PreferenceStores;
 import org.eclipse.jface.preference.DirectoryFieldEditor;
 import org.eclipse.jface.preference.FieldEditorPreferencePage;
 import org.eclipse.jface.preference.StringFieldEditor;
@@ -25,7 +25,7 @@ public class PreferencePage extends FieldEditorPreferencePage implements IWorkbe
 	public PreferencePage() {
 
 		super(GRID);
-		setPreferenceStore(Activator.getDefault().getPreferenceStore());
+		setPreferenceStore(PreferenceStores.create(PreferenceSupplier.INSTANCE()));
 		setTitle("Converter");
 		setDescription("");
 	}

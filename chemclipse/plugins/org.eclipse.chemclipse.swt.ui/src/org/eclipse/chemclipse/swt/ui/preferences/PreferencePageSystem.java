@@ -15,8 +15,8 @@ package org.eclipse.chemclipse.swt.ui.preferences;
 import org.eclipse.chemclipse.model.math.IonRoundMethod;
 import org.eclipse.chemclipse.model.preferences.PreferenceSupplier;
 import org.eclipse.chemclipse.model.targets.LibraryField;
+import org.eclipse.chemclipse.support.ui.preferences.PreferenceStores;
 import org.eclipse.chemclipse.support.ui.preferences.fieldeditors.SpacerFieldEditor;
-import org.eclipse.chemclipse.swt.ui.Activator;
 import org.eclipse.jface.preference.BooleanFieldEditor;
 import org.eclipse.jface.preference.ComboFieldEditor;
 import org.eclipse.jface.preference.FieldEditorPreferencePage;
@@ -28,7 +28,7 @@ import org.eclipse.ui.IWorkbenchPreferencePage;
 
 public class PreferencePageSystem extends FieldEditorPreferencePage implements IWorkbenchPreferencePage {
 
-	private IPreferenceStore preferenceStore = Activator.getDefault().getPreferenceStore();
+	private IPreferenceStore preferenceStore = PreferenceStores.create(PreferenceSupplier.INSTANCE());
 
 	public PreferencePageSystem() {
 
