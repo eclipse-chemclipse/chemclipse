@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2021, 2025 Lablicate GmbH.
+ * Copyright (c) 2021, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -13,7 +13,7 @@
 package org.eclipse.chemclipse.msd.converter.supplier.mzxml.ui.preferences;
 
 import org.eclipse.chemclipse.msd.converter.supplier.mzxml.preferences.PreferenceSupplier;
-import org.eclipse.chemclipse.msd.converter.supplier.mzxml.ui.Activator;
+import org.eclipse.chemclipse.support.ui.preferences.PreferenceStores;
 import org.eclipse.chemclipse.support.ui.preferences.fieldeditors.SpacerFieldEditor;
 import org.eclipse.jface.preference.BooleanFieldEditor;
 import org.eclipse.jface.preference.ComboFieldEditor;
@@ -26,7 +26,7 @@ public class PreferencePage extends FieldEditorPreferencePage implements IWorkbe
 	public PreferencePage() {
 
 		super(GRID);
-		setPreferenceStore(Activator.getDefault().getPreferenceStore());
+		setPreferenceStore(PreferenceStores.create(PreferenceSupplier.INSTANCE()));
 		setDescription("mzXML Converter");
 	}
 

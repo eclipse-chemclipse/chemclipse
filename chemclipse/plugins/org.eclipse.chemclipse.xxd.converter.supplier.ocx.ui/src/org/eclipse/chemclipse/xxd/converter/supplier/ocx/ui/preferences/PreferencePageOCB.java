@@ -13,10 +13,10 @@
 package org.eclipse.chemclipse.xxd.converter.supplier.ocx.ui.preferences;
 
 import org.eclipse.chemclipse.model.core.support.HeaderField;
+import org.eclipse.chemclipse.support.ui.preferences.PreferenceStores;
 import org.eclipse.chemclipse.support.ui.preferences.fieldeditors.LabelFieldEditor;
 import org.eclipse.chemclipse.xxd.converter.supplier.ocx.preferences.PreferenceSupplier;
 import org.eclipse.chemclipse.xxd.converter.supplier.ocx.settings.Format;
-import org.eclipse.chemclipse.xxd.converter.supplier.ocx.ui.Activator;
 import org.eclipse.jface.preference.BooleanFieldEditor;
 import org.eclipse.jface.preference.ComboFieldEditor;
 import org.eclipse.jface.preference.FieldEditorPreferencePage;
@@ -29,7 +29,7 @@ public class PreferencePageOCB extends FieldEditorPreferencePage implements IWor
 	public PreferencePageOCB() {
 
 		super(GRID);
-		setPreferenceStore(Activator.getDefault().getPreferenceStore());
+		setPreferenceStore(PreferenceStores.create(PreferenceSupplier.INSTANCE()));
 		setTitle("Measurement Data (*.ocb)");
 		setDescription("");
 	}

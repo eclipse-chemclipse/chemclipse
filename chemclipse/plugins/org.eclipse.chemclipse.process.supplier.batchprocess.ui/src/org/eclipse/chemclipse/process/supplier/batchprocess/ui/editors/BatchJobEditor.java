@@ -31,7 +31,6 @@ import org.eclipse.chemclipse.process.supplier.batchprocess.core.IBatchProcess;
 import org.eclipse.chemclipse.process.supplier.batchprocess.io.BatchInputEntry;
 import org.eclipse.chemclipse.process.supplier.batchprocess.io.IBatchProcessInputEntry;
 import org.eclipse.chemclipse.process.supplier.batchprocess.io.JobWriter;
-import org.eclipse.chemclipse.process.supplier.batchprocess.ui.Activator;
 import org.eclipse.chemclipse.process.supplier.batchprocess.ui.internal.runnables.ExportRunnable;
 import org.eclipse.chemclipse.process.supplier.batchprocess.ui.internal.runnables.ImportRunnable;
 import org.eclipse.chemclipse.process.supplier.batchprocess.ui.l10n.ExtensionMessages;
@@ -40,6 +39,7 @@ import org.eclipse.chemclipse.processing.core.IProcessingInfo;
 import org.eclipse.chemclipse.processing.methods.ProcessMethod;
 import org.eclipse.chemclipse.processing.supplier.IProcessSupplierContext;
 import org.eclipse.chemclipse.processing.ui.support.ProcessingInfoPartSupport;
+import org.eclipse.chemclipse.support.ui.preferences.PreferenceStores;
 import org.eclipse.chemclipse.support.ui.workbench.EditorSupport;
 import org.eclipse.chemclipse.ux.extension.ui.editors.IChemClipseEditor;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.swt.BatchJobUI;
@@ -166,7 +166,7 @@ public class BatchJobEditor implements IChemClipseEditor, IRunnableWithProgress 
 
 		supplierContext = new ProcessTypeSupport();
 		DataType dataType = batchProcessJob.getDataType();
-		batchJobUI = new BatchJobUI(parent, supplierContext, Activator.getDefault().getPreferenceStore(), PreferenceSupplier.P_FILTER_PATH_IMPORT_RECORDS, dataType, this);
+		batchJobUI = new BatchJobUI(parent, supplierContext, PreferenceStores.create(PreferenceSupplier.INSTANCE()), PreferenceSupplier.P_FILTER_PATH_IMPORT_RECORDS, dataType, this);
 		batchJobUI.setModificationHandler(this::updateDirtyStatus);
 		batchJobUI.doLoad(getBatchJobFiles(), new ProcessMethod(batchProcessJob.getProcessMethod()));
 	}

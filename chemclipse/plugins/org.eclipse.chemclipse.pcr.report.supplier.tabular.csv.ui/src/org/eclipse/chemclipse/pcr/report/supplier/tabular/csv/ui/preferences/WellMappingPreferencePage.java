@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2022, 2025 Lablicate GmbH.
+ * Copyright (c) 2022, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -13,8 +13,8 @@
 package org.eclipse.chemclipse.pcr.report.supplier.tabular.csv.ui.preferences;
 
 import org.eclipse.chemclipse.pcr.report.supplier.tabular.csv.preferences.PreferenceSupplier;
-import org.eclipse.chemclipse.pcr.report.supplier.tabular.csv.ui.Activator;
 import org.eclipse.chemclipse.pcr.report.supplier.tabular.ui.editors.WellMappingFieldEditor;
+import org.eclipse.chemclipse.support.ui.preferences.PreferenceStores;
 import org.eclipse.jface.preference.FieldEditorPreferencePage;
 import org.eclipse.ui.IWorkbench;
 import org.eclipse.ui.IWorkbenchPreferencePage;
@@ -24,7 +24,7 @@ public class WellMappingPreferencePage extends FieldEditorPreferencePage impleme
 	public WellMappingPreferencePage() {
 
 		super(GRID);
-		setPreferenceStore(Activator.getDefault().getPreferenceStore());
+		setPreferenceStore(PreferenceStores.create(PreferenceSupplier.INSTANCE()));
 		setDescription("Decides how the end result is reported based on Ct values.");
 	}
 

@@ -4,9 +4,9 @@ Bundle-ManifestVersion: 2
 Bundle-Name: mzML MSD UI
 Bundle-SymbolicName: org.eclipse.chemclipse.xxd.converter.supplier.mzml.ui;singleton:=true
 Bundle-Version: 0.9.0.qualifier
-Bundle-Activator: org.eclipse.chemclipse.msd.converter.supplier.mzml.ui.Activator
 Bundle-Vendor: ChemClipse
-Require-Bundle: org.eclipse.ui,
+Require-Bundle: org.eclipse.ui.workbench,
+ org.eclipse.jface,
  org.eclipse.core.runtime,
  org.eclipse.chemclipse.support.ui,
  org.eclipse.chemclipse.xxd.converter.supplier.mzml;bundle-version="0.8.0",

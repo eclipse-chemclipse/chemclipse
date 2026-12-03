@@ -12,8 +12,8 @@
  *******************************************************************************/
 package org.eclipse.chemclipse.process.supplier.batchprocess.ui.preferences;
 
-import org.eclipse.chemclipse.process.supplier.batchprocess.ui.Activator;
 import org.eclipse.chemclipse.process.supplier.batchprocess.ui.l10n.ExtensionMessages;
+import org.eclipse.chemclipse.support.ui.preferences.PreferenceStores;
 import org.eclipse.jface.preference.DirectoryFieldEditor;
 import org.eclipse.jface.preference.FieldEditorPreferencePage;
 import org.eclipse.ui.IWorkbench;
@@ -24,7 +24,7 @@ public class PreferencePage extends FieldEditorPreferencePage implements IWorkbe
 	public PreferencePage() {
 
 		super(GRID);
-		setPreferenceStore(Activator.getDefault().getPreferenceStore());
+		setPreferenceStore(PreferenceStores.create(PreferenceSupplier.INSTANCE()));
 		setTitle(ExtensionMessages.batchProcess);
 		setDescription(""); //$NON-NLS-1$
 	}
