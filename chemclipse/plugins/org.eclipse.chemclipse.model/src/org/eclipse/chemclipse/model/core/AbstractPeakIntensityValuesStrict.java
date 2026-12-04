@@ -25,7 +25,6 @@ import org.eclipse.chemclipse.model.support.TwoPoints;
 import org.eclipse.chemclipse.numeric.core.IPoint;
 import org.eclipse.chemclipse.numeric.core.Point;
 import org.eclipse.chemclipse.numeric.equations.LinearEquation;
-import org.eclipse.chemclipse.numeric.exceptions.PointIsNullException;
 
 public abstract class AbstractPeakIntensityValuesStrict implements IPeakIntensityValues {
 
@@ -79,11 +78,8 @@ public abstract class AbstractPeakIntensityValuesStrict implements IPeakIntensit
 			}
 			e2 = values.floorEntry(keys.get(i + 1));
 			p2 = new Point(e2.getKey(), (e2.getValue() / maxIntensity) * totalSignal);
-			try {
-				points = new TwoPoints(p1, p2);
-				slopes.put(Math.abs(points.getSlope()), points);
-			} catch(PointIsNullException e) {
-			}
+			points = new TwoPoints(p1, p2);
+			slopes.put(Math.abs(points.getSlope()), points);
 		}
 		/*
 		 * Why can i use the highest entry here? Are there not increasing and

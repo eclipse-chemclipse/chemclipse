@@ -12,22 +12,25 @@
  *******************************************************************************/
 package org.eclipse.chemclipse.model.support;
 
+import java.util.Objects;
+
 import org.eclipse.chemclipse.numeric.core.IPoint;
 import org.eclipse.chemclipse.numeric.equations.Equations;
 import org.eclipse.chemclipse.numeric.equations.LinearEquation;
-import org.eclipse.chemclipse.numeric.exceptions.PointIsNullException;
 
 public class TwoPoints implements ITwoPoints {
 
 	private IPoint p1;
 	private IPoint p2;
 
-	public TwoPoints(IPoint p1, IPoint p2) throws PointIsNullException {
-		if(p1 == null || p2 == null) {
-			throw new PointIsNullException("The points p1 and p2 must not be null."); //$NON-NLS-1$
-		}
-		this.p1 = p1;
-		this.p2 = p2;
+	/**
+	 * @throws NullPointerException
+	 *             if p1 or p2 is null
+	 */
+	public TwoPoints(IPoint p1, IPoint p2) {
+
+		this.p1 = Objects.requireNonNull(p1, "The point p1 must not be null."); //$NON-NLS-1$
+		this.p2 = Objects.requireNonNull(p2, "The point p2 must not be null."); //$NON-NLS-1$
 	}
 
 	@Override
