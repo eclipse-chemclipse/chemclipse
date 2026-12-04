@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2023, 2025 Lablicate GmbH.
+ * Copyright (c) 2023, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -26,7 +26,6 @@ import org.eclipse.chemclipse.model.columns.ISeparationColumn;
 import org.eclipse.chemclipse.model.columns.SeparationColumn;
 import org.eclipse.chemclipse.model.columns.SeparationColumnPackaging;
 import org.eclipse.chemclipse.model.core.ITargetSupplier;
-import org.eclipse.chemclipse.model.exceptions.ReferenceMustNotBeNullException;
 import org.eclipse.chemclipse.model.identifier.ChromatogramComparisonResult;
 import org.eclipse.chemclipse.model.identifier.ColumnIndexMarker;
 import org.eclipse.chemclipse.model.identifier.FlavorMarker;
@@ -167,7 +166,7 @@ public class ReaderIO_1501 extends AbstractIO_1501 {
 				identificationTarget.setIdentifier(identifier);
 				identificationTarget.setVerified(manuallyVerified);
 				identificationTargets.add(identificationTarget);
-			} catch(ReferenceMustNotBeNullException e) {
+			} catch(NullPointerException e) {
 				logger.warn(e);
 			}
 		}

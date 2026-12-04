@@ -27,7 +27,6 @@ import org.eclipse.chemclipse.model.core.IIntegrationEntry;
 import org.eclipse.chemclipse.model.core.IPeakIntensityValues;
 import org.eclipse.chemclipse.model.core.PeakType;
 import org.eclipse.chemclipse.model.exceptions.PeakException;
-import org.eclipse.chemclipse.model.exceptions.ReferenceMustNotBeNullException;
 import org.eclipse.chemclipse.model.identifier.ComparisonResult;
 import org.eclipse.chemclipse.model.identifier.IComparisonResult;
 import org.eclipse.chemclipse.model.identifier.IIdentificationTarget;
@@ -303,7 +302,7 @@ public class PeakReader_1100 extends AbstractZipReader implements IPeakReader {
 				identificationEntry.setIdentifier(identifier);
 				identificationEntry.setVerified(manuallyVerified);
 				massSpectrum.getTargets().add(identificationEntry);
-			} catch(ReferenceMustNotBeNullException e) {
+			} catch(NullPointerException e) {
 				logger.warn(e);
 			}
 		}
@@ -409,7 +408,7 @@ public class PeakReader_1100 extends AbstractZipReader implements IPeakReader {
 				identificationEntry.setIdentifier(identifier);
 				identificationEntry.setVerified(manuallyVerified);
 				peak.getTargets().add(identificationEntry);
-			} catch(ReferenceMustNotBeNullException e) {
+			} catch(NullPointerException e) {
 				logger.warn(e);
 			}
 		}

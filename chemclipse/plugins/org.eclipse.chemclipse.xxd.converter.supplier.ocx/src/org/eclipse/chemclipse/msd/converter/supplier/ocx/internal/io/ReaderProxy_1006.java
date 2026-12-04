@@ -21,7 +21,6 @@ import java.util.zip.ZipFile;
 
 import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.model.columns.SeparationColumnFactory;
-import org.eclipse.chemclipse.model.exceptions.ReferenceMustNotBeNullException;
 import org.eclipse.chemclipse.model.identifier.ComparisonResult;
 import org.eclipse.chemclipse.model.identifier.IComparisonResult;
 import org.eclipse.chemclipse.model.identifier.IIdentificationTarget;
@@ -211,7 +210,7 @@ public class ReaderProxy_1006 extends AbstractZipReader implements IReaderProxy 
 				identificationEntry.setIdentifier(identifier);
 				identificationEntry.setVerified(manuallyVerified);
 				massSpectrum.getTargets().add(identificationEntry);
-			} catch(ReferenceMustNotBeNullException e) {
+			} catch(NullPointerException e) {
 				logger.warn(e);
 			}
 		}

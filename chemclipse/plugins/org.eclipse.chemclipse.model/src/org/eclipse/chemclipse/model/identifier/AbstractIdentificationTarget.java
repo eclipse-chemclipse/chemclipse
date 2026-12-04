@@ -12,7 +12,8 @@
  *******************************************************************************/
 package org.eclipse.chemclipse.model.identifier;
 
-import org.eclipse.chemclipse.model.exceptions.ReferenceMustNotBeNullException;
+import java.util.Objects;
+
 import org.eclipse.chemclipse.model.targets.AbstractTarget;
 
 public abstract class AbstractIdentificationTarget extends AbstractTarget implements IIdentificationTarget {
@@ -29,18 +30,13 @@ public abstract class AbstractIdentificationTarget extends AbstractTarget implem
 	 * 
 	 * @param libraryInformation
 	 * @param comparisonResult
-	 * @throws ReferenceMustNotBeNullException
+	 * @throws NullPointerException
+	 *             if libraryInformation or comparisonResult is null
 	 */
-	public AbstractIdentificationTarget(ILibraryInformation libraryInformation, IComparisonResult comparisonResult) throws ReferenceMustNotBeNullException {
+	public AbstractIdentificationTarget(ILibraryInformation libraryInformation, IComparisonResult comparisonResult) {
 
-		if(libraryInformation == null) {
-			throw new ReferenceMustNotBeNullException("The reference libraryInformation must be not null."); //$NON-NLS-1$
-		}
-		if(comparisonResult == null) {
-			throw new ReferenceMustNotBeNullException("The reference comparisonResult must be not null."); //$NON-NLS-1$
-		}
-		this.libraryInformation = libraryInformation;
-		this.comparisonResult = comparisonResult;
+		this.libraryInformation = Objects.requireNonNull(libraryInformation, "The reference libraryInformation must be not null."); //$NON-NLS-1$
+		this.comparisonResult = Objects.requireNonNull(comparisonResult, "The reference comparisonResult must be not null."); //$NON-NLS-1$
 	}
 
 	@Override

@@ -20,7 +20,6 @@ import java.util.List;
 import org.eclipse.chemclipse.converter.exceptions.NoConverterAvailableException;
 import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.model.core.IPeak;
-import org.eclipse.chemclipse.model.exceptions.ReferenceMustNotBeNullException;
 import org.eclipse.chemclipse.model.identifier.IComparisonResult;
 import org.eclipse.chemclipse.model.identifier.IIdentificationTarget;
 import org.eclipse.chemclipse.model.identifier.ILibraryInformation;
@@ -153,7 +152,7 @@ public class DatabaseFileSupport {
 					massSpectrumTarget.setIdentifier(peakTarget.getIdentifier()); // $NON-NLS-N$
 					massSpectrumTarget.setVerified(peakTarget.isVerified());
 					massSpectrum.getTargets().add(massSpectrumTarget);
-				} catch(ReferenceMustNotBeNullException e1) {
+				} catch(NullPointerException e1) {
 					logger.warn(e1);
 				}
 			}

@@ -36,7 +36,6 @@ import org.eclipse.chemclipse.csd.model.core.IChromatogramCSD;
 import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.model.core.IChromatogramOverview;
 import org.eclipse.chemclipse.model.core.IScan;
-import org.eclipse.chemclipse.model.exceptions.ReferenceMustNotBeNullException;
 import org.eclipse.chemclipse.model.identifier.ComparisonResult;
 import org.eclipse.chemclipse.model.identifier.ILibraryInformation;
 import org.eclipse.chemclipse.model.identifier.LibraryInformation;
@@ -255,7 +254,7 @@ public class ChromatogramReaderIMS extends AbstractChromatogramCSDReader {
 				ILibraryInformation libraryInformation = new LibraryInformation();
 				libraryInformation.setName(name);
 				scan.getTargets().add(new IdentificationTarget(libraryInformation, ComparisonResult.COMPARISON_RESULT_BEST_MATCH, IDENTIFIER));
-			} catch(NumberFormatException | ReferenceMustNotBeNullException e) {
+			} catch(NumberFormatException | NullPointerException e) {
 				logger.warn(e);
 			}
 		}
