@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2008, 2025 Lablicate GmbH.
+ * Copyright (c) 2008, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -17,7 +17,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.eclipse.chemclipse.numeric.core.IPoint;
 import org.eclipse.chemclipse.numeric.core.Point;
-import org.eclipse.chemclipse.numeric.exceptions.PointIsNullException;
 import org.junit.jupiter.api.Test;
 
 public class TwoPoints_2_Test {
@@ -27,7 +26,7 @@ public class TwoPoints_2_Test {
 	private ITwoPoints points;
 
 	@Test
-	public void testConstructor_1() throws PointIsNullException {
+	public void testConstructor_1() {
 
 		p1 = new Point(5.0d, 10.0d);
 		p2 = new Point(7.0d, 3.0d);
@@ -38,7 +37,7 @@ public class TwoPoints_2_Test {
 	@Test
 	public void testConstructor_2() {
 
-		assertThrows(PointIsNullException.class, () -> {
+		assertThrows(NullPointerException.class, () -> {
 			p1 = null;
 			p2 = new Point(7.0d, 3.0d);
 			points = new TwoPoints(p1, p2);
@@ -48,7 +47,7 @@ public class TwoPoints_2_Test {
 	@Test
 	public void testConstructor_3() {
 
-		assertThrows(PointIsNullException.class, () -> {
+		assertThrows(NullPointerException.class, () -> {
 			p1 = new Point(5.0d, 10.0d);
 			p2 = null;
 			points = new TwoPoints(p1, p2);
@@ -58,7 +57,7 @@ public class TwoPoints_2_Test {
 	@Test
 	public void testConstructor_4() {
 
-		assertThrows(PointIsNullException.class, () -> {
+		assertThrows(NullPointerException.class, () -> {
 			p1 = null;
 			p2 = null;
 			points = new TwoPoints(p1, p2);

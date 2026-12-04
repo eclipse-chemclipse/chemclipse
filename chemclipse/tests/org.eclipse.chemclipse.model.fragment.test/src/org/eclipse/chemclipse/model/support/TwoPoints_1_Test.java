@@ -17,7 +17,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.eclipse.chemclipse.numeric.core.IPoint;
 import org.eclipse.chemclipse.numeric.core.Point;
 import org.eclipse.chemclipse.numeric.equations.LinearEquation;
-import org.eclipse.chemclipse.numeric.exceptions.PointIsNullException;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
@@ -29,7 +28,7 @@ public class TwoPoints_1_Test {
 	private ITwoPoints points;
 
 	@BeforeAll
-	public void setUp() throws PointIsNullException {
+	public void setUp() {
 
 		IPoint p1 = new Point(5.0d, 10.0d);
 		IPoint p2 = new Point(7.0d, 3.0d);
