@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2012, 2025 Lablicate GmbH.
+ * Copyright (c) 2012, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -13,7 +13,6 @@
  *******************************************************************************/
 package org.eclipse.chemclipse.msd.model.xic;
 
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.support.IRetentionTimeRange;
 import org.eclipse.chemclipse.msd.model.core.IChromatogramMSD;
 import org.eclipse.chemclipse.msd.model.core.IScanMSD;
@@ -26,13 +25,9 @@ public class ExtractedIonSignalExtractor implements IExtractedIonSignalExtractor
 	 * All values will be extracted from IChromatogram.
 	 * 
 	 * @param chromatogram
-	 * @throws ChromatogramIsNullException
 	 */
-	public ExtractedIonSignalExtractor(IChromatogramMSD chromatogram) throws ChromatogramIsNullException {
+	public ExtractedIonSignalExtractor(IChromatogramMSD chromatogram) {
 
-		if(chromatogram == null) {
-			throw new ChromatogramIsNullException();
-		}
 		this.chromatogram = chromatogram;
 	}
 

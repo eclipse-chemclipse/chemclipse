@@ -18,7 +18,6 @@ import java.util.Set;
 import java.util.TreeSet;
 
 import org.eclipse.chemclipse.logging.core.Logger;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignal;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignals;
 import org.eclipse.chemclipse.model.signals.TotalScanSignal;
@@ -119,8 +118,6 @@ public class ExtractedWavelengthSignals implements IExtractedWavelengthSignals {
 				extractedWavelengthSignal = getExtractedWavelengthSignal(scan);
 				extractedWavelengthSignal.setAbundance(wavlength, abundance, removePreviousAbundance);
 			}
-		} catch(ChromatogramIsNullException e) {
-			logger.warn(e);
 		} catch(NoExtractedWavelengthSignalStoredException e) {
 			logger.warn(e);
 		}
@@ -318,10 +315,10 @@ public class ExtractedWavelengthSignals implements IExtractedWavelengthSignals {
 	 * @param retentionTime
 	 * @return int
 	 */
-	private int findClosestScan(int retentionTime) throws ChromatogramIsNullException {
+	private int findClosestScan(int retentionTime) {
 
 		if(chromatogram == null) {
-			throw new ChromatogramIsNullException();
+			return 0;
 		}
 		return chromatogram.getScanNumber(retentionTime);
 	}

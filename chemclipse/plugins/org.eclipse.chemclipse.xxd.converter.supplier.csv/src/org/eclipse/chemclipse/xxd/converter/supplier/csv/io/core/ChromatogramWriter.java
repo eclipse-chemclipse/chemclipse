@@ -24,7 +24,6 @@ import org.eclipse.chemclipse.converter.io.AbstractChromatogramWriter;
 import org.eclipse.chemclipse.csd.model.core.IChromatogramCSD;
 import org.eclipse.chemclipse.model.core.IChromatogram;
 import org.eclipse.chemclipse.model.core.IChromatogramOverview;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignal;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignalExtractor;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignals;
@@ -109,8 +108,6 @@ public class ChromatogramWriter extends AbstractChromatogramWriter {
 
 		try (CSVPrinter csvPrinter = new CSVPrinter(new FileWriter(file), CSVFormat.EXCEL)) {
 			writeTIC(csvPrinter, chromatogram);
-		} catch(ChromatogramIsNullException e) {
-			throw new IOException("The chromatogram is null.");
 		}
 	}
 
@@ -130,8 +127,6 @@ public class ChromatogramWriter extends AbstractChromatogramWriter {
 				writeHeaderXIC(csvPrinter, startIon, stopIon);
 				writeScansXIC(csvPrinter, extractedSignals, startIon, stopIon);
 			}
-		} catch(ChromatogramIsNullException e) {
-			throw new IOException("The chromatogram is null.");
 		}
 	}
 
@@ -151,8 +146,6 @@ public class ChromatogramWriter extends AbstractChromatogramWriter {
 				writeHeaderXIC(csvPrinter, startWavelength, stopWavelength);
 				writeScansXIC(csvPrinter, extractedSignals, startWavelength, stopWavelength);
 			}
-		} catch(ChromatogramIsNullException e) {
-			throw new IOException("The chromatogram is null.");
 		}
 	}
 
@@ -160,8 +153,6 @@ public class ChromatogramWriter extends AbstractChromatogramWriter {
 
 		try (CSVPrinter csvPrinter = new CSVPrinter(new FileWriter(file), CSVFormat.EXCEL)) {
 			writeTIC(csvPrinter, chromatogram);
-		} catch(ChromatogramIsNullException e) {
-			throw new IOException("The chromatogram is null.");
 		}
 	}
 

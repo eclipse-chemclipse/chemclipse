@@ -19,7 +19,6 @@ import org.eclipse.chemclipse.model.core.IMarkedTraces;
 import org.eclipse.chemclipse.model.core.IPeakIntensityValues;
 import org.eclipse.chemclipse.model.core.MarkedTraceModus;
 import org.eclipse.chemclipse.model.core.MarkedTraces;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.exceptions.PeakException;
 import org.eclipse.chemclipse.model.implementation.PeakIntensityValues;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignal;
@@ -170,15 +169,8 @@ public class PeakBuilderWSD {
 		if(chromatogram == null || scanRange == null || markedWavelengths == null) {
 			throw new PeakException("The given values must not be null.");
 		}
-		/*
-		 * Try to get the signals.
-		 */
-		try {
-			ITotalWavelengthSignalExtractor totalWavelengthSignalExtractor = new TotalWavelengthSignalExtractor(chromatogram);
-			return totalWavelengthSignalExtractor.getTotalScanSignals(scanRange.getStartScan(), scanRange.getStopScan(), markedWavelengths, false);
-		} catch(ChromatogramIsNullException e) {
-			throw new PeakException("The chromatogram must not be null.");
-		}
+		ITotalWavelengthSignalExtractor totalWavelengthSignalExtractor = new TotalWavelengthSignalExtractor(chromatogram);
+		return totalWavelengthSignalExtractor.getTotalScanSignals(scanRange.getStartScan(), scanRange.getStopScan(), markedWavelengths, false);
 	}
 
 	public static IChromatogramPeakWSD createPeak(IChromatogramWSD chromatogram, IScanRange scanRange, float startIntensity, float stopIntensity, Set<Integer> traces) throws PeakException {
@@ -317,15 +309,8 @@ public class PeakBuilderWSD {
 		if(chromatogram == null || scanRange == null) {
 			throw new PeakException("The given values must not be null.");
 		}
-		/*
-		 * Try to get the signals.
-		 */
-		try {
-			ITotalScanSignalExtractor totalScanSignalExtractor = new TotalScanSignalExtractor(chromatogram);
-			return totalScanSignalExtractor.getTotalScanSignals(scanRange.getStartScan(), scanRange.getStopScan(), false);
-		} catch(ChromatogramIsNullException e) {
-			throw new PeakException("The chromatogram must not be null.");
-		}
+		ITotalScanSignalExtractor totalScanSignalExtractor = new TotalScanSignalExtractor(chromatogram);
+		return totalScanSignalExtractor.getTotalScanSignals(scanRange.getStartScan(), scanRange.getStopScan(), false);
 	}
 
 	protected static IExtractedWavelengthSignals getExtractedWavelengthSignals(IChromatogramWSD chromatogram, IScanRange scanRange, Set<Integer> traces) {
@@ -354,15 +339,8 @@ public class PeakBuilderWSD {
 		if(chromatogram == null || scanRange == null) {
 			throw new PeakException("The given values must not be null.");
 		}
-		/*
-		 * Try to get the signals.
-		 */
-		try {
-			IExtractedWavelengthSignalExtractor wavelengthSignalExtractor = new ExtractedWavelengthSignalExtractor(chromatogram);
-			return wavelengthSignalExtractor.getExtractedWavelengthSignals(scanRange.getStartScan(), scanRange.getStopScan());
-		} catch(ChromatogramIsNullException e) {
-			throw new PeakException("The chromatogram must not be null.");
-		}
+		IExtractedWavelengthSignalExtractor wavelengthSignalExtractor = new ExtractedWavelengthSignalExtractor(chromatogram);
+		return wavelengthSignalExtractor.getExtractedWavelengthSignals(scanRange.getStartScan(), scanRange.getStopScan());
 	}
 
 	protected static LinearEquation getBackgroundEquation(ITotalScanSignals totalScanSignals, IScanRange scanRange, IBackgroundAbundanceRange backgroundAbundanceRange) throws PeakException {

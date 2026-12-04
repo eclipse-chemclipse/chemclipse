@@ -14,7 +14,6 @@ package org.eclipse.chemclipse.chromatogram.msd.integrator.supplier.sumarea.inte
 
 import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.model.baseline.IBaselineModel;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.msd.model.core.IChromatogramMSD;
 import org.eclipse.chemclipse.msd.model.core.IIon;
 import org.eclipse.chemclipse.msd.model.core.IScanMSD;
@@ -39,43 +38,42 @@ public class BackgroundIntegrator extends AbstractSumareaIntegrator {
 
 		double backgroundArea = 0.0d;
 		IChromatogramMSD chromatogram = chromatogramSelection.getChromatogram();
+		if(chromatogram == null) {
+			return backgroundArea;
+		}
 		int startScan = chromatogram.getScanNumber(chromatogramSelection.getStartRetentionTime());
 		int stopScan = chromatogram.getScanNumber(chromatogramSelection.getStopRetentionTime());
 		IBaselineModel baselineModel = chromatogram.getBaselineModel();
 		/*
 		 * Try to get the and integrate the signals.
 		 */
-		try {
-			IExtractedIonSignalExtractor extractedIonSignalExtractor = new ExtractedIonSignalExtractor(chromatogram);
-			IExtractedIonSignals extractedIonSignals = extractedIonSignalExtractor.getExtractedIonSignals(chromatogramSelection);
-			IExtractedIonSignal startSignal;
-			IExtractedIonSignal stopSignal;
-			int start;
-			int stop;
-			/*
-			 * Calculates the area for each background element.
-			 */
-			for(int scan = startScan; scan < stopScan; scan++) {
-				try {
-					startSignal = extractedIonSignals.getExtractedIonSignal(scan);
-					stopSignal = extractedIonSignals.getExtractedIonSignal(scan + 1);
-					IScanMSD supplierMassSpectrumStart = chromatogram.getScan(scan);
-					IScanMSD supplierMassSpectrumStop = chromatogram.getScan(scan + 1);
-					double ionPercentage = calculateIonPercentageOfScans(supplierMassSpectrumStart, supplierMassSpectrumStop, ion);
-					if(startSignal != null && stopSignal != null) {
-						start = startSignal.getRetentionTime();
-						stop = stopSignal.getRetentionTime();
-						float startAbundance = baselineModel.getBackground(start);
-						float stopAbundance = baselineModel.getBackground(stop);
-						double segmentArea = calculateArea(start, stop, startAbundance, stopAbundance);
-						backgroundArea += segmentArea * ionPercentage;
-					}
-				} catch(Exception e) {
-					logger.warn(e);
+		IExtractedIonSignalExtractor extractedIonSignalExtractor = new ExtractedIonSignalExtractor(chromatogram);
+		IExtractedIonSignals extractedIonSignals = extractedIonSignalExtractor.getExtractedIonSignals(chromatogramSelection);
+		IExtractedIonSignal startSignal;
+		IExtractedIonSignal stopSignal;
+		int start;
+		int stop;
+		/*
+		 * Calculates the area for each background element.
+		 */
+		for(int scan = startScan; scan < stopScan; scan++) {
+			try {
+				startSignal = extractedIonSignals.getExtractedIonSignal(scan);
+				stopSignal = extractedIonSignals.getExtractedIonSignal(scan + 1);
+				IScanMSD supplierMassSpectrumStart = chromatogram.getScan(scan);
+				IScanMSD supplierMassSpectrumStop = chromatogram.getScan(scan + 1);
+				double ionPercentage = calculateIonPercentageOfScans(supplierMassSpectrumStart, supplierMassSpectrumStop, ion);
+				if(startSignal != null && stopSignal != null) {
+					start = startSignal.getRetentionTime();
+					stop = stopSignal.getRetentionTime();
+					float startAbundance = baselineModel.getBackground(start);
+					float stopAbundance = baselineModel.getBackground(stop);
+					double segmentArea = calculateArea(start, stop, startAbundance, stopAbundance);
+					backgroundArea += segmentArea * ionPercentage;
 				}
+			} catch(Exception e) {
+				logger.warn(e);
 			}
-		} catch(ChromatogramIsNullException e1) {
-			logger.warn(e1);
 		}
 		return backgroundArea;
 	}

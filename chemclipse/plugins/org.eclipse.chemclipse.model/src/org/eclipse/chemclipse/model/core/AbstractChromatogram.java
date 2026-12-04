@@ -30,7 +30,6 @@ import org.eclipse.chemclipse.model.baseline.IBaselineModel;
 import org.eclipse.chemclipse.model.baseline.IChromatogramBaseline;
 import org.eclipse.chemclipse.model.columns.ISeparationColumnIndices;
 import org.eclipse.chemclipse.model.columns.SeparationColumnFactory;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.identifier.IIdentificationTarget;
 import org.eclipse.chemclipse.model.implementation.ObservedPeakList;
 import org.eclipse.chemclipse.model.implementation.TripleQuadMethod;
@@ -337,18 +336,14 @@ public abstract class AbstractChromatogram extends AbstractMeasurementTarget imp
 	public float getMaxSignal(boolean condenseCycleNumberScans) {
 
 		float maxSignal = 0;
-		if(getNumberOfScans() >= 1) {
+		if(this != null && getNumberOfScans() >= 1) {
 			/*
 			 * Do the for loop if at least one scan exists.
 			 */
-			try {
-				ITotalScanSignalExtractor totalIonSignalExtractor;
-				totalIonSignalExtractor = new TotalScanSignalExtractor(this);
-				ITotalScanSignals signals = totalIonSignalExtractor.getTotalScanSignals(this, true, condenseCycleNumberScans);
-				maxSignal = signals.getMaxSignal();
-			} catch(ChromatogramIsNullException e) {
-				logger.warn(e);
-			}
+			ITotalScanSignalExtractor totalIonSignalExtractor;
+			totalIonSignalExtractor = new TotalScanSignalExtractor(this);
+			ITotalScanSignals signals = totalIonSignalExtractor.getTotalScanSignals(this, true, condenseCycleNumberScans);
+			maxSignal = signals.getMaxSignal();
 		}
 		return maxSignal;
 	}

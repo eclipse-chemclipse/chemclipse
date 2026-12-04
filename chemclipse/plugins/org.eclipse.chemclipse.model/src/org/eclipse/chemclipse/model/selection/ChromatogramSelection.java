@@ -14,7 +14,6 @@
 package org.eclipse.chemclipse.model.selection;
 
 import org.eclipse.chemclipse.model.core.IChromatogram;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 
 /**
  * ONLY USE THIS CLASS WHEN NO UPDATES SHALL BE FIRED.
@@ -27,7 +26,7 @@ import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
  */
 public class ChromatogramSelection extends AbstractChromatogramSelection {
 
-	public ChromatogramSelection(IChromatogram chromatogram, boolean fireUpdate) throws ChromatogramIsNullException {
+	public ChromatogramSelection(IChromatogram chromatogram, boolean fireUpdate) {
 
 		super(chromatogram);
 		/*
@@ -37,7 +36,7 @@ public class ChromatogramSelection extends AbstractChromatogramSelection {
 		reset(fireUpdate);
 	}
 
-	public ChromatogramSelection(IChromatogram chromatogram) throws ChromatogramIsNullException {
+	public ChromatogramSelection(IChromatogram chromatogram) {
 
 		this(chromatogram, true);
 	}

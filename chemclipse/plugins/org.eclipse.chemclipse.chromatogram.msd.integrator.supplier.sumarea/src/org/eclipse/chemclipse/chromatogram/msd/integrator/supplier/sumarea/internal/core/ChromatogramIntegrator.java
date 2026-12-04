@@ -13,7 +13,6 @@
 package org.eclipse.chemclipse.chromatogram.msd.integrator.supplier.sumarea.internal.core;
 
 import org.eclipse.chemclipse.logging.core.Logger;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.msd.model.core.IChromatogramMSD;
 import org.eclipse.chemclipse.msd.model.core.IIon;
 import org.eclipse.chemclipse.msd.model.core.selection.IChromatogramSelectionMSD;
@@ -37,35 +36,34 @@ public class ChromatogramIntegrator extends AbstractSumareaIntegrator {
 
 		double chromatogramArea = 0.0d;
 		IChromatogramMSD chromatogram = chromatogramSelection.getChromatogram();
+		if(chromatogram == null) {
+			return chromatogramArea;
+		}
 		/*
 		 * Try to integrate the signals.
 		 */
-		try {
-			IExtractedIonSignalExtractor extractedIonSignalExtractor = new ExtractedIonSignalExtractor(chromatogram);
-			IExtractedIonSignals extractedIonSignals = extractedIonSignalExtractor.getExtractedIonSignals(chromatogramSelection);
-			int startScan = chromatogram.getScanNumber(chromatogramSelection.getStartRetentionTime());
-			int stopScan = chromatogram.getScanNumber(chromatogramSelection.getStopRetentionTime());
-			IExtractedIonSignal startSignal;
-			IExtractedIonSignal stopSignal;
-			/*
-			 * Calculates the area for each segment.
-			 */
-			for(int scan = startScan; scan < stopScan; scan++) {
-				try {
-					startSignal = extractedIonSignals.getExtractedIonSignal(scan);
-					stopSignal = extractedIonSignals.getExtractedIonSignal(scan + 1);
-					if(startSignal != null && stopSignal != null) {
-						float startAbundance = startSignal.getAbundance(ion);
-						float stopAbundance = stopSignal.getAbundance(ion);
-						double segmentArea = calculateArea(startSignal.getRetentionTime(), stopSignal.getRetentionTime(), startAbundance, stopAbundance);
-						chromatogramArea += segmentArea;
-					}
-				} catch(Exception e) {
-					logger.warn(e);
+		IExtractedIonSignalExtractor extractedIonSignalExtractor = new ExtractedIonSignalExtractor(chromatogram);
+		IExtractedIonSignals extractedIonSignals = extractedIonSignalExtractor.getExtractedIonSignals(chromatogramSelection);
+		int startScan = chromatogram.getScanNumber(chromatogramSelection.getStartRetentionTime());
+		int stopScan = chromatogram.getScanNumber(chromatogramSelection.getStopRetentionTime());
+		IExtractedIonSignal startSignal;
+		IExtractedIonSignal stopSignal;
+		/*
+		 * Calculates the area for each segment.
+		 */
+		for(int scan = startScan; scan < stopScan; scan++) {
+			try {
+				startSignal = extractedIonSignals.getExtractedIonSignal(scan);
+				stopSignal = extractedIonSignals.getExtractedIonSignal(scan + 1);
+				if(startSignal != null && stopSignal != null) {
+					float startAbundance = startSignal.getAbundance(ion);
+					float stopAbundance = stopSignal.getAbundance(ion);
+					double segmentArea = calculateArea(startSignal.getRetentionTime(), stopSignal.getRetentionTime(), startAbundance, stopAbundance);
+					chromatogramArea += segmentArea;
 				}
+			} catch(Exception e) {
+				logger.warn(e);
 			}
-		} catch(ChromatogramIsNullException e1) {
-			logger.warn(e1);
 		}
 		return chromatogramArea;
 	}

@@ -21,7 +21,6 @@ import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.model.core.IChromatogram;
 import org.eclipse.chemclipse.model.core.IPeak;
 import org.eclipse.chemclipse.model.core.IScan;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.notifier.UpdateNotifier;
 import org.eclipse.chemclipse.numeric.core.Point;
 
@@ -47,13 +46,10 @@ public abstract class AbstractChromatogramSelection implements IChromatogramSele
 	private boolean lockOffset;
 	private Point offset;
 
-	protected AbstractChromatogramSelection(IChromatogram chromatogram) throws ChromatogramIsNullException {
+	protected AbstractChromatogramSelection(IChromatogram chromatogram) {
 
-		/*
-		 * Check
-		 */
 		if(chromatogram == null) {
-			throw new ChromatogramIsNullException("The chromatogram must not be null."); //$NON-NLS-1$
+			return;
 		}
 
 		this.chromatogram = chromatogram;

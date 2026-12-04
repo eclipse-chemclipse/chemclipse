@@ -23,7 +23,6 @@ import org.eclipse.chemclipse.model.core.IMarkedTraces;
 import org.eclipse.chemclipse.model.core.IScan;
 import org.eclipse.chemclipse.model.core.MarkedTraceModus;
 import org.eclipse.chemclipse.model.core.MarkedTraces;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.notifier.UpdateNotifier;
 import org.eclipse.chemclipse.model.selection.AbstractChromatogramSelection;
 import org.eclipse.chemclipse.support.traces.ITrace;
@@ -33,12 +32,12 @@ public class ChromatogramSelectionFSD extends AbstractChromatogramSelection impl
 
 	private IMarkedTraces<ITrace> selectedWavelengths = new MarkedTraces(MarkedTraceModus.INCLUDE);
 
-	public ChromatogramSelectionFSD(IChromatogramFSD chromatogram) throws ChromatogramIsNullException {
+	public ChromatogramSelectionFSD(IChromatogramFSD chromatogram) {
 
 		this(chromatogram, true);
 	}
 
-	public ChromatogramSelectionFSD(IChromatogramFSD chromatogram, boolean fireUpdate) throws ChromatogramIsNullException {
+	public ChromatogramSelectionFSD(IChromatogramFSD chromatogram, boolean fireUpdate) {
 
 		/*
 		 * Set all members to default values.<br/> This includes also to set a

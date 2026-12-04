@@ -16,9 +16,7 @@ import org.eclipse.chemclipse.chromatogram.xxd.classifier.supplier.durbinwatson.
 import org.eclipse.chemclipse.chromatogram.xxd.classifier.supplier.durbinwatson.result.SavitzkyGolayFilterRating;
 import org.eclipse.chemclipse.chromatogram.xxd.filter.supplier.savitzkygolay.processor.SavitzkyGolayProcessor;
 import org.eclipse.chemclipse.chromatogram.xxd.filter.supplier.savitzkygolay.settings.ChromatogramFilterSettings;
-import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.model.core.IChromatogram;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.selection.IChromatogramSelection;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignal;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignals;
@@ -26,22 +24,19 @@ import org.eclipse.chemclipse.model.signals.TotalScanSignalExtractor;
 
 public class DurbinWatsonProcessor {
 
-	private static final Logger logger = Logger.getLogger(DurbinWatsonProcessor.class);
-
 	public void run(IChromatogramSelection chromatogramSelection, IDurbinWatsonClassifierResult durbinWatsonClassifierResult) {
 
-		try {
-			/*
-			 * Extract the TIC signals.
-			 */
-			IChromatogram chromatogram = chromatogramSelection.getChromatogram();
-			TotalScanSignalExtractor signalExtractor = new TotalScanSignalExtractor(chromatogram);
-			ITotalScanSignals totalScanSignals = signalExtractor.getTotalScanSignals(chromatogramSelection, false);
-			double[] valuesOriginal = getScanSignalsAsArray(totalScanSignals);
-			durbinWatsonMain(valuesOriginal, durbinWatsonClassifierResult);
-		} catch(ChromatogramIsNullException e) {
-			logger.warn(e);
+		/*
+		 * Extract the TIC signals.
+		 */
+		IChromatogram chromatogram = chromatogramSelection.getChromatogram();
+		if(chromatogram == null) {
+			return;
 		}
+		TotalScanSignalExtractor signalExtractor = new TotalScanSignalExtractor(chromatogram);
+		ITotalScanSignals totalScanSignals = signalExtractor.getTotalScanSignals(chromatogramSelection, false);
+		double[] valuesOriginal = getScanSignalsAsArray(totalScanSignals);
+		durbinWatsonMain(valuesOriginal, durbinWatsonClassifierResult);
 	}
 
 	public void durbinWatsonMain(double[] valuesOriginal, IDurbinWatsonClassifierResult durbinWatsonClassifierResult) {

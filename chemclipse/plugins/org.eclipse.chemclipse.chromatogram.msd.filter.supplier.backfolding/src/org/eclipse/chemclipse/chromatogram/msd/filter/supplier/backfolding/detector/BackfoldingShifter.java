@@ -24,8 +24,6 @@ import org.eclipse.chemclipse.chromatogram.msd.filter.supplier.backfolding.suppo
 import org.eclipse.chemclipse.chromatogram.msd.peak.detector.settings.IPeakDetectorSettingsMSD;
 import org.eclipse.chemclipse.chromatogram.peak.detector.model.Threshold;
 import org.eclipse.chemclipse.chromatogram.peak.detector.support.IRawPeak;
-import org.eclipse.chemclipse.logging.core.Logger;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.signals.ExtendedTotalScanSignal;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignal;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignals;
@@ -53,8 +51,6 @@ import org.eclipse.core.runtime.IProgressMonitor;
  */
 public class BackfoldingShifter implements IBackfoldingShifter {
 
-	private static final Logger logger = Logger.getLogger(BackfoldingShifter.class);
-
 	@Override
 	public IExtractedIonSignals shiftIons(IChromatogramSelectionMSD chromatogramSelection, ChromatogramFilterSettings filterSettings, IProgressMonitor monitor) {
 
@@ -64,21 +60,20 @@ public class BackfoldingShifter implements IBackfoldingShifter {
 		 */
 		IExtractedIonSignals extractedIonSignalsShifted = null;
 		IChromatogramMSD chromatogram = chromatogramSelection.getChromatogram();
-		try {
-			IExtractedIonSignalExtractor extractedIonSignalExtractor = new ExtractedIonSignalExtractor(chromatogram);
-			extractedIonSignalsShifted = extractedIonSignalExtractor.getExtractedIonSignals(chromatogramSelection);
-			/*
-			 * There must be at least 1 backfolding run. Run the backfolding the
-			 * number of times given in getNumberOfBackfoldingRuns().
-			 */
-			int runs = filterSettings.getNumberOfBackfoldingRuns();
-			for(int run = 1; run <= runs; run++) {
-				String taskDescription = "Shift scans run (" + run + "/" + runs + ")";
-				monitor.subTask(taskDescription);
-				extractedIonSignalsShifted = calculateExtractedIonSignals(extractedIonSignalsShifted, taskDescription, filterSettings, monitor);
-			}
-		} catch(ChromatogramIsNullException e) {
-			logger.warn(e);
+		if(chromatogram == null) {
+			return extractedIonSignalsShifted;
+		}
+		IExtractedIonSignalExtractor extractedIonSignalExtractor = new ExtractedIonSignalExtractor(chromatogram);
+		extractedIonSignalsShifted = extractedIonSignalExtractor.getExtractedIonSignals(chromatogramSelection);
+		/*
+		 * There must be at least 1 backfolding run. Run the backfolding the
+		 * number of times given in getNumberOfBackfoldingRuns().
+		 */
+		int runs = filterSettings.getNumberOfBackfoldingRuns();
+		for(int run = 1; run <= runs; run++) {
+			String taskDescription = "Shift scans run (" + run + "/" + runs + ")";
+			monitor.subTask(taskDescription);
+			extractedIonSignalsShifted = calculateExtractedIonSignals(extractedIonSignalsShifted, taskDescription, filterSettings, monitor);
 		}
 		return extractedIonSignalsShifted;
 	}

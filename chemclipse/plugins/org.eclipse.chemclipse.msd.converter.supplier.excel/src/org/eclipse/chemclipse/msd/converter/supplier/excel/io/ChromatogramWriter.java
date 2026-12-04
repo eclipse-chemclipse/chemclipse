@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2011, 2025 Lablicate GmbH.
+ * Copyright (c) 2011, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -35,9 +35,7 @@ import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.eclipse.chemclipse.converter.exceptions.FileIsNotWriteableException;
 import org.eclipse.chemclipse.converter.io.AbstractChromatogramWriter;
-import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.model.core.IChromatogramOverview;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.msd.converter.io.IChromatogramMSDWriter;
 import org.eclipse.chemclipse.msd.converter.supplier.excel.internal.io.SpreadsheetWriter;
 import org.eclipse.chemclipse.msd.converter.supplier.excel.internal.support.PathHelper;
@@ -50,7 +48,6 @@ import org.eclipse.core.runtime.IProgressMonitor;
 
 public class ChromatogramWriter extends AbstractChromatogramWriter implements IChromatogramMSDWriter {
 
-	private static final Logger logger = Logger.getLogger(ChromatogramWriter.class);
 	public static final String RT_MILLISECONDS_COLUMN = "RT(milliseconds)";
 	public static final String RT_MINUTES_COLUMN = "RT(minutes)";
 	public static final String RI_COLUMN = "RI";
@@ -119,19 +116,15 @@ public class ChromatogramWriter extends AbstractChromatogramWriter implements IC
 		/*
 		 * Chromatographic data.
 		 */
-		try {
-			IExtractedIonSignalExtractor extractedIonSignalExtractor = new ExtractedIonSignalExtractor(chromatogram);
-			IExtractedIonSignals extractedIonSignals = extractedIonSignalExtractor.getExtractedIonSignals();
-			int startIon = extractedIonSignals.getStartIon();
-			int stopIon = extractedIonSignals.getStopIon();
-			/*
-			 * Header and Scans
-			 */
-			int rownumber = writeHeader(spreadsheetWriter, 0, startIon, stopIon, monitor);
-			writeScans(extractedIonSignals, spreadsheetWriter, styles, rownumber, startIon, stopIon, monitor);
-		} catch(ChromatogramIsNullException e) {
-			logger.warn(e);
-		}
+		IExtractedIonSignalExtractor extractedIonSignalExtractor = new ExtractedIonSignalExtractor(chromatogram);
+		IExtractedIonSignals extractedIonSignals = extractedIonSignalExtractor.getExtractedIonSignals();
+		int startIon = extractedIonSignals.getStartIon();
+		int stopIon = extractedIonSignals.getStopIon();
+		/*
+		 * Header and Scans
+		 */
+		int rownumber = writeHeader(spreadsheetWriter, 0, startIon, stopIon, monitor);
+		writeScans(extractedIonSignals, spreadsheetWriter, styles, rownumber, startIon, stopIon, monitor);
 		/*
 		 * End of sheet.
 		 */

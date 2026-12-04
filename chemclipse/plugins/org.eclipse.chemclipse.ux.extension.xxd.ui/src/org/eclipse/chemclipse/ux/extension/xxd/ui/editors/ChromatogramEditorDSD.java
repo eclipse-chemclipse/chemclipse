@@ -27,7 +27,6 @@ import org.eclipse.chemclipse.model.core.IChromatogram;
 import org.eclipse.chemclipse.model.core.IMeasurementResult;
 import org.eclipse.chemclipse.model.core.IScan;
 import org.eclipse.chemclipse.model.core.support.HeaderField;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.selection.IChromatogramSelection;
 import org.eclipse.chemclipse.model.supplier.IChromatogramSelectionProcessSupplier;
 import org.eclipse.chemclipse.model.support.HeaderUtil;
@@ -389,7 +388,7 @@ public class ChromatogramEditorDSD extends AbstractUpdater<ExtendedElectropherog
 		return supplierId;
 	}
 
-	private synchronized IChromatogramSelection loadChromatogramSelection(File file, String supplierId, boolean batch) throws ChromatogramIsNullException {
+	private synchronized IChromatogramSelection loadChromatogramSelection(File file, String supplierId, boolean batch) {
 
 		IChromatogramSelection chromatogramSelection = null;
 		ProgressMonitorDialog dialog = new ProgressMonitorDialog(shell);

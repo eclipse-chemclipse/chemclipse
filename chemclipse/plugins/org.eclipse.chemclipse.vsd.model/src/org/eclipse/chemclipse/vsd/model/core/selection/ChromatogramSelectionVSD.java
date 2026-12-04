@@ -13,7 +13,6 @@
 package org.eclipse.chemclipse.vsd.model.core.selection;
 
 import org.eclipse.chemclipse.model.core.IChromatogram;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.notifier.UpdateNotifier;
 import org.eclipse.chemclipse.model.selection.AbstractChromatogramSelection;
 import org.eclipse.chemclipse.vsd.model.core.IChromatogramVSD;
@@ -21,12 +20,12 @@ import org.eclipse.chemclipse.vsd.model.core.IScanVSD;
 
 public class ChromatogramSelectionVSD extends AbstractChromatogramSelection implements IChromatogramSelectionVSD {
 
-	public ChromatogramSelectionVSD(IChromatogramVSD chromatogram) throws ChromatogramIsNullException {
+	public ChromatogramSelectionVSD(IChromatogramVSD chromatogram) {
 
 		this(chromatogram, true);
 	}
 
-	public ChromatogramSelectionVSD(IChromatogramVSD chromatogram, boolean fireUpdate) throws ChromatogramIsNullException {
+	public ChromatogramSelectionVSD(IChromatogramVSD chromatogram, boolean fireUpdate) {
 
 		super(chromatogram);
 		reset(fireUpdate);

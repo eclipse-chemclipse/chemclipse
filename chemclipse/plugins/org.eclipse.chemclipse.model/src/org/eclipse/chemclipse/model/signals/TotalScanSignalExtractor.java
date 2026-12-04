@@ -15,7 +15,6 @@ package org.eclipse.chemclipse.model.signals;
 import org.eclipse.chemclipse.model.core.IChromatogram;
 import org.eclipse.chemclipse.model.core.IChromatogramOverview;
 import org.eclipse.chemclipse.model.core.IScan;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.selection.IChromatogramSelection;
 
 public class TotalScanSignalExtractor implements ITotalScanSignalExtractor {
@@ -26,13 +25,9 @@ public class TotalScanSignalExtractor implements ITotalScanSignalExtractor {
 	 * All values will be extracted from IChromatogram.
 	 * 
 	 * @param chromatogram
-	 * @throws ChromatogramIsNullException
 	 */
-	public TotalScanSignalExtractor(IChromatogram chromatogram) throws ChromatogramIsNullException {
+	public TotalScanSignalExtractor(IChromatogram chromatogram) {
 
-		if(chromatogram == null) {
-			throw new ChromatogramIsNullException();
-		}
 		this.chromatogram = chromatogram;
 	}
 
@@ -40,20 +35,11 @@ public class TotalScanSignalExtractor implements ITotalScanSignalExtractor {
 	 * The overview will be casted to IChromatogram.
 	 * 
 	 * @param chromatogramOverview
-	 * @throws ChromatogramIsNullException
 	 */
-	public TotalScanSignalExtractor(IChromatogramOverview chromatogramOverview) throws ChromatogramIsNullException {
+	public TotalScanSignalExtractor(IChromatogramOverview chromatogramOverview) {
 
-		if(chromatogramOverview == null) {
-			throw new ChromatogramIsNullException();
-		}
-		/*
-		 * Cast to chromatogram.
-		 */
 		if(chromatogramOverview instanceof IChromatogram genericChromatogram) {
 			this.chromatogram = genericChromatogram;
-		} else {
-			throw new ChromatogramIsNullException("Chromatogram Overview can't be casted to IChromatogram."); //$NON-NLS-1$
 		}
 	}
 

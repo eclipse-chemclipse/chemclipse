@@ -22,7 +22,6 @@ import java.util.Map;
 import org.eclipse.chemclipse.converter.exceptions.NoConverterAvailableException;
 import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.model.core.IScan;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.identifier.ILibraryInformation;
 import org.eclipse.chemclipse.model.notifier.UpdateNotifier;
 import org.eclipse.chemclipse.msd.converter.database.DatabaseConverter;
@@ -257,7 +256,7 @@ public class MassSpectrumEditor implements IMassSpectrumEditor {
 		}
 	}
 
-	private void importMassSpectrum(File file, boolean batch) throws ChromatogramIsNullException {
+	private void importMassSpectrum(File file, boolean batch) {
 
 		/*
 		 * Import the mass spectrum here, but do not set to the mass spectrum UI,

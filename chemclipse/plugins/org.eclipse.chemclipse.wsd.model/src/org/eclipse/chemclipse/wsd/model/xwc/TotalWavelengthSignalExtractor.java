@@ -14,7 +14,6 @@
 package org.eclipse.chemclipse.wsd.model.xwc;
 
 import org.eclipse.chemclipse.model.core.IMarkedTraces;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignal;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignals;
 import org.eclipse.chemclipse.model.signals.TotalScanSignal;
@@ -29,7 +28,7 @@ public class TotalWavelengthSignalExtractor extends TotalScanSignalExtractor imp
 
 	private IChromatogramWSD chromatogram;
 
-	public TotalWavelengthSignalExtractor(IChromatogramWSD chromatogram) throws ChromatogramIsNullException {
+	public TotalWavelengthSignalExtractor(IChromatogramWSD chromatogram) {
 
 		super(chromatogram);
 		this.chromatogram = chromatogram;
