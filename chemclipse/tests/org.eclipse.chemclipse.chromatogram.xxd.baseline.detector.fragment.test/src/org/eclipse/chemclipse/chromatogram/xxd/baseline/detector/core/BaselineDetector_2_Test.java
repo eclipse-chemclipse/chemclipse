@@ -38,7 +38,7 @@ public class BaselineDetector_2_Test {
 	}
 
 	@Test
-	public void testBaselineDetector_2() throws org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException {
+	public void testBaselineDetector_2() {
 
 		String detectorId = "";
 		IChromatogramSelectionMSD chromatogramSelection = new ChromatogramSelectionMSD(new ChromatogramMSD());

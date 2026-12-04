@@ -20,7 +20,6 @@ import java.util.Optional;
 
 import org.eclipse.chemclipse.model.core.IChromatogram;
 import org.eclipse.chemclipse.model.core.IScan;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.notifier.UpdateNotifier;
 import org.eclipse.chemclipse.model.selection.AbstractChromatogramSelection;
 import org.eclipse.chemclipse.support.traces.ITrace;
@@ -33,12 +32,12 @@ public class ChromatogramSelectionWSD extends AbstractChromatogramSelection impl
 
 	private List<ITrace> selectedWavelengths = new ArrayList<>();
 
-	public ChromatogramSelectionWSD(IChromatogramWSD chromatogram) throws ChromatogramIsNullException {
+	public ChromatogramSelectionWSD(IChromatogramWSD chromatogram) {
 
 		this(chromatogram, true);
 	}
 
-	public ChromatogramSelectionWSD(IChromatogramWSD chromatogram, boolean fireUpdate) throws ChromatogramIsNullException {
+	public ChromatogramSelectionWSD(IChromatogramWSD chromatogram, boolean fireUpdate) {
 
 		/*
 		 * Set all members to default values.<br/> This includes also to set a

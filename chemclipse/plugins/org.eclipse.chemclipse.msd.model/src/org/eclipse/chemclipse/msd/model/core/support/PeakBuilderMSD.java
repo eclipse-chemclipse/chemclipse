@@ -22,7 +22,6 @@ import org.eclipse.chemclipse.model.core.IPeakIntensityValues;
 import org.eclipse.chemclipse.model.core.MarkedTraceModus;
 import org.eclipse.chemclipse.model.core.MarkedTraces;
 import org.eclipse.chemclipse.model.core.PeakType;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.exceptions.PeakException;
 import org.eclipse.chemclipse.model.implementation.PeakIntensityValues;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignal;
@@ -661,15 +660,8 @@ public class PeakBuilderMSD {
 		if(chromatogram == null || scanRange == null || excludedIons == null) {
 			throw new PeakException("The given values must not be null.");
 		}
-		/*
-		 * Try to get the signals.
-		 */
-		try {
-			ITotalIonSignalExtractor totalIonSignalExtractor = new TotalIonSignalExtractor(chromatogram);
-			return totalIonSignalExtractor.getTotalIonSignals(scanRange.getStartScan(), scanRange.getStopScan(), excludedIons);
-		} catch(ChromatogramIsNullException e) {
-			throw new PeakException("The chromatogram must not be null.");
-		}
+		ITotalIonSignalExtractor totalIonSignalExtractor = new TotalIonSignalExtractor(chromatogram);
+		return totalIonSignalExtractor.getTotalIonSignals(scanRange.getStartScan(), scanRange.getStopScan(), excludedIons);
 	}
 
 	/**
@@ -681,15 +673,8 @@ public class PeakBuilderMSD {
 		if(chromatogram == null || scanRange == null) {
 			throw new PeakException("The given values must not be null.");
 		}
-		/*
-		 * Try to get the signals.
-		 */
-		try {
-			ITotalScanSignalExtractor totalIonSignalExtractor = new TotalScanSignalExtractor(chromatogram);
-			return totalIonSignalExtractor.getTotalScanSignals(scanRange.getStartScan(), scanRange.getStopScan());
-		} catch(ChromatogramIsNullException e) {
-			throw new PeakException("The chromatogram must not be null.");
-		}
+		ITotalScanSignalExtractor totalIonSignalExtractor = new TotalScanSignalExtractor(chromatogram);
+		return totalIonSignalExtractor.getTotalScanSignals(scanRange.getStartScan(), scanRange.getStopScan());
 	}
 
 	/**

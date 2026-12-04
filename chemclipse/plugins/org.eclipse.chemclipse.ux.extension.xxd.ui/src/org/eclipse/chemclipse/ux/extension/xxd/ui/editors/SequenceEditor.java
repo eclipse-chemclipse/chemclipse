@@ -19,7 +19,6 @@ import java.util.Map;
 import org.eclipse.chemclipse.converter.model.reports.ISequence;
 import org.eclipse.chemclipse.converter.model.reports.ISequenceRecord;
 import org.eclipse.chemclipse.logging.core.Logger;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.rcp.ui.icons.core.ApplicationImageFactory;
 import org.eclipse.chemclipse.rcp.ui.icons.core.IApplicationImage;
 import org.eclipse.chemclipse.rcp.ui.icons.core.IApplicationImageProvider;
@@ -131,7 +130,7 @@ public class SequenceEditor {
 		return sequence;
 	}
 
-	private synchronized ISequence<? extends ISequenceRecord> loadSequence(File file, Shell shell, boolean batch) throws ChromatogramIsNullException {
+	private synchronized ISequence<? extends ISequenceRecord> loadSequence(File file, Shell shell, boolean batch) {
 
 		ISequence<? extends ISequenceRecord> sequence = null;
 		ProgressMonitorDialog dialog = new ProgressMonitorDialog(shell);

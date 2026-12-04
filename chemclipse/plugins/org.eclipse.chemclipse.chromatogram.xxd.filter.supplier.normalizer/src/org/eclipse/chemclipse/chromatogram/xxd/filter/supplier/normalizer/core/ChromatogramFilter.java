@@ -21,7 +21,6 @@ import org.eclipse.chemclipse.chromatogram.xxd.filter.supplier.normalizer.except
 import org.eclipse.chemclipse.chromatogram.xxd.filter.supplier.normalizer.settings.FilterSettings;
 import org.eclipse.chemclipse.model.core.IChromatogram;
 import org.eclipse.chemclipse.model.core.IScan;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.selection.IChromatogramSelection;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignalExtractor;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignals;
@@ -54,19 +53,17 @@ public class ChromatogramFilter extends AbstractChromatogramFilter {
 	private void applyNormalizerFilter(IChromatogramSelection chromatogramSelection, float normalizationBase) throws FilterException {
 
 		IChromatogram chromatogram = chromatogramSelection.getChromatogram();
+		if(chromatogram == null) {
+			throw new FilterException("The chromatogram must be not null.");
+		}
 		int startScan = chromatogram.getScanNumber(chromatogramSelection.getStartRetentionTime());
 		int stopScan = chromatogram.getScanNumber(chromatogramSelection.getStopRetentionTime());
 		/*
 		 * Get and normalize the total ion signals.
 		 */
-		ITotalScanSignals totalScanSignals;
-		try {
-			ITotalScanSignalExtractor totalScanSignalExtractor = new TotalScanSignalExtractor(chromatogram);
-			totalScanSignals = totalScanSignalExtractor.getTotalScanSignals(startScan, stopScan);
-			TotalScanSignalsModifier.normalize(totalScanSignals, normalizationBase);
-		} catch(ChromatogramIsNullException e) {
-			throw new FilterException("The chromatogram must be not null.");
-		}
+		ITotalScanSignalExtractor totalScanSignalExtractor = new TotalScanSignalExtractor(chromatogram);
+		ITotalScanSignals totalScanSignals = totalScanSignalExtractor.getTotalScanSignals(startScan, stopScan);
+		TotalScanSignalsModifier.normalize(totalScanSignals, normalizationBase);
 		float normalizedAbundance;
 		/*
 		 * Iterate through all selected scans and set the freshly calculated

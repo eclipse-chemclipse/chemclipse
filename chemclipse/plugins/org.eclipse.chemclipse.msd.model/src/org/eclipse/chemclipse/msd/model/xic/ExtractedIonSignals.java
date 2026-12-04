@@ -20,7 +20,6 @@ import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.model.core.IMarkedTraces;
 import org.eclipse.chemclipse.model.core.MarkedTraceModus;
 import org.eclipse.chemclipse.model.core.MarkedTraces;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignal;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignals;
 import org.eclipse.chemclipse.model.signals.TotalScanSignal;
@@ -152,8 +151,6 @@ public class ExtractedIonSignals implements IExtractedIonSignals {
 				extractedIonSignal = getExtractedIonSignal(scan);
 				extractedIonSignal.setAbundance(ion, abundance, removePreviousAbundance);
 			}
-		} catch(ChromatogramIsNullException e) {
-			logger.error(e);
 		} catch(NoExtractedIonSignalStoredException e) {
 			logger.error(e);
 		}
@@ -391,10 +388,10 @@ public class ExtractedIonSignals implements IExtractedIonSignals {
 	 * @param retentionTime
 	 * @return int
 	 */
-	private int findClosestScan(int retentionTime) throws ChromatogramIsNullException {
+	private int findClosestScan(int retentionTime) {
 
 		if(chromatogram == null) {
-			throw new ChromatogramIsNullException();
+			return 0;
 		}
 		return chromatogram.getScanNumber(retentionTime);
 	}

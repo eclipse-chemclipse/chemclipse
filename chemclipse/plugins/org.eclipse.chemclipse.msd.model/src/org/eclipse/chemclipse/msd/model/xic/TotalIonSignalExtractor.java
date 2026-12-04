@@ -15,7 +15,6 @@ package org.eclipse.chemclipse.msd.model.xic;
 
 import org.eclipse.chemclipse.model.core.IMarkedTraces;
 import org.eclipse.chemclipse.model.core.IScan;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignal;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignals;
 import org.eclipse.chemclipse.model.signals.TotalScanSignal;
@@ -31,7 +30,7 @@ public class TotalIonSignalExtractor extends TotalScanSignalExtractor implements
 
 	private IChromatogramMSD chromatogram;
 
-	public TotalIonSignalExtractor(IChromatogramMSD chromatogram) throws ChromatogramIsNullException {
+	public TotalIonSignalExtractor(IChromatogramMSD chromatogram) {
 
 		super(chromatogram);
 		this.chromatogram = chromatogram;

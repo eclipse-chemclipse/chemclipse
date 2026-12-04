@@ -20,7 +20,6 @@ import java.util.NoSuchElementException;
 
 import org.eclipse.chemclipse.model.core.IChromatogram;
 import org.eclipse.chemclipse.model.core.IScan;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.selection.ChromatogramSelection;
 import org.eclipse.chemclipse.model.selection.IChromatogramSelection;
 
@@ -99,7 +98,7 @@ public class TotalScanSignals implements ITotalScanSignals {
 	}
 
 	// TODO JUnit
-	public TotalScanSignals(IChromatogram chromatogram) throws ChromatogramIsNullException {
+	public TotalScanSignals(IChromatogram chromatogram) {
 
 		this(new ChromatogramSelection(chromatogram));
 	}

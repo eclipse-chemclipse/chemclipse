@@ -21,7 +21,6 @@ import org.eclipse.chemclipse.chromatogram.xxd.filter.supplier.unitsumnormalizer
 import org.eclipse.chemclipse.chromatogram.xxd.filter.supplier.unitsumnormalizer.settings.FilterSettings;
 import org.eclipse.chemclipse.model.core.IChromatogram;
 import org.eclipse.chemclipse.model.core.IScan;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.exceptions.NoTotalSignalStoredException;
 import org.eclipse.chemclipse.model.selection.IChromatogramSelection;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignalExtractor;
@@ -58,6 +57,9 @@ public class ChromatogramFilter extends AbstractChromatogramFilter {
 		 * chromatogram selection.
 		 */
 		IChromatogram chromatogram = chromatogramSelection.getChromatogram();
+		if(chromatogram == null) {
+			throw new FilterException("The chromatogram must be not null.");
+		}
 		int startScan = chromatogram.getScanNumber(chromatogramSelection.getStartRetentionTime());
 		int stopScan = chromatogram.getScanNumber(chromatogramSelection.getStopRetentionTime());
 		/*
@@ -87,8 +89,6 @@ public class ChromatogramFilter extends AbstractChromatogramFilter {
 			 * End of calculation
 			 */
 			TotalScanSignalsModifier.unitSumNormalize(totalScanSignals, areaSumIntensity);
-		} catch(ChromatogramIsNullException e) {
-			throw new FilterException("The chromatogram must be not null.");
 		} catch(NoTotalSignalStoredException e) {
 			throw new FilterException("There were no total ion signals stored.");
 		}

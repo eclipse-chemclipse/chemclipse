@@ -13,8 +13,6 @@
  *******************************************************************************/
 package org.eclipse.chemclipse.chromatogram.xxd.process.supplier.batchprocess.core;
 
-import org.eclipse.chemclipse.logging.core.Logger;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.selection.IChromatogramSelection;
 import org.eclipse.chemclipse.model.supplier.IChromatogramSelectionProcessSupplier;
 import org.eclipse.chemclipse.model.types.DataType;
@@ -35,7 +33,6 @@ import org.osgi.service.component.annotations.Component;
 @Component(service = IBatchProcess.class)
 public class BatchProcess implements IBatchProcess {
 
-	private static final Logger logger = Logger.getLogger(BatchProcess.class);
 	private static final String DESCRIPTION = "Batch Processor";
 
 	@Override
@@ -58,25 +55,24 @@ public class BatchProcess implements IBatchProcess {
 			IProcessMethod processMethod = batchProcessJob.getProcessMethod();
 			for(IBatchProcessInputEntry chromatogramInput : batchProcessJob.getBatchProcessInputEntries()) {
 				String file = chromatogramInput.getInputFile();
-				try {
-					IProcessingInfo<IChromatogramSelection> inputProcessingInfo = chromatogramTypeSupport.getChromatogramSelection(file, monitor);
-					if(!inputProcessingInfo.hasErrorMessages()) {
-						IChromatogramSelection chromatogramSelection = inputProcessingInfo.getProcessingResult();
-						ProcessingInfo<?> processorResult = new ProcessingInfo<>();
-						AbstractProcessEntryContainer.applyProcessEntries(processMethod, new ProcessExecutionContext(monitor, processorResult, processSupplierContext), IChromatogramSelectionProcessSupplier.createConsumer(chromatogramSelection));
-						if(processorResult.hasErrorMessages()) {
-							processingInfo.addErrorMessage(DESCRIPTION, "Processing: " + file + " failed");
-						} else {
-							processingInfo.addInfoMessage(DESCRIPTION, "Processing: " + file + " completed");
-						}
-						processingInfo.addMessages(processorResult);
-					} else {
-						processingInfo.addErrorMessage(DESCRIPTION, "Failure to process: " + file);
-						processingInfo.addMessages(inputProcessingInfo);
+				IProcessingInfo<IChromatogramSelection> inputProcessingInfo = chromatogramTypeSupport.getChromatogramSelection(file, monitor);
+				if(!inputProcessingInfo.hasErrorMessages()) {
+					IChromatogramSelection chromatogramSelection = inputProcessingInfo.getProcessingResult();
+					if(chromatogramSelection == null || chromatogramSelection.getChromatogram() == null) {
+						processingInfo.addErrorMessage(DESCRIPTION, "Chromatogram is empty: " + file);
+						continue;
 					}
-				} catch(ChromatogramIsNullException e) {
-					logger.error(e);
-					processingInfo.addErrorMessage(DESCRIPTION, "Chromatogram is empty: " + file);
+					ProcessingInfo<?> processorResult = new ProcessingInfo<>();
+					AbstractProcessEntryContainer.applyProcessEntries(processMethod, new ProcessExecutionContext(monitor, processorResult, processSupplierContext), IChromatogramSelectionProcessSupplier.createConsumer(chromatogramSelection));
+					if(processorResult.hasErrorMessages()) {
+						processingInfo.addErrorMessage(DESCRIPTION, "Processing: " + file + " failed");
+					} else {
+						processingInfo.addInfoMessage(DESCRIPTION, "Processing: " + file + " completed");
+					}
+					processingInfo.addMessages(processorResult);
+				} else {
+					processingInfo.addErrorMessage(DESCRIPTION, "Failure to process: " + file);
+					processingInfo.addMessages(inputProcessingInfo);
 				}
 			}
 		}

@@ -37,7 +37,6 @@ import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.model.core.IMarkedTraces;
 import org.eclipse.chemclipse.model.core.IScan;
 import org.eclipse.chemclipse.model.core.PeakType;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignal;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignals;
 import org.eclipse.chemclipse.model.signals.TotalScanSignalsModifier;
@@ -263,40 +262,38 @@ public class PeakDetectorMSD extends BasePeakDetector implements IPeakDetectorMS
 	public static IFirstDerivativeDetectorSlopes getFirstDerivativeSlopes(IChromatogramSelectionMSD chromatogramSelection, int windowSize, IMarkedTraces<ITrace> filterIons) {
 
 		IChromatogramMSD chromatogram = chromatogramSelection.getChromatogram();
-		try {
-			ITotalIonSignalExtractor totalIonSignalExtractor = new TotalIonSignalExtractor(chromatogram);
-			ITotalScanSignals signals = totalIonSignalExtractor.getTotalIonSignals(chromatogramSelection, filterIons);
-			TotalScanSignalsModifier.normalize(signals, NORMALIZATION_BASE);
-			/*
-			 * Get the start and stop scan of the chromatogram selection.
-			 */
-			int startScan = signals.getStartScan();
-			int stopScan = signals.getStopScan();
-			IFirstDerivativeDetectorSlopes slopes = new FirstDerivativeDetectorSlopes(signals);
-			/*
-			 * Fill the slope list.
-			 */
-			for(int scan = startScan; scan < stopScan; scan++) {
-				ITotalScanSignal s1 = signals.getTotalScanSignal(scan);
-				ITotalScanSignal s2 = signals.getNextTotalScanSignal(scan);
-				if(s1 != null && s2 != null) {
-					IPoint p1 = new Point(s1.getRetentionTime(), s1.getTotalSignal());
-					IPoint p2 = new Point(s2.getRetentionTime(), s2.getTotalSignal());
-					IFirstDerivativeDetectorSlope slope = new FirstDerivativeDetectorSlope(p1, p2, s1.getRetentionTime());
-					slopes.add(slope);
-				}
-			}
-			/*
-			 * Moving average on the slopes
-			 */
-			if(windowSize != 0) {
-				slopes.calculateMovingAverage(windowSize);
-			}
-			return slopes;
-		} catch(ChromatogramIsNullException e) {
-			logger.warn(e.getLocalizedMessage(), e);
+		if(chromatogram == null) {
 			return null;
 		}
+		ITotalIonSignalExtractor totalIonSignalExtractor = new TotalIonSignalExtractor(chromatogram);
+		ITotalScanSignals signals = totalIonSignalExtractor.getTotalIonSignals(chromatogramSelection, filterIons);
+		TotalScanSignalsModifier.normalize(signals, NORMALIZATION_BASE);
+		/*
+		 * Get the start and stop scan of the chromatogram selection.
+		 */
+		int startScan = signals.getStartScan();
+		int stopScan = signals.getStopScan();
+		IFirstDerivativeDetectorSlopes slopes = new FirstDerivativeDetectorSlopes(signals);
+		/*
+		 * Fill the slope list.
+		 */
+		for(int scan = startScan; scan < stopScan; scan++) {
+			ITotalScanSignal s1 = signals.getTotalScanSignal(scan);
+			ITotalScanSignal s2 = signals.getNextTotalScanSignal(scan);
+			if(s1 != null && s2 != null) {
+				IPoint p1 = new Point(s1.getRetentionTime(), s1.getTotalSignal());
+				IPoint p2 = new Point(s2.getRetentionTime(), s2.getTotalSignal());
+				IFirstDerivativeDetectorSlope slope = new FirstDerivativeDetectorSlope(p1, p2, s1.getRetentionTime());
+				slopes.add(slope);
+			}
+		}
+		/*
+		 * Moving average on the slopes
+		 */
+		if(windowSize != 0) {
+			slopes.calculateMovingAverage(windowSize);
+		}
+		return slopes;
 	}
 
 	/**

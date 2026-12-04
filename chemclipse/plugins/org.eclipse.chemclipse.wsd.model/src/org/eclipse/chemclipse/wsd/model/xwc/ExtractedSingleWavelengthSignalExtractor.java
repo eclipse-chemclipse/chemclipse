@@ -26,7 +26,6 @@ import org.eclipse.chemclipse.model.core.IMarkedTraces;
 import org.eclipse.chemclipse.model.core.IScan;
 import org.eclipse.chemclipse.model.core.MarkedTraceModus;
 import org.eclipse.chemclipse.model.core.MarkedTraces;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.numeric.core.Point;
 import org.eclipse.chemclipse.numeric.equations.Equations;
 import org.eclipse.chemclipse.numeric.equations.LinearEquation;
@@ -48,13 +47,9 @@ public class ExtractedSingleWavelengthSignalExtractor implements IExtractedSingl
 	 * @param joinSignal
 	 *            if set true, signal, which has some wavelength, will be storage together and missing signal will be interpolated
 	 *            otherwise if signal contains discontinuity, it will be split to several IExtractedSingleWavelengthSignals objects.
-	 * @throws ChromatogramIsNullException
 	 */
-	public ExtractedSingleWavelengthSignalExtractor(IChromatogramWSD chromatogram, boolean joinSignal) throws ChromatogramIsNullException {
+	public ExtractedSingleWavelengthSignalExtractor(IChromatogramWSD chromatogram, boolean joinSignal) {
 
-		if(chromatogram == null) {
-			throw new ChromatogramIsNullException();
-		}
 		this.chromatogram = chromatogram;
 		this.joinSignal = joinSignal;
 	}

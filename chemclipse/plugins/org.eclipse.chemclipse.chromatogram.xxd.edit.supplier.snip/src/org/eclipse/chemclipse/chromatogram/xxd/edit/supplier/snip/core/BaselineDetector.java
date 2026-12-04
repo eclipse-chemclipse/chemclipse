@@ -25,7 +25,6 @@ import org.eclipse.chemclipse.chromatogram.xxd.edit.supplier.snip.calculator.Sni
 import org.eclipse.chemclipse.chromatogram.xxd.edit.supplier.snip.settings.BaselineDetectorSettings;
 import org.eclipse.chemclipse.model.baseline.IBaselineModel;
 import org.eclipse.chemclipse.model.core.IChromatogram;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.selection.IChromatogramSelection;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignal;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignalExtractor;
@@ -73,6 +72,9 @@ public class BaselineDetector extends AbstractBaselineDetector {
 	public static void calculateBaseline(IChromatogramSelection chromatogramSelection, BaselineDetectorSettings detectorSettings, IProgressMonitor monitor) {
 
 		IChromatogram chromatogram = chromatogramSelection.getChromatogram();
+		if(chromatogram == null) {
+			return;
+		}
 		int startScan = chromatogram.getScanNumber(chromatogramSelection.getStartRetentionTime());
 		int stopScan = chromatogram.getScanNumber(chromatogramSelection.getStopRetentionTime());
 		IScanRange scanRange = new ScanRange(startScan, stopScan);
@@ -90,43 +92,39 @@ public class BaselineDetector extends AbstractBaselineDetector {
 		/*
 		 * Calculate the Baseline
 		 */
-		try {
-			String specificTraces = detectorSettings.getSpecificTraces();
-			if(!specificTraces.isBlank()) {
-				if(chromatogram instanceof IChromatogramMSD chromatogramMSD) {
-					Set<Integer> ions = getUnitResolutionTraces(specificTraces);
-					if(!ions.isEmpty()) {
-						Map<Integer, ITotalScanSignals> totalScanSignalsMap = getExtractedIonSignals(chromatogramMSD, startScan, stopScan, ions);
-						SubMonitor subMonitor = SubMonitor.convert(monitor, ions.size());
-						for(int ion : ions) {
-							TraceNominalMSD traceNominalMSD = new TraceNominalMSD();
-							traceNominalMSD.setMZ(ion);
-							ITotalScanSignals totalScanSignals = totalScanSignalsMap.get(ion);
-							applyBaseline(totalScanSignals, chromatogram, startScan, stopScan, iterations, traceNominalMSD, subMonitor.newChild(1, SubMonitor.SUPPRESS_NONE));
-						}
-					} else {
-						applyBaselineTIC(chromatogramMSD, startScan, stopScan, iterations, monitor);
+		String specificTraces = detectorSettings.getSpecificTraces();
+		if(!specificTraces.isBlank()) {
+			if(chromatogram instanceof IChromatogramMSD chromatogramMSD) {
+				Set<Integer> ions = getUnitResolutionTraces(specificTraces);
+				if(!ions.isEmpty()) {
+					Map<Integer, ITotalScanSignals> totalScanSignalsMap = getExtractedIonSignals(chromatogramMSD, startScan, stopScan, ions);
+					SubMonitor subMonitor = SubMonitor.convert(monitor, ions.size());
+					for(int ion : ions) {
+						TraceNominalMSD traceNominalMSD = new TraceNominalMSD();
+						traceNominalMSD.setMZ(ion);
+						ITotalScanSignals totalScanSignals = totalScanSignalsMap.get(ion);
+						applyBaseline(totalScanSignals, chromatogram, startScan, stopScan, iterations, traceNominalMSD, subMonitor.newChild(1, SubMonitor.SUPPRESS_NONE));
 					}
-				} else if(chromatogram instanceof IChromatogramWSD chromatogramWSD) {
-					Set<Integer> wavelengths = getUnitResolutionTraces(specificTraces);
-					if(!wavelengths.isEmpty()) {
-						Map<Integer, ITotalScanSignals> totalScanSignalsMap = getExtractedWavelengthSignals(chromatogramWSD, startScan, stopScan, wavelengths);
-						SubMonitor subMonitor = SubMonitor.convert(monitor, wavelengths.size());
-						for(int wavelength : wavelengths) {
-							TraceRasteredWSD traceRasteredWSD = new TraceRasteredWSD();
-							traceRasteredWSD.setWavelength(wavelength);
-							ITotalScanSignals totalScanSignals = totalScanSignalsMap.get(wavelength);
-							applyBaseline(totalScanSignals, chromatogram, startScan, stopScan, iterations, traceRasteredWSD, subMonitor.newChild(1, SubMonitor.SUPPRESS_NONE));
-						}
-					} else {
-						applyBaselineTIC(chromatogramWSD, startScan, stopScan, iterations, monitor);
-					}
+				} else {
+					applyBaselineTIC(chromatogramMSD, startScan, stopScan, iterations, monitor);
 				}
-			} else {
-				applyBaselineTIC(chromatogram, startScan, stopScan, iterations, monitor);
+			} else if(chromatogram instanceof IChromatogramWSD chromatogramWSD) {
+				Set<Integer> wavelengths = getUnitResolutionTraces(specificTraces);
+				if(!wavelengths.isEmpty()) {
+					Map<Integer, ITotalScanSignals> totalScanSignalsMap = getExtractedWavelengthSignals(chromatogramWSD, startScan, stopScan, wavelengths);
+					SubMonitor subMonitor = SubMonitor.convert(monitor, wavelengths.size());
+					for(int wavelength : wavelengths) {
+						TraceRasteredWSD traceRasteredWSD = new TraceRasteredWSD();
+						traceRasteredWSD.setWavelength(wavelength);
+						ITotalScanSignals totalScanSignals = totalScanSignalsMap.get(wavelength);
+						applyBaseline(totalScanSignals, chromatogram, startScan, stopScan, iterations, traceRasteredWSD, subMonitor.newChild(1, SubMonitor.SUPPRESS_NONE));
+					}
+				} else {
+					applyBaselineTIC(chromatogramWSD, startScan, stopScan, iterations, monitor);
+				}
 			}
-		} catch(ChromatogramIsNullException e) {
-			return;
+		} else {
+			applyBaselineTIC(chromatogram, startScan, stopScan, iterations, monitor);
 		}
 	}
 

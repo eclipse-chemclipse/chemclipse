@@ -19,7 +19,6 @@ import java.util.List;
 
 import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.model.core.IChromatogram;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.notifier.UpdateNotifier;
 import org.eclipse.chemclipse.model.selection.AbstractChromatogramSelection;
 import org.eclipse.chemclipse.msd.model.core.IChromatogramMSD;
@@ -47,12 +46,12 @@ public class ChromatogramSelectionMSD extends AbstractChromatogramSelection impl
 
 	private static final Logger logger = Logger.getLogger(ChromatogramSelectionMSD.class);
 
-	public ChromatogramSelectionMSD(IChromatogramMSD chromatogram) throws ChromatogramIsNullException {
+	public ChromatogramSelectionMSD(IChromatogramMSD chromatogram) {
 
 		this(chromatogram, true);
 	}
 
-	public ChromatogramSelectionMSD(IChromatogramMSD chromatogram, boolean fireUpdate) throws ChromatogramIsNullException {
+	public ChromatogramSelectionMSD(IChromatogramMSD chromatogram, boolean fireUpdate) {
 
 		super(chromatogram);
 		/*

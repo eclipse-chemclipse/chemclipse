@@ -16,11 +16,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.eclipse.chemclipse.chromatogram.msd.filter.supplier.coda.exceptions.CodaCalculatorException;
-import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.model.core.IMarkedTraces;
 import org.eclipse.chemclipse.model.core.MarkedTraceModus;
 import org.eclipse.chemclipse.model.core.MarkedTraces;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.msd.model.core.IChromatogramMSD;
 import org.eclipse.chemclipse.msd.model.core.selection.IChromatogramSelectionMSD;
 import org.eclipse.chemclipse.msd.model.xic.ExtractedIonSignalExtractor;
@@ -31,7 +29,6 @@ import org.eclipse.chemclipse.support.traces.TraceNominalMSD;
 
 public class MassChromatographicQualityResult implements IMassChromatographicQualityResult {
 
-	private static final Logger logger = Logger.getLogger(MassChromatographicQualityResult.class);
 	private float dataReductionValue;
 	private IMarkedTraces<ITrace> excludedIons;
 
@@ -79,26 +76,25 @@ public class MassChromatographicQualityResult implements IMassChromatographicQua
 		List<Float> mcqs = new ArrayList<>();
 		float mcq;
 		IChromatogramMSD chromatogram = chromatogramSelection.getChromatogram();
-		try {
-			IExtractedIonSignalExtractor extractedIonSignalExtractor = new ExtractedIonSignalExtractor(chromatogram);
-			IExtractedIonSignals extractedIonSignals = extractedIonSignalExtractor.getExtractedIonSignals(chromatogramSelection);
-			int startIon = extractedIonSignals.getStartIon();
-			int stopIon = extractedIonSignals.getStopIon();
-			for(int ion = startIon; ion <= stopIon; ion++) {
-				mcq = CodaCalculator.getMCQValue(extractedIonSignals, windowSize, ion);
-				/*
-				 * Add the ion value to the excluded ion list?
-				 */
-				if(mcq < codaThreshold) {
-					excludedIons.add(new TraceNominalMSD(ion));
-				}
-				/*
-				 * Use mcqs to determine the data reduction value.
-				 */
-				mcqs.add(mcq);
+		if(chromatogram == null) {
+			return;
+		}
+		IExtractedIonSignalExtractor extractedIonSignalExtractor = new ExtractedIonSignalExtractor(chromatogram);
+		IExtractedIonSignals extractedIonSignals = extractedIonSignalExtractor.getExtractedIonSignals(chromatogramSelection);
+		int startIon = extractedIonSignals.getStartIon();
+		int stopIon = extractedIonSignals.getStopIon();
+		for(int ion = startIon; ion <= stopIon; ion++) {
+			mcq = CodaCalculator.getMCQValue(extractedIonSignals, windowSize, ion);
+			/*
+			 * Add the ion value to the excluded ion list?
+			 */
+			if(mcq < codaThreshold) {
+				excludedIons.add(new TraceNominalMSD(ion));
 			}
-		} catch(ChromatogramIsNullException e) {
-			logger.warn(e);
+			/*
+			 * Use mcqs to determine the data reduction value.
+			 */
+			mcqs.add(mcq);
 		}
 		dataReductionValue = calculateDataReductionValue(mcqs, codaThreshold);
 	}

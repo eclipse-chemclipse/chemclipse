@@ -28,7 +28,6 @@ import org.eclipse.chemclipse.chromatogram.xxd.peak.detector.supplier.truyols.su
 import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.model.core.IMarkedTraces;
 import org.eclipse.chemclipse.model.core.PeakType;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.selection.IChromatogramSelection;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignal;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignals;
@@ -81,16 +80,13 @@ public class PeakDetectorMSD extends AbstractPeakDetectorMSD {
 
 		IChromatogramMSD chromatogram = chromatogramSelection.getChromatogram();
 		List<IChromatogramPeakMSD> allPeaks = new ArrayList<>();
+		if(chromatogram == null) {
+			return allPeaks;
+		}
 		Collection<IMarkedTraces<ITrace>> filterIonsList = settings.getFilterIons();
 		for(IMarkedTraces<ITrace> filterIons : filterIonsList) {
-			ITotalScanSignals signals;
-			try {
-				ITotalIonSignalExtractor extractor = new TotalIonSignalExtractor(chromatogram);
-				signals = extractor.getTotalIonSignals(chromatogramSelection, filterIons);
-			} catch(ChromatogramIsNullException e) {
-				logger.warn(e.getLocalizedMessage(), e);
-				continue;
-			}
+			ITotalIonSignalExtractor extractor = new TotalIonSignalExtractor(chromatogram);
+			ITotalScanSignals signals = extractor.getTotalIonSignals(chromatogramSelection, filterIons);
 			int startScan = signals.getStartScan();
 			int size = signals.size();
 			double[] values = new double[size];

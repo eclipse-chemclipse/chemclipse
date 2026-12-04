@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2015, 2025 Lablicate GmbH.
+ * Copyright (c) 2015, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -13,11 +13,9 @@
 package org.eclipse.chemclipse.model.signals;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.eclipse.chemclipse.model.core.IChromatogram;
 import org.eclipse.chemclipse.model.core.IScan;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.implementation.Chromatogram;
 import org.eclipse.chemclipse.model.implementation.Scan;
 import org.junit.jupiter.api.Test;
@@ -37,15 +35,11 @@ public class TotalScanSignalExtractor_1_Test {
 		addScan(chromatogram, 2500, 3983.0f, 1);
 		assertEquals(false, chromatogram.containsScanCycles());
 
-		try {
-			ITotalScanSignalExtractor totalIonSignalExtractor = new TotalScanSignalExtractor(chromatogram);
-			ITotalScanSignals signals = totalIonSignalExtractor.getTotalScanSignals(1, 5, true, condenseCycleNumberScans);
-			assertEquals(2898.2f, signals.getMinSignal(), 0);
-			assertEquals(289830.65f, signals.getMaxSignal(), 0);
-			assertEquals(5, signals.size());
-		} catch(ChromatogramIsNullException e) {
-			assertTrue(false);
-		}
+		ITotalScanSignalExtractor totalIonSignalExtractor = new TotalScanSignalExtractor(chromatogram);
+		ITotalScanSignals signals = totalIonSignalExtractor.getTotalScanSignals(1, 5, true, condenseCycleNumberScans);
+		assertEquals(2898.2f, signals.getMinSignal(), 0);
+		assertEquals(289830.65f, signals.getMaxSignal(), 0);
+		assertEquals(5, signals.size());
 	}
 
 	@Test
@@ -59,15 +53,11 @@ public class TotalScanSignalExtractor_1_Test {
 		addScan(chromatogram, 2500, 3983.0f, 1);
 		assertEquals(false, chromatogram.containsScanCycles());
 
-		try {
-			ITotalScanSignalExtractor totalIonSignalExtractor = new TotalScanSignalExtractor(chromatogram);
-			ITotalScanSignals signals = totalIonSignalExtractor.getTotalScanSignals(1, 5, true, condenseCycleNumberScans);
-			assertEquals(433449.53f, signals.getMinSignal(), 0);
-			assertEquals(433449.53f, signals.getMaxSignal(), 0);
-			assertEquals(1, signals.size());
-		} catch(ChromatogramIsNullException e) {
-			assertTrue(false);
-		}
+		ITotalScanSignalExtractor totalIonSignalExtractor = new TotalScanSignalExtractor(chromatogram);
+		ITotalScanSignals signals = totalIonSignalExtractor.getTotalScanSignals(1, 5, true, condenseCycleNumberScans);
+		assertEquals(433449.53f, signals.getMinSignal(), 0);
+		assertEquals(433449.53f, signals.getMaxSignal(), 0);
+		assertEquals(1, signals.size());
 	}
 
 	@Test
@@ -81,15 +71,11 @@ public class TotalScanSignalExtractor_1_Test {
 		addScan(chromatogram, 2500, 3983.0f, 3);
 		assertEquals(true, chromatogram.containsScanCycles());
 
-		try {
-			ITotalScanSignalExtractor totalIonSignalExtractor = new TotalScanSignalExtractor(chromatogram);
-			ITotalScanSignals signals = totalIonSignalExtractor.getTotalScanSignals(1, 5, true, condenseCycleNumberScans);
-			assertEquals(2898.2f, signals.getMinSignal(), 0);
-			assertEquals(289830.65f, signals.getMaxSignal(), 0);
-			assertEquals(5, signals.size());
-		} catch(ChromatogramIsNullException e) {
-			assertTrue(false);
-		}
+		ITotalScanSignalExtractor totalIonSignalExtractor = new TotalScanSignalExtractor(chromatogram);
+		ITotalScanSignals signals = totalIonSignalExtractor.getTotalScanSignals(1, 5, true, condenseCycleNumberScans);
+		assertEquals(2898.2f, signals.getMinSignal(), 0);
+		assertEquals(289830.65f, signals.getMaxSignal(), 0);
+		assertEquals(5, signals.size());
 	}
 
 	@Test

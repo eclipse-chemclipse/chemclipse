@@ -19,7 +19,6 @@ import java.util.List;
 import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.model.core.IMarkedTraces;
 import org.eclipse.chemclipse.model.exceptions.AnalysisSupportException;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.msd.model.core.IChromatogramMSD;
 import org.eclipse.chemclipse.msd.model.core.ICombinedMassSpectrum;
 import org.eclipse.chemclipse.msd.model.core.selection.IChromatogramSelectionMSD;
@@ -84,12 +83,10 @@ public class Denoising {
 			 * Get the extracted ion signals and the calculator instance.
 			 */
 			IChromatogramMSD chromatogram = chromatogramSelection.getChromatogram();
-			IExtractedIonSignalExtractor extractedIonSignalExtractor;
-			try {
-				extractedIonSignalExtractor = new ExtractedIonSignalExtractor(chromatogram);
-			} catch(ChromatogramIsNullException e1) {
+			if(chromatogram == null) {
 				throw new FilterException("The chromatogram must be not null.");
 			}
+			IExtractedIonSignalExtractor extractedIonSignalExtractor = new ExtractedIonSignalExtractor(chromatogram);
 			subMonitor.worked(1);
 			/*
 			 * A -> Remove the predefined ions.

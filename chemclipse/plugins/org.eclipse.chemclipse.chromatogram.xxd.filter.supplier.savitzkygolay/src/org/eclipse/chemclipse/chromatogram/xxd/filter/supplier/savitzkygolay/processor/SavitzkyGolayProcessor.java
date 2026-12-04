@@ -21,7 +21,6 @@ import org.eclipse.chemclipse.chromatogram.filter.result.ResultStatus;
 import org.eclipse.chemclipse.chromatogram.xxd.filter.supplier.savitzkygolay.settings.ChromatogramFilterSettings;
 import org.eclipse.chemclipse.model.core.IChromatogram;
 import org.eclipse.chemclipse.model.core.IScan;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.model.selection.IChromatogramSelection;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignal;
 import org.eclipse.chemclipse.model.signals.ITotalScanSignals;
@@ -32,43 +31,40 @@ public class SavitzkyGolayProcessor {
 
 	public static IChromatogramFilterResult smooth(IChromatogramSelection chromatogramSelection, boolean validatePositive, ChromatogramFilterSettings filterSettings, IProgressMonitor monitor) {
 
-		IChromatogramFilterResult chromatogramFilterResult;
-		try {
-			IChromatogram chromatogram = chromatogramSelection.getChromatogram();
-			TotalScanSignalExtractor signalExtractor = new TotalScanSignalExtractor(chromatogram);
-			ITotalScanSignals totalScanSignals = signalExtractor.getTotalScanSignals(chromatogramSelection, validatePositive);
-
-			double[] sgTic = smooth(totalScanSignals, filterSettings);
-			int i = 0;
-			for(ITotalScanSignal signal : totalScanSignals.getTotalScanSignals()) {
-				signal.setTotalSignal((float)sgTic[i++]);
-			}
-			/*
-			 * Apply the smoothed data to the chromatogram selection.
-			 */
-			int startScan = totalScanSignals.getStartScan();
-			int stopScan = totalScanSignals.getStopScan();
-
-			for(int scan = startScan; scan <= stopScan; scan++) {
-				monitor.subTask("Set Savitzky-Golay TIC: " + scan);
-				IScan scanRecord = chromatogram.getScan(scan);
-				/*
-				 * A value of 0 is not allowed in case of MSD data.
-				 * If it's FID data, it's possible to have negative values.
-				 */
-				float intensity = totalScanSignals.getTotalScanSignal(scan).getTotalSignal();
-				if(validatePositive && intensity <= 0.0f) {
-					intensity = 0.1f;
-				}
-				scanRecord.adjustTotalSignal(intensity);
-			}
-
-			chromatogram.setDirty(true);
-			chromatogramFilterResult = new ChromatogramFilterResult(ResultStatus.OK, MessageFormat.format("Smoothed {0} scans.", totalScanSignals.getTotalScanSignals().size()));
-		} catch(ChromatogramIsNullException e) {
-			chromatogramFilterResult = new ChromatogramFilterResult(ResultStatus.EXCEPTION, "Can't apply Savitzky-Golay filter on empty chromatogram.");
+		IChromatogram chromatogram = chromatogramSelection.getChromatogram();
+		if(chromatogram == null) {
+			return new ChromatogramFilterResult(ResultStatus.EXCEPTION, "Can't apply Savitzky-Golay filter on empty chromatogram.");
 		}
-		return chromatogramFilterResult;
+		TotalScanSignalExtractor signalExtractor = new TotalScanSignalExtractor(chromatogram);
+		ITotalScanSignals totalScanSignals = signalExtractor.getTotalScanSignals(chromatogramSelection, validatePositive);
+
+		double[] sgTic = smooth(totalScanSignals, filterSettings);
+		int i = 0;
+		for(ITotalScanSignal signal : totalScanSignals.getTotalScanSignals()) {
+			signal.setTotalSignal((float)sgTic[i++]);
+		}
+		/*
+		 * Apply the smoothed data to the chromatogram selection.
+		 */
+		int startScan = totalScanSignals.getStartScan();
+		int stopScan = totalScanSignals.getStopScan();
+
+		for(int scan = startScan; scan <= stopScan; scan++) {
+			monitor.subTask("Set Savitzky-Golay TIC: " + scan);
+			IScan scanRecord = chromatogram.getScan(scan);
+			/*
+			 * A value of 0 is not allowed in case of MSD data.
+			 * If it's FID data, it's possible to have negative values.
+			 */
+			float intensity = totalScanSignals.getTotalScanSignal(scan).getTotalSignal();
+			if(validatePositive && intensity <= 0.0f) {
+				intensity = 0.1f;
+			}
+			scanRecord.adjustTotalSignal(intensity);
+		}
+
+		chromatogram.setDirty(true);
+		return new ChromatogramFilterResult(ResultStatus.OK, MessageFormat.format("Smoothed {0} scans.", totalScanSignals.getTotalScanSignals().size()));
 	}
 
 	public static double[] smooth(double[] ticValues, SavitzkyGolayFilter filter) {

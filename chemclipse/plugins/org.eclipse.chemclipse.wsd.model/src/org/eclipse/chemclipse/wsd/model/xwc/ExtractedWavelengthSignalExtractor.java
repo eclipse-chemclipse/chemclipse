@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2017, 2025 Lablicate GmbH.
+ * Copyright (c) 2017, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -13,7 +13,6 @@
 package org.eclipse.chemclipse.wsd.model.xwc;
 
 import org.eclipse.chemclipse.model.core.IScan;
-import org.eclipse.chemclipse.model.exceptions.ChromatogramIsNullException;
 import org.eclipse.chemclipse.wsd.model.core.IChromatogramWSD;
 import org.eclipse.chemclipse.wsd.model.core.IScanWSD;
 import org.eclipse.chemclipse.wsd.model.core.selection.IChromatogramSelectionWSD;
@@ -26,13 +25,9 @@ public class ExtractedWavelengthSignalExtractor implements IExtractedWavelengthS
 	 * All values will be extracted from IChromatogram.
 	 * 
 	 * @param chromatogram
-	 * @throws ChromatogramIsNullException
 	 */
-	public ExtractedWavelengthSignalExtractor(IChromatogramWSD chromatogram) throws ChromatogramIsNullException {
+	public ExtractedWavelengthSignalExtractor(IChromatogramWSD chromatogram) {
 
-		if(chromatogram == null) {
-			throw new ChromatogramIsNullException();
-		}
 		this.chromatogram = chromatogram;
 	}
 
