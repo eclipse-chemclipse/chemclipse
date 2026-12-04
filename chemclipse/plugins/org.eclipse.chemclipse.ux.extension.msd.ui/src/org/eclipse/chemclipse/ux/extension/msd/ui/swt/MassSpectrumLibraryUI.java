@@ -25,7 +25,6 @@ import java.util.stream.Collectors;
 
 import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.model.cas.CasSupport;
-import org.eclipse.chemclipse.model.exceptions.ReferenceMustNotBeNullException;
 import org.eclipse.chemclipse.model.identifier.ComparisonResult;
 import org.eclipse.chemclipse.model.identifier.IIdentificationTarget;
 import org.eclipse.chemclipse.model.identifier.ILibraryInformation;
@@ -760,7 +759,7 @@ public class MassSpectrumLibraryUI extends Composite implements IExtendedPartUI 
 			if(libraryInformation != null) {
 				try {
 					identificationTarget = new IdentificationTarget(libraryInformation, ComparisonResult.COMPARISON_RESULT_BEST_MATCH);
-				} catch(ReferenceMustNotBeNullException e) {
+				} catch(NullPointerException e) {
 					logger.warn(e);
 				}
 			}

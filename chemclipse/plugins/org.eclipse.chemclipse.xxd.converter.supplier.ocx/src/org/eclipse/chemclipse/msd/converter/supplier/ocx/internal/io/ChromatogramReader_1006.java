@@ -32,7 +32,6 @@ import org.eclipse.chemclipse.model.core.IMethod;
 import org.eclipse.chemclipse.model.core.IPeakIntensityValues;
 import org.eclipse.chemclipse.model.core.PeakType;
 import org.eclipse.chemclipse.model.exceptions.PeakException;
-import org.eclipse.chemclipse.model.exceptions.ReferenceMustNotBeNullException;
 import org.eclipse.chemclipse.model.identifier.ChromatogramComparisonResult;
 import org.eclipse.chemclipse.model.identifier.ChromatogramLibraryInformation;
 import org.eclipse.chemclipse.model.identifier.ComparisonResult;
@@ -483,7 +482,7 @@ public class ChromatogramReader_1006 extends AbstractChromatogramReader {
 				identificationEntry.setIdentifier(identifier);
 				identificationEntry.setVerified(manuallyVerified);
 				peak.getTargets().add(identificationEntry);
-			} catch(ReferenceMustNotBeNullException e) {
+			} catch(NullPointerException e) {
 				logger.warn(e);
 			}
 		}
@@ -547,7 +546,7 @@ public class ChromatogramReader_1006 extends AbstractChromatogramReader {
 				identificationEntry.setIdentifier(identifier);
 				identificationEntry.setVerified(manuallyVerified);
 				massSpectrum.getTargets().add(identificationEntry);
-			} catch(ReferenceMustNotBeNullException e) {
+			} catch(NullPointerException e) {
 				logger.warn(e);
 			}
 		}
@@ -658,7 +657,7 @@ public class ChromatogramReader_1006 extends AbstractChromatogramReader {
 				identificationEntry.setIdentifier(identifier);
 				identificationEntry.setVerified(manuallyVerified);
 				chromatogram.getTargets().add(identificationEntry);
-			} catch(ReferenceMustNotBeNullException e) {
+			} catch(NullPointerException e) {
 				logger.warn(e);
 			}
 		}

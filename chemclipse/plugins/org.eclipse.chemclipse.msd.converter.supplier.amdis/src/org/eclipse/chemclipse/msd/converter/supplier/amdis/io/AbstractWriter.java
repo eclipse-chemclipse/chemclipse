@@ -23,7 +23,6 @@ import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.model.columns.ISeparationColumn;
 import org.eclipse.chemclipse.model.core.IChromatogramOverview;
 import org.eclipse.chemclipse.model.core.IPeak;
-import org.eclipse.chemclipse.model.exceptions.ReferenceMustNotBeNullException;
 import org.eclipse.chemclipse.model.identifier.ComparisonResult;
 import org.eclipse.chemclipse.model.identifier.IColumnIndexMarker;
 import org.eclipse.chemclipse.model.identifier.IIdentificationTarget;
@@ -181,7 +180,7 @@ public abstract class AbstractWriter {
 			 */
 			try {
 				identificationTarget = new IdentificationTarget(libraryMassSpectrum.getLibraryInformation(), ComparisonResult.COMPARISON_RESULT_NO_MATCH);
-			} catch(ReferenceMustNotBeNullException e) {
+			} catch(NullPointerException e) {
 				logger.warn(e);
 			}
 		} else if(massSpectrum instanceof IRegularMassSpectrum) {

@@ -19,7 +19,6 @@ import java.util.List;
 
 import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.model.core.IScan;
-import org.eclipse.chemclipse.model.exceptions.ReferenceMustNotBeNullException;
 import org.eclipse.chemclipse.model.identifier.IComparisonResult;
 import org.eclipse.chemclipse.model.identifier.IIdentificationTarget;
 import org.eclipse.chemclipse.model.identifier.ILibraryInformation;
@@ -48,7 +47,7 @@ public class TargetBuilderWSD {
 				identificationTarget.setIdentifier(identifier);
 				peakWSD.getTargets().add(identificationTarget);
 			}
-		} catch(ReferenceMustNotBeNullException e) {
+		} catch(NullPointerException e) {
 			logger.warn(e);
 		}
 		return identificationTarget;
@@ -63,7 +62,7 @@ public class TargetBuilderWSD {
 			IIdentificationTarget waveSpectrumTarget = new IdentificationTarget(libraryInformation, comparisonResult);
 			waveSpectrumTarget.setIdentifier(identifier);
 			unknown.getTargets().add(waveSpectrumTarget);
-		} catch(ReferenceMustNotBeNullException e) {
+		} catch(NullPointerException e) {
 			logger.warn(e);
 		}
 	}

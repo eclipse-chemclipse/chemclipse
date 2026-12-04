@@ -27,7 +27,6 @@ import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.model.comparator.PeakRetentionTimeComparator;
 import org.eclipse.chemclipse.model.core.IChromatogram;
 import org.eclipse.chemclipse.model.core.IPeak;
-import org.eclipse.chemclipse.model.exceptions.ReferenceMustNotBeNullException;
 import org.eclipse.chemclipse.model.identifier.IIdentificationTarget;
 import org.eclipse.chemclipse.model.identifier.IPeakComparisonResult;
 import org.eclipse.chemclipse.model.identifier.IPeakLibraryInformation;
@@ -382,7 +381,7 @@ public class PagePeakAssignment extends AbstractExtendedWizardPage {
 			 * Go to the next index.
 			 */
 			setCurrentIndexName(ACTION_INCREASE_INDEX);
-		} catch(ReferenceMustNotBeNullException e1) {
+		} catch(NullPointerException e1) {
 			logger.warn(e1);
 		}
 	}

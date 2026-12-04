@@ -19,7 +19,6 @@ import java.io.IOException;
 
 import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.model.core.IChromatogramOverview;
-import org.eclipse.chemclipse.model.exceptions.ReferenceMustNotBeNullException;
 import org.eclipse.chemclipse.model.identifier.ComparisonResult;
 import org.eclipse.chemclipse.model.identifier.IComparisonResult;
 import org.eclipse.chemclipse.model.identifier.IIdentificationTarget;
@@ -228,7 +227,7 @@ public class ChromatogramReader extends AbstractChromatogramMSDReader {
 							}
 							massSpectrum.getTargets().add(identificationTarget);
 							identificationTarget = null;
-						} catch(ReferenceMustNotBeNullException e) {
+						} catch(NullPointerException e) {
 							logger.warn(e);
 						}
 					} else if(line.startsWith(RetentionIndexSupport.RETENTION_INDEX_MARKER)) {

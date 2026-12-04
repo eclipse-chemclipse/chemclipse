@@ -27,7 +27,6 @@ import org.eclipse.chemclipse.csd.converter.supplier.jcampdx.model.VendorScan;
 import org.eclipse.chemclipse.csd.model.core.IChromatogramCSD;
 import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.model.core.IChromatogramOverview;
-import org.eclipse.chemclipse.model.exceptions.ReferenceMustNotBeNullException;
 import org.eclipse.chemclipse.model.identifier.ComparisonResult;
 import org.eclipse.chemclipse.model.identifier.IComparisonResult;
 import org.eclipse.chemclipse.model.identifier.IIdentificationTarget;
@@ -177,7 +176,7 @@ public class ChromatogramReader extends AbstractChromatogramCSDReader {
 									IComparisonResult comparisonResult = new ComparisonResult(matchFactor, matchFactor, 0.0f, 0.0f);
 									IIdentificationTarget scanTargetCSD = new IdentificationTarget(libraryInformation, comparisonResult);
 									scan.getTargets().add(scanTargetCSD);
-								} catch(ReferenceMustNotBeNullException e) {
+								} catch(NullPointerException e) {
 									logger.warn(e);
 								}
 							}

@@ -20,7 +20,6 @@ import java.util.Set;
 import java.util.zip.ZipFile;
 
 import org.eclipse.chemclipse.logging.core.Logger;
-import org.eclipse.chemclipse.model.exceptions.ReferenceMustNotBeNullException;
 import org.eclipse.chemclipse.model.identifier.ComparisonResult;
 import org.eclipse.chemclipse.model.identifier.IComparisonResult;
 import org.eclipse.chemclipse.model.identifier.IIdentificationTarget;
@@ -175,7 +174,7 @@ public class ReaderProxy_1005 extends AbstractZipReader implements IReaderProxy 
 				IIdentificationTarget identificationEntry = new IdentificationTarget(libraryInformation, comparisonResult);
 				identificationEntry.setIdentifier(identifier);
 				massSpectrum.getTargets().add(identificationEntry);
-			} catch(ReferenceMustNotBeNullException e) {
+			} catch(NullPointerException e) {
 				logger.warn(e);
 			}
 		}

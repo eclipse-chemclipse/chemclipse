@@ -14,7 +14,6 @@
 package org.eclipse.chemclipse.model.implementation;
 
 import org.eclipse.chemclipse.model.core.IScan;
-import org.eclipse.chemclipse.model.exceptions.ReferenceMustNotBeNullException;
 import org.eclipse.chemclipse.model.identifier.AbstractIdentificationTarget;
 import org.eclipse.chemclipse.model.identifier.IComparisonResult;
 import org.eclipse.chemclipse.model.identifier.IIdentificationTarget;
@@ -29,12 +28,12 @@ public class IdentificationTarget extends AbstractIdentificationTarget implement
 	private static final long serialVersionUID = 4894831489940672007L;
 	private IScan libraryScan;
 
-	public IdentificationTarget(ILibraryInformation libraryInformation, IComparisonResult comparisonResult) throws ReferenceMustNotBeNullException {
+	public IdentificationTarget(ILibraryInformation libraryInformation, IComparisonResult comparisonResult) {
 
 		this(libraryInformation, comparisonResult, null);
 	}
 
-	public IdentificationTarget(ILibraryInformation libraryInformation, IComparisonResult comparisonResult, String identifier) throws ReferenceMustNotBeNullException {
+	public IdentificationTarget(ILibraryInformation libraryInformation, IComparisonResult comparisonResult, String identifier) {
 
 		super(libraryInformation, comparisonResult);
 		if(identifier != null) {

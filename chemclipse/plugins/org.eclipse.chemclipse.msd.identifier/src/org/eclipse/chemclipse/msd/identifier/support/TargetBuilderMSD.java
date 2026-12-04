@@ -20,7 +20,6 @@ import java.util.List;
 import java.util.Set;
 
 import org.eclipse.chemclipse.logging.core.Logger;
-import org.eclipse.chemclipse.model.exceptions.ReferenceMustNotBeNullException;
 import org.eclipse.chemclipse.model.identifier.IComparisonResult;
 import org.eclipse.chemclipse.model.identifier.IIdentificationTarget;
 import org.eclipse.chemclipse.model.identifier.ILibraryInformation;
@@ -70,7 +69,7 @@ public class TargetBuilderMSD {
 		try {
 			peakTarget = new IdentificationTarget(libraryInformation, comparisonResult);
 			peakTarget.setIdentifier(identifier);
-		} catch(ReferenceMustNotBeNullException e) {
+		} catch(NullPointerException e) {
 			logger.warn(e);
 		}
 		return peakTarget;
@@ -87,7 +86,7 @@ public class TargetBuilderMSD {
 			identificationTarget = new IdentificationTarget(libraryInformation, comparisonResult);
 			identificationTarget.setIdentifier(identifier);
 			peakMSD.getTargets().add(identificationTarget);
-		} catch(ReferenceMustNotBeNullException e) {
+		} catch(NullPointerException e) {
 			logger.warn(e);
 		}
 		return identificationTarget;
@@ -109,7 +108,7 @@ public class TargetBuilderMSD {
 			identificationEntry = new IdentificationTarget(libraryInformation, comparisonResult);
 			identificationEntry.setIdentifier(identifier);
 			identificationEntry.setLibraryScan(reference);
-		} catch(ReferenceMustNotBeNullException e) {
+		} catch(NullPointerException e) {
 			logger.warn(e);
 		}
 		return identificationEntry;
@@ -124,7 +123,7 @@ public class TargetBuilderMSD {
 			IIdentificationTarget massSpectrumTarget = new IdentificationTarget(libraryInformation, comparisonResult);
 			massSpectrumTarget.setIdentifier(identifier);
 			unknown.getTargets().add(massSpectrumTarget);
-		} catch(ReferenceMustNotBeNullException e) {
+		} catch(NullPointerException e) {
 			logger.warn(e);
 		}
 	}
