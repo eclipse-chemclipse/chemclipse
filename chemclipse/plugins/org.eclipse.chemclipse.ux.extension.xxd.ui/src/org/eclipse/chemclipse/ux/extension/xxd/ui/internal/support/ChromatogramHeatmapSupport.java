@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2012, 2025 Lablicate GmbH.
+ * Copyright (c) 2012, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -195,15 +195,13 @@ public class ChromatogramHeatmapSupport {
 		return Optional.of(new ChromatogramHeatmapData(arrayWrapper, axisRangeWidth, axisRangeHeight, minimum, maximum, dataWidth, dataHeight));
 	}
 
-	private Optional<ChromatogramHeatmapData> getHeatmap(IChromatogramTSD chromatogram, double scaleIntensityMin, double scaleIntensityMax) {
+	private Optional<ChromatogramHeatmapData> getHeatmap(IChromatogramTSD chromatogramTSD, double scaleIntensityMin, double scaleIntensityMax) {
 
-		/*
-		 * TODO
-		 */
-		if(TypeTSD.GCxGC_MS.equals(chromatogram.getTypeTSD())) {
-			return getHeatmapType2(chromatogram, scaleIntensityMin, scaleIntensityMax);
+		TypeTSD typeTSD = chromatogramTSD.getTypeTSD();
+		if(TypeTSD.GCxGC_FID.equals(typeTSD) || TypeTSD.GCxGC_MS.equals(typeTSD)) {
+			return getHeatmapType2(chromatogramTSD, scaleIntensityMin, scaleIntensityMax);
 		} else {
-			return getHeatmapType1(chromatogram, scaleIntensityMin, scaleIntensityMax);
+			return getHeatmapType1(chromatogramTSD, scaleIntensityMin, scaleIntensityMax);
 		}
 	}
 
