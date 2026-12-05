@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2021, 2025 Lablicate GmbH.
+ * Copyright (c) 2021, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -22,6 +22,7 @@ import org.eclipse.chemclipse.converter.chromatogram.ChromatogramSupplier;
 import org.eclipse.chemclipse.converter.chromatogram.IChromatogramConverter;
 import org.eclipse.chemclipse.converter.chromatogram.IChromatogramConverterSupport;
 import org.eclipse.chemclipse.converter.core.Converter;
+import org.eclipse.chemclipse.converter.core.IFileContentMatcher;
 import org.eclipse.chemclipse.model.core.IChromatogram;
 import org.eclipse.chemclipse.model.core.IChromatogramOverview;
 import org.eclipse.chemclipse.msd.converter.chromatogram.ChromatogramConverterMSD;
@@ -203,7 +204,14 @@ public class ChromatogramConverterTSD implements IChromatogramConverter<IChromat
 			String extension = converterServiceTSD.getFileExtension().toLowerCase();
 			if(name.endsWith(extension)) {
 				IImportConverterTSD importConverterTSD = converterServiceTSD.getImportConverter();
-				return importConverterTSD.convert(file, monitor);
+				IFileContentMatcher fileContentMatcher = converterServiceTSD.getFileContentMatcher();
+				if(fileContentMatcher != null) {
+					if(fileContentMatcher.checkFileFormat(file)) {
+						return importConverterTSD.convert(file, monitor);
+					}
+				} else {
+					return importConverterTSD.convert(file, monitor);
+				}
 			}
 		}
 
