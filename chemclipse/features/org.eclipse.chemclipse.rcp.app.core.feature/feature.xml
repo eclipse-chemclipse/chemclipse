@@ -141,10 +141,6 @@
          version="0.0.0"/>
 
    <plugin
-         id="org.eclipse.ui.views.properties.tabbed"
-         version="0.0.0"/>
-
-   <plugin
          id="org.eclipse.ui.workbench.texteditor"
          version="0.0.0"/>
 
