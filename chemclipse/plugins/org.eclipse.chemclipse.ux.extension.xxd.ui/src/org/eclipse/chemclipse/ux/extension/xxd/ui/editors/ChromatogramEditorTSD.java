@@ -124,16 +124,28 @@ public class ChromatogramEditorTSD implements IChemClipseEditor {
 		if(object instanceof Map<?, ?> map) {
 			File file = new File((String)map.get(EditorSupport.MAP_FILE));
 			boolean batch = (boolean)map.get(EditorSupport.MAP_BATCH);
-			chromatogram = loadChromatogram(file, batch);
+			chromatogram = loadChromatogram(file, getSupplierId(map), batch);
 		}
 
 		return chromatogram;
 	}
 
-	private IChromatogramTSD loadChromatogram(File file, boolean batch) {
+	/**
+	 * The converter selected by the user, e.g. in the Data Explorer. Could be null.
+	 */
+	private String getSupplierId(Map<?, ?> map) {
+
+		if(map.get(EditorSupport.MAP_SUPPLIER_ID) instanceof String value && !value.isBlank()) {
+			return value.trim();
+		}
+
+		return null;
+	}
+
+	private IChromatogramTSD loadChromatogram(File file, String supplierId, boolean batch) {
 
 		ProgressMonitorDialog dialog = new ProgressMonitorDialog(shell);
-		ImportRunnableTSD runnable = new ImportRunnableTSD(file);
+		ImportRunnableTSD runnable = new ImportRunnableTSD(file, supplierId);
 		try {
 			/*
 			 * No fork, otherwise it might crash when loading the data takes too long.
@@ -150,5 +162,4 @@ public class ChromatogramEditorTSD implements IChemClipseEditor {
 		chromatogramFile = file;
 		return runnable.getChromatogram();
 	}
-
 }
