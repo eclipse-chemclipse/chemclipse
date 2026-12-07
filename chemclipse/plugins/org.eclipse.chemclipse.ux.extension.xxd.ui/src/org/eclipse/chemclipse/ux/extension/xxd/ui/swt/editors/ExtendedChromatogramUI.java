@@ -143,6 +143,7 @@ import org.eclipse.chemclipse.ux.extension.xxd.ui.swt.ChromatogramReferencesUI;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.swt.IToolbarConfig;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.swt.ProcessorToolbarUI;
 import org.eclipse.chemclipse.vsd.model.core.IChromatogramVSD;
+import org.eclipse.chemclipse.vsd.model.core.selection.IChromatogramSelectionVSD;
 import org.eclipse.chemclipse.wsd.model.core.IChromatogramWSD;
 import org.eclipse.chemclipse.wsd.model.core.selection.IChromatogramSelectionWSD;
 import org.eclipse.chemclipse.xxd.process.comparators.CategoryNameComparator;
@@ -891,9 +892,9 @@ public class ExtendedChromatogramUI extends Composite implements IToolbarConfig,
 			 */
 			rangeRestriction.setZeroY(true);
 			rangeRestriction.setForceZeroMinY(preferenceStore.getBoolean(PreferenceSupplier.P_CHROMATOGRAM_FORCE_ZERO_MIN_Y_MSD));
-		} else if(chromatogramSelection instanceof IChromatogramSelectionCSD || chromatogramSelection instanceof IChromatogramSelectionWSD || chromatogramSelection instanceof IChromatogramSelectionFSD) {
+		} else if(chromatogramSelection instanceof IChromatogramSelectionCSD || chromatogramSelection instanceof IChromatogramSelectionWSD || chromatogramSelection instanceof IChromatogramSelectionFSD || chromatogramSelection instanceof IChromatogramSelectionVSD) {
 			/*
-			 * FID, DAD and FLD could contain negative scan intensities.
+			 * FID, DAD, FLD and IR could contain negative scan intensities.
 			 * setForceZeroMinY(true) would display only 0 or positive scan intensities.
 			 */
 			rangeRestriction.setZeroY(false);
