@@ -14,7 +14,6 @@ package org.eclipse.chemclipse.tsd.converter.chromatogram.model;
 
 import java.io.File;
 
-import org.eclipse.chemclipse.converter.core.AbstractMagicNumberMatcher;
 import org.eclipse.chemclipse.converter.core.IFileContentMatcher;
 import org.eclipse.chemclipse.converter.core.IMagicNumberMatcher;
 import org.eclipse.chemclipse.model.settings.IProcessSettings;
@@ -44,13 +43,8 @@ public class ConverterAdapterServiceTSD implements IConverterServiceTSD {
 	@Override
 	public IMagicNumberMatcher getMagicNumberMatcher() {
 
-		return new AbstractMagicNumberMatcher() {
-
-			@Override
-			public boolean checkFileFormat(File file) {
-
-				return checkFileExtension(file, supplier.getFileExtension());
-			}
+		return (File file) -> {
+			return supplier.isMatchMagicNumber(file);
 		};
 	}
 
