@@ -303,6 +303,7 @@ public class ChromatogramPeakChart extends ChromatogramChart implements ITraceSu
 			ILineSeriesData lineSeriesDataTIC = chromatogramChartSupport.getLineSeriesData(chromatogramSelection, SERIES_ID_CHROMATOGRAM_TIC, DisplayType.TIC, colorTIC, false);
 			ILineSeriesSettings settingsTIC = lineSeriesDataTIC.getSettings();
 			settingsTIC.setEnableArea(enableChromatogramArea);
+			settingsTIC.setAreaFromLowerBound(true);
 			settingsTIC.setVisible(peakChartSettings.isShowChromatogramTIC());
 			lineSeriesDataList.add(lineSeriesDataTIC);
 
@@ -314,6 +315,7 @@ public class ChromatogramPeakChart extends ChromatogramChart implements ITraceSu
 					ILineSeriesData lineSeriesDataXIC = chromatogramChartSupport.getLineSeriesData(chromatogramSelectionMSD, SERIES_ID_CHROMATOGRAM_XIC, DisplayType.XIC, colorActive, false);
 					ILineSeriesSettings settingsXIC = lineSeriesDataXIC.getSettings();
 					settingsXIC.setEnableArea(enableChromatogramArea);
+					settingsXIC.setAreaFromLowerBound(true);
 					settingsXIC.setVisible(peakChartSettings.isShowChromatogramTraces());
 					lineSeriesDataList.add(lineSeriesDataXIC);
 				} else if(chromatogramSelection instanceof IChromatogramSelectionWSD chromatogramSelectionWSD) {
@@ -323,6 +325,7 @@ public class ChromatogramPeakChart extends ChromatogramChart implements ITraceSu
 					ILineSeriesData lineSeriesDataSWC = chromatogramChartSupport.getLineSeriesData(chromatogramSelectionWSD, SERIES_ID_CHROMATOGRAM_SWC, DisplayType.SWC, colorActive, false);
 					ILineSeriesSettings settingsSWC = lineSeriesDataSWC.getSettings();
 					settingsSWC.setEnableArea(enableChromatogramArea);
+					settingsSWC.setAreaFromLowerBound(true);
 					settingsSWC.setVisible(peakChartSettings.isShowChromatogramTraces());
 					lineSeriesDataList.add(lineSeriesDataSWC);
 				}
