@@ -289,6 +289,7 @@ public class ScanChartUI extends ScrollableChart {
 				List<ILineSeriesData> lineSeriesDataList = new ArrayList<>();
 				ILineSeriesData lineSeriesData = scanChartSupport.getLineSeriesData(scan, "", false);
 				lineSeriesData.getSettings().setLineColor(colorScan1);
+				lineSeriesData.getSettings().setAreaFromLowerBound(true);
 				lineSeriesDataList.add(lineSeriesData);
 				addLineSeriesData(lineSeriesDataList);
 			} else {

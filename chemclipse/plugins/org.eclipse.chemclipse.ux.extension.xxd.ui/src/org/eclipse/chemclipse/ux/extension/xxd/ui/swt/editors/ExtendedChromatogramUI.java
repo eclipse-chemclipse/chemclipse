@@ -935,6 +935,7 @@ public class ExtendedChromatogramUI extends Composite implements IToolbarConfig,
 		Color color = Colors.getColor(preferenceStore.getString(PreferenceSupplier.P_COLOR_CHROMATOGRAM));
 		ILineSeriesData lineSeriesData = chromatogramChartSupport.getLineSeriesData(chromatogramSelection, SERIES_ID_CHROMATOGRAM, displayType, color, false);
 		lineSeriesData.getSettings().setEnableArea(enableChromatogramArea);
+		lineSeriesData.getSettings().setAreaFromLowerBound(true);
 		lineSeriesDataList.add(lineSeriesData);
 	}
 
@@ -1178,6 +1179,7 @@ public class ExtendedChromatogramUI extends Composite implements IToolbarConfig,
 			ILineSeriesData lineSeriesData = null;
 			lineSeriesData = chromatogramChartSupport.getLineSeriesDataBaseline(chromatogramSelection, SERIES_ID_BASELINE, displayType, color, false);
 			lineSeriesData.getSettings().setEnableArea(enableBaselineArea);
+			lineSeriesData.getSettings().setAreaFromLowerBound(true);
 			lineSeriesDataList.add(lineSeriesData);
 		}
 	}
