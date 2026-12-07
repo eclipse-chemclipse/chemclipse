@@ -45,10 +45,6 @@
    </requires>
 
    <plugin
-         id="org.apache.lucene.core"
-         version="0.0.0"/>
-
-   <plugin
          id="org.eclipse.core.filebuffers"
          version="0.0.0"/>
 
@@ -78,26 +74,6 @@
 
    <plugin
          id="org.eclipse.equinox.security.ui"
-         version="0.0.0"/>
-
-   <plugin
-         id="org.eclipse.jetty.http"
-         version="0.0.0"/>
-
-   <plugin
-         id="org.eclipse.jetty.io"
-         version="0.0.0"/>
-
-   <plugin
-         id="org.eclipse.jetty.security"
-         version="0.0.0"/>
-
-   <plugin
-         id="org.eclipse.jetty.server"
-         version="0.0.0"/>
-
-   <plugin
-         id="org.eclipse.jetty.util"
          version="0.0.0"/>
 
    <plugin
