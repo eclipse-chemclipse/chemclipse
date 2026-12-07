@@ -40,16 +40,8 @@
          id="org.eclipse.license"
          version="0.0.0"/>
 
-   <requires>
-      <import plugin="org.eclipse.ui.views.log"/>
-   </requires>
-
    <plugin
          id="org.eclipse.core.filebuffers"
-         version="0.0.0"/>
-
-   <plugin
-         id="org.eclipse.core.filesystem"
          version="0.0.0"/>
 
    <plugin
@@ -57,35 +49,11 @@
          version="0.0.0"/>
 
    <plugin
-         id="org.eclipse.core.resources"
-         version="0.0.0"/>
-
-   <plugin
          id="org.eclipse.core.variables"
          version="0.0.0"/>
 
    <plugin
-         id="org.eclipse.draw2d"
-         version="0.0.0"/>
-
-   <plugin
-         id="org.eclipse.e4.core.services"
-         version="0.0.0"/>
-
-   <plugin
          id="org.eclipse.equinox.security.ui"
-         version="0.0.0"/>
-
-   <plugin
-         id="org.eclipse.jface.text"
-         version="0.0.0"/>
-
-   <plugin
-         id="org.eclipse.swt"
-         version="0.0.0"/>
-
-   <plugin
-         id="org.eclipse.text"
          version="0.0.0"/>
 
    <plugin
@@ -94,18 +62,6 @@
 
    <plugin
          id="org.eclipse.ui.editors"
-         version="0.0.0"/>
-
-   <plugin
-         id="org.eclipse.ui.forms"
-         version="0.0.0"/>
-
-   <plugin
-         id="org.eclipse.ui.navigator"
-         version="0.0.0"/>
-
-   <plugin
-         id="org.eclipse.ui.views"
          version="0.0.0"/>
 
    <plugin
@@ -158,10 +114,6 @@
 
    <plugin
          id="org.eclipse.ui.themes"
-         version="0.0.0"/>
-
-   <plugin
-         id="org.eclipse.e4.ui.ide"
          version="0.0.0"/>
 
 </feature>
