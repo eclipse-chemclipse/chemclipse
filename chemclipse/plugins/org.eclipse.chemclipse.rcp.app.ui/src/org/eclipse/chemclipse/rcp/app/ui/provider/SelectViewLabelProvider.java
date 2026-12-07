@@ -42,9 +42,6 @@ public class SelectViewLabelProvider extends LabelProvider implements ITableLabe
 		Image iconImage = null;
 		if(columnIndex == 0 && element instanceof MPart part && part.getIconURI() != null && !part.getIconURI().isEmpty()) {
 			try {
-				/*
-				 * TODO dispose image
-				 */
 				URI iconURI = new URI(part.getIconURI());
 				iconImage = imageMap.get(iconURI);
 				if(iconImage == null) {
