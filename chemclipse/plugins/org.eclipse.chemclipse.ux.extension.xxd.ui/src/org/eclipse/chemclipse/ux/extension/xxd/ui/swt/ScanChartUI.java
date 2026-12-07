@@ -624,7 +624,7 @@ public class ScanChartUI extends ScrollableChart {
 					labelPaintListener = null;
 				}
 				scanDataSupport.setDataTypeVSD(chartSettings);
-				rangeRestriction.setZeroY(true);
+				rangeRestriction.setZeroY(false);
 				break;
 			default:
 				scanDataSupport.setDataTypeMSD(chartSettings);
