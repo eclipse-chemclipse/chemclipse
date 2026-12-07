@@ -20,7 +20,6 @@
         <children xsi:type="menu:HandledMenuItem" xmi:id="_h0BcRTLzEeKMEOdllHiEaA" elementId="org.eclipse.chemclipse.rcp.app.ui.menu.item.quit" label="%Quit" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/delete.svg" command="_h0A1OjLzEeKMEOdllHiEaA"/>
       </children>
       <children xsi:type="menu:Menu" xmi:id="_QrQhQDiVEeKDEdWQrkwLnQ" elementId="org.eclipse.chemclipse.rcp.app.ui.menu.plugins" label="%Plugins">
-        <children xsi:type="menu:HandledMenuItem" xmi:id="_WAg5QDiWEeKDEdWQrkwLnQ" elementId="org.eclipse.chemclipse.rcp.app.ui.handledmenuitem.updates" visible="false" label="%CheckUpdates" iconURI="platform:/plugin/org.eclipse.chemclipse.rcp.ui.icons/icons/16x16/updates.gif" enabled="false" command="_LrC6QDiWEeKDEdWQrkwLnQ"/>
       </children>
       <children xsi:type="menu:Menu" xmi:id="_Kt7o8I40Ee-oY-nH1TVkXQ" elementId="org.eclipse.chemclipse.rcp.app.ui.menu.view" label="%View">
         <children xsi:type="menu:HandledMenuItem" xmi:id="_MBtwADilEeKDEdWQrkwLnQ" elementId="org.eclipse.chemclipse.rcp.app.ui.handledmenuitem.selectView" label="%SelectView" iconURI="platform:/plugin/org.eclipse.ui.views/icons/full/elcl16/new.svg" command="_ASbeYDilEeKDEdWQrkwLnQ"/>
@@ -99,7 +98,6 @@
         <children xsi:type="menu:HandledToolItem" xmi:id="_ULurUMDKEeOKxaD_PtepsA" elementId="org.eclipse.chemclipse.rcp.app.ui.handledtoolitem.help" visible="false" label="Help" iconURI="platform:/plugin/org.eclipse.help.ui/icons/etool16/help.svg" enabled="false" command="_zeEzsCaJEeOrR5M2kqmSOQ"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_dz9NIF6nEe2sw_cXqaBWMw" elementId="org.eclipse.chemclipse.rcp.app.ui.toolbar.plugins">
-        <children xsi:type="menu:HandledToolItem" xmi:id="_G9eogOToEeK3p9M57zVYqQ" elementId="org.eclipse.chemclipse.rcp.app.ui.handledtoolitem.updates" visible="false" label="Updates" iconURI="platform:/plugin/org.eclipse.chemclipse.rcp.ui.icons/icons/16x16/updates.gif" enabled="false" command="_LrC6QDiWEeKDEdWQrkwLnQ"/>
       </children>
       <children xsi:type="menu:ToolControl" xmi:id="_oBxRMHw0EfGlceNpx4XSsQ" elementId="PerspectiveSpacer" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.renderers.swt/org.eclipse.e4.ui.workbench.renderers.swt.LayoutModifierToolControl">
         <tags>stretch</tags>
@@ -128,7 +126,6 @@
   <handlers xmi:id="_Z6GHQDgEEeKBGer45Yb2dA" elementId="org.eclipse.chemclipse.rcp.app.ui.handler.save" contributionURI="bundleclass://org.eclipse.chemclipse.rcp.app.ui/org.eclipse.chemclipse.rcp.app.ui.handlers.SaveHandler" command="_SkvDQDgEEeKBGer45Yb2dA"/>
   <handlers xmi:id="_aMoBsDgEEeKBGer45Yb2dA" elementId="org.eclipse.chemclipse.rcp.app.ui.handler.saveAll" contributionURI="bundleclass://org.eclipse.chemclipse.rcp.app.ui/org.eclipse.chemclipse.rcp.app.ui.handlers.SaveAllHandler" command="_ZgJ9QDgEEeKBGer45Yb2dA"/>
   <handlers xmi:id="_aH8eIDiVEeKDEdWQrkwLnQ" elementId="org.eclipse.chemclipse.rcp.app.ui.handler.preferences" contributionURI="bundleclass://org.eclipse.chemclipse.rcp.app.ui/org.eclipse.chemclipse.rcp.app.ui.handlers.PreferencesHandler" command="_XevnQDiVEeKDEdWQrkwLnQ"/>
-  <handlers xmi:id="_PcJNUDiWEeKDEdWQrkwLnQ" elementId="org.eclipse.chemclipse.rcp.app.ui.handler.updates" contributionURI="bundleclass://org.eclipse.chemclipse.rcp.app.ui/org.eclipse.chemclipse.rcp.app.ui.handlers.UpdatesHandler" command="_LrC6QDiWEeKDEdWQrkwLnQ"/>
   <handlers xmi:id="_aXIewDiXEeKDEdWQrkwLnQ" elementId="org.eclipse.chemclipse.rcp.app.ui.handler.perspectiveSwitcher" contributionURI="bundleclass://org.eclipse.chemclipse.rcp.app.ui/org.eclipse.chemclipse.rcp.app.ui.handlers.PerspectiveSwitchHandler" command="_XUgbQDiXEeKDEdWQrkwLnQ"/>
   <handlers xmi:id="_E4KTYDilEeKDEdWQrkwLnQ" elementId="org.eclipse.chemclipse.rcp.app.ui.handler.selectView" contributionURI="bundleclass://org.eclipse.chemclipse.rcp.app.ui/org.eclipse.chemclipse.rcp.app.ui.handlers.SelectViewHandler" command="_ASbeYDilEeKDEdWQrkwLnQ"/>
   <handlers xmi:id="_2GedcEaqEeKL9t3RgmYB_g" elementId="org.eclipse.chemclipse.rcp.app.ui.handler.import" contributionURI="bundleclass://org.eclipse.chemclipse.rcp.app.ui/org.eclipse.chemclipse.rcp.app.ui.handlers.ImportHandler" command="_w-HcgEaqEeKL9t3RgmYB_g"/>
@@ -154,7 +151,6 @@
   <commands xmi:id="_SkvDQDgEEeKBGer45Yb2dA" elementId="org.eclipse.chemclipse.rcp.app.ui.command.save" commandName="Save"/>
   <commands xmi:id="_ZgJ9QDgEEeKBGer45Yb2dA" elementId="org.eclipse.chemclipse.rcp.app.ui.command.saveAll" commandName="Save All"/>
   <commands xmi:id="_XevnQDiVEeKDEdWQrkwLnQ" elementId="org.eclipse.chemclipse.rcp.app.ui.command.preferences" commandName="Preferences"/>
-  <commands xmi:id="_LrC6QDiWEeKDEdWQrkwLnQ" elementId="org.eclipse.chemclipse.rcp.app.ui.command.updates" commandName="Updates"/>
   <commands xmi:id="_XUgbQDiXEeKDEdWQrkwLnQ" elementId="org.eclipse.chemclipse.rcp.app.ui.command.perspectiveSwitcher" commandName="Perspective Switcher"/>
   <commands xmi:id="_ASbeYDilEeKDEdWQrkwLnQ" elementId="org.eclipse.chemclipse.rcp.app.ui.command.selectView" commandName="Select View"/>
   <commands xmi:id="_w-HcgEaqEeKL9t3RgmYB_g" elementId="org.eclipse.chemclipse.rcp.app.ui.command.import" commandName="Import"/>
