@@ -119,7 +119,7 @@ public class ChromatogramSelectionFSD extends AbstractChromatogramSelection impl
 		/*
 		 * FireUpdateChange will be called in the validate method.
 		 */
-		setSelectedScan(selectedScan, true);
+		super.setSelectedScan(selectedScan, true);
 	}
 
 	@Override
