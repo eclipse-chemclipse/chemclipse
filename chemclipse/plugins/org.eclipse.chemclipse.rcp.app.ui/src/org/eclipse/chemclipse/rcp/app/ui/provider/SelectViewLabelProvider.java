@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2012, 2025 Lablicate GmbH.
+ * Copyright (c) 2012, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -40,7 +40,7 @@ public class SelectViewLabelProvider extends LabelProvider implements ITableLabe
 	public Image getColumnImage(Object element, int columnIndex) {
 
 		Image iconImage = null;
-		if(columnIndex == 0 && element instanceof MPart part) {
+		if(columnIndex == 0 && element instanceof MPart part && part.getIconURI() != null && !part.getIconURI().isEmpty()) {
 			try {
 				/*
 				 * TODO dispose image
