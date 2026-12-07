@@ -23,6 +23,7 @@ import org.eclipse.chemclipse.converter.chromatogram.IChromatogramConverter;
 import org.eclipse.chemclipse.converter.chromatogram.IChromatogramConverterSupport;
 import org.eclipse.chemclipse.converter.core.Converter;
 import org.eclipse.chemclipse.converter.core.IFileContentMatcher;
+import org.eclipse.chemclipse.converter.core.IMagicNumberMatcher;
 import org.eclipse.chemclipse.model.core.IChromatogram;
 import org.eclipse.chemclipse.model.core.IChromatogramOverview;
 import org.eclipse.chemclipse.msd.converter.chromatogram.ChromatogramConverterMSD;
@@ -200,9 +201,7 @@ public class ChromatogramConverterTSD implements IChromatogramConverter<IChromat
 	public IProcessingInfo<IChromatogramTSD> convert(File file, IProgressMonitor monitor) {
 
 		for(IConverterServiceTSD converterServiceTSD : getConverterServicesTSD()) {
-			String name = file.getName().toLowerCase();
-			String extension = converterServiceTSD.getFileExtension().toLowerCase();
-			if(name.endsWith(extension)) {
+			if(isMatchFile(converterServiceTSD, file)) {
 				IImportConverterTSD importConverterTSD = converterServiceTSD.getImportConverter();
 				IFileContentMatcher fileContentMatcher = converterServiceTSD.getFileContentMatcher();
 				if(fileContentMatcher != null) {
@@ -218,10 +217,49 @@ public class ChromatogramConverterTSD implements IChromatogramConverter<IChromat
 		return null;
 	}
 
+	/**
+	 * Uses the converter with the given id, e.g. selected by the user in the Data Explorer.
+	 * Null is returned if the converter is not available.
+	 */
 	@Override
 	public IProcessingInfo<IChromatogramTSD> convert(File file, String converterId, IProgressMonitor monitor) {
 
+		if(file == null || converterId == null) {
+			return null;
+		}
+
+		for(IConverterServiceTSD converterServiceTSD : getConverterServicesTSD()) {
+			if(converterId.equals(converterServiceTSD.getId())) {
+				IImportConverterTSD importConverterTSD = converterServiceTSD.getImportConverter();
+				if(importConverterTSD != null) {
+					return importConverterTSD.convert(file, monitor);
+				}
+			}
+		}
+
 		return null;
+	}
+
+	/**
+	 * Files are matched by their extension. Directories, e.g. *.D, are matched by the magic number matcher,
+	 * as the file extension of the converter could relate to a file inside of the directory, e.g. *.D/AcqData/MSScan.xsd.
+	 */
+	private boolean isMatchFile(IConverterServiceTSD converterServiceTSD, File file) {
+
+		String name = file.getName().toLowerCase();
+		String extension = converterServiceTSD.getFileExtension().toLowerCase();
+		if(name.endsWith(extension)) {
+			return true;
+		}
+
+		if(file.isDirectory()) {
+			IMagicNumberMatcher magicNumberMatcher = converterServiceTSD.getMagicNumberMatcher();
+			if(magicNumberMatcher != null) {
+				return magicNumberMatcher.checkFileFormat(file);
+			}
+		}
+
+		return false;
 	}
 
 	@Override
