@@ -25,14 +25,6 @@
          version="0.0.0"/>
 
    <includes
-         id="org.eclipse.equinox.p2.core.feature"
-         version="0.0.0"/>
-
-   <includes
-         id="org.eclipse.equinox.p2.extras.feature"
-         version="0.0.0"/>
-
-   <includes
          id="org.eclipse.help"
          version="0.0.0"/>
 
@@ -146,14 +138,6 @@
 
    <plugin
          id="org.eclipse.ui.workbench.texteditor"
-         version="0.0.0"/>
-
-   <plugin
-         id="org.sat4j.core"
-         version="0.0.0"/>
-
-   <plugin
-         id="org.sat4j.pb"
          version="0.0.0"/>
 
    <plugin
