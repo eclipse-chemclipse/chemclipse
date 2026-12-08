@@ -120,7 +120,7 @@ public interface IApplicationImage extends IApplicationImageProvider {
 	String IMAGE_SAVE = "save_edit.svg";
 	String IMAGE_SAVE_AS = "saveas_edit.svg";
 	String IMAGE_SAVEALL = "saveall_edit.svg";
-	String IMAGE_VIEW = "view.gif";
+	String IMAGE_VIEW = "view.svg";
 	String IMAGE_UNKNOWN = "unknown.svg";
 	String IMAGE_LOG = "file_obj.svg";
 	String IMAGE_ION = "ion.gif";
