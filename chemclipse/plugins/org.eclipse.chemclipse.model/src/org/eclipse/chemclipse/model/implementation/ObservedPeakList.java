@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025 Lablicate GmbH.
+ * Copyright (c) 2025, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -9,6 +9,7 @@
  * 
  * Contributors:
  * Matthias Mailänder - initial API and implementation
+ * Lorenz Gerber - fix remove method
  *******************************************************************************/
 package org.eclipse.chemclipse.model.implementation;
 
@@ -82,7 +83,7 @@ public class ObservedPeakList<E extends IPeak> extends ArrayList<E> {
 	public E remove(int index) {
 
 		E element = super.remove(index);
-		peakRetentionTimeMap.addPeak(element);
+		peakRetentionTimeMap.removePeak(element);
 		element.setMarkedAsDeleted(true);
 		return element;
 	}
