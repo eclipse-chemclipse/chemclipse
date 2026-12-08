@@ -24,6 +24,6 @@ public class OpenChromatogramVisibility {
 	@Evaluate
 	public boolean evaluate(IEclipseContext context) {
 
-		return !Perspectives.isActive(context, Perspectives.MALDI, Perspectives.NMR);
+		return !Perspectives.isActive(context, Perspectives.MALDI, Perspectives.NMR, Perspectives.PCR);
 	}
 }
