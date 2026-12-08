@@ -17,8 +17,11 @@ import java.io.File;
 import org.eclipse.chemclipse.chromatogram.xxd.process.supplier.batchprocess.ui.wizards.WizardProcessor;
 import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.process.supplier.batchprocess.ui.provider.BatchJobFileEditorSupport;
+import org.eclipse.chemclipse.support.ui.workbench.Perspectives;
 import org.eclipse.chemclipse.ux.extension.ui.provider.ISupplierFileEditorSupport;
 import org.eclipse.e4.core.contexts.Active;
+import org.eclipse.e4.core.contexts.IEclipseContext;
+import org.eclipse.e4.core.di.annotations.CanExecute;
 import org.eclipse.e4.core.di.annotations.Execute;
 import org.eclipse.jface.wizard.WizardDialog;
 import org.eclipse.swt.widgets.Shell;
@@ -26,6 +29,12 @@ import org.eclipse.swt.widgets.Shell;
 public class BatchProcessHandler {
 
 	private static final Logger logger = Logger.getLogger(BatchProcessHandler.class);
+
+	@CanExecute
+	public boolean canExecute(IEclipseContext context) {
+
+		return Perspectives.isActive(context, Perspectives.DATA_ANALYSIS, Perspectives.HPLC_DAD);
+	}
 
 	@Execute
 	public void execute(@Active Shell shell) {
