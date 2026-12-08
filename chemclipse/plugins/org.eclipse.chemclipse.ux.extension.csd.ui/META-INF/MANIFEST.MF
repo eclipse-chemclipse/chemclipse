@@ -19,4 +19,3 @@ Require-Bundle: org.eclipse.ui.workbench,
 Bundle-RequiredExecutionEnvironment: JavaSE-25
 Bundle-ActivationPolicy: lazy
 Bundle-Vendor: ChemClipse
-Bundle-Localization: OSGI-INF/l10n/bundle

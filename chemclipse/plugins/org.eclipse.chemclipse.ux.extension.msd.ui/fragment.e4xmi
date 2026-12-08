@@ -5,13 +5,4 @@
     <elements xsi:type="basic:Part" xmi:id="_CZYU8CnOEeSLt4vR48x5qQ" elementId="org.eclipse.chemclipse.ux.extension.msd.ui.part.massSpectrumLibraryExplorerView" contributionURI="bundleclass://org.eclipse.chemclipse.ux.extension.msd.ui/org.eclipse.chemclipse.ux.extension.msd.ui.views.MassSpectrumLibraryExplorer" label="Mass Spectrum Library Explorer" iconURI="platform:/plugin/org.eclipse.chemclipse.rcp.ui.icons/icons/16x16/massSpectrumFileExplorer.gif"/>
     <elements xsi:type="basic:Part" xmi:id="_nC6VYPbKEe-pdbDMFM7JIA" elementId="org.eclipse.chemclipse.ux.extension.msd.ui.part.massSpectrumFileExplorerView" contributionURI="bundleclass://org.eclipse.chemclipse.ux.extension.msd.ui/org.eclipse.chemclipse.ux.extension.msd.ui.parts.MassSpectrumTargetsPart" label="Targets" iconURI="platform:/plugin/org.eclipse.chemclipse.rcp.ui.icons/icons/16x16/target.png"/>
   </fragments>
-  <fragments xsi:type="fragment:StringModelFragment" xmi:id="_3ZvP8DhjEeKHL-DfrT7KNQ" featurename="commands" parentElementId="org.eclipse.chemclipse.rcp.ide.application">
-    <elements xsi:type="commands:Command" xmi:id="_JewTwL7bEeKcwbn54SGPtA" elementId="org.eclipse.chemclipse.ux.extension.msd.ui.command.openChromatogram" commandName="Open Chromatogram(s) [MSD]"/>
-  </fragments>
-  <fragments xsi:type="fragment:StringModelFragment" xmi:id="_Cvu30DhkEeKHL-DfrT7KNQ" featurename="handlers" parentElementId="org.eclipse.chemclipse.rcp.ide.application">
-    <elements xsi:type="commands:Handler" xmi:id="_T8rEIL7bEeKcwbn54SGPtA" elementId="org.eclipse.chemclipse.ux.extension.msd.ui.handler.openChromatogram" contributionURI="bundleclass://org.eclipse.chemclipse.ux.extension.xxd.ui/org.eclipse.chemclipse.ux.extension.xxd.ui.handlers.OpenHandlerMSD" command="_JewTwL7bEeKcwbn54SGPtA"/>
-  </fragments>
-  <fragments xsi:type="fragment:StringModelFragment" xmi:id="_uImZ8L7lEeKcwbn54SGPtA" featurename="children" parentElementId="org.eclipse.chemclipse.rcp.app.ui.menu.file" positionInList="after:org.eclipse.chemclipse.rcp.app.ui.menuseparator.openChromatogram">
-    <elements xsi:type="menu:HandledMenuItem" xmi:id="_eeZ9gL7bEeKcwbn54SGPtA" elementId="org.eclipse.chemclipse.ux.extension.msd.ui.handledmenuitem.openChromatogram" label="%OpenChromatogramMSD" iconURI="platform:/plugin/org.eclipse.chemclipse.rcp.ui.icons/icons/16x16/importChromatogramMSD.gif" command="_JewTwL7bEeKcwbn54SGPtA"/>
-  </fragments>
 </fragment:ModelFragments>
