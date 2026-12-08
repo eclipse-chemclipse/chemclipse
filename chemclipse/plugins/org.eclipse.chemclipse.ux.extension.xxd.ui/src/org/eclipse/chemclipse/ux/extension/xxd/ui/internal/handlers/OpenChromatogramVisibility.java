@@ -17,13 +17,13 @@ import org.eclipse.e4.core.contexts.IEclipseContext;
 import org.eclipse.e4.core.di.annotations.Evaluate;
 
 /**
- * Visible when: the MALDI-TOF MS perspective is not active.
+ * Visible when: the active perspective has no open menu of its own.
  */
-public class NotInMaldiPerspective {
+public class OpenChromatogramVisibility {
 
 	@Evaluate
 	public boolean evaluate(IEclipseContext context) {
 
-		return !Perspectives.isActive(context, Perspectives.MALDI);
+		return !Perspectives.isActive(context, Perspectives.MALDI, Perspectives.NMR);
 	}
 }

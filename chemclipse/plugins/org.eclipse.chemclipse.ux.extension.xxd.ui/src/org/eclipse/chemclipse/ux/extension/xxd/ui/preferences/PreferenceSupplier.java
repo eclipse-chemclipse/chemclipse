@@ -863,6 +863,8 @@ public class PreferenceSupplier extends AbstractPreferenceSupplier {
 	public static final String DEF_FILTER_PATH_CHROMATOGRAM = "";
 	public static final String P_FILTER_PATH_MASS_SPECTRA_MALDI = "filterPathMassSpectraMALDI";
 	public static final String DEF_FILTER_PATH_MASS_SPECTRA_MALDI = "";
+	public static final String P_FILTER_PATH_SCAN_NMR = "filterPathScanNMR";
+	public static final String DEF_FILTER_PATH_SCAN_NMR = "";
 	public static final String P_FILTER_PATH_RETENTION_INDICES = "filterPathRetentionIndices";
 	public static final String DEF_FILTER_PATH_RETENTION_INDICES = "";
 
@@ -1167,6 +1169,7 @@ public class PreferenceSupplier extends AbstractPreferenceSupplier {
 
 		putDefault(P_FILTER_PATH_CHROMATOGRAM, DEF_FILTER_PATH_CHROMATOGRAM);
 		putDefault(P_FILTER_PATH_MASS_SPECTRA_MALDI, DEF_FILTER_PATH_MASS_SPECTRA_MALDI);
+		putDefault(P_FILTER_PATH_SCAN_NMR, DEF_FILTER_PATH_SCAN_NMR);
 		putDefault(P_FILTER_PATH_RETENTION_INDICES, DEF_FILTER_PATH_RETENTION_INDICES);
 
 		putDefault(P_LIST_PATH_IMPORT, DEF_LIST_PATH_IMPORT);
