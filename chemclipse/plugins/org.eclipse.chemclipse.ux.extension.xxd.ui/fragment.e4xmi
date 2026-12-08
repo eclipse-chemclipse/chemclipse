@@ -174,6 +174,7 @@
     <elements xsi:type="commands:Command" xmi:id="_q00shvMTEfGOFL2IJOAxag" elementId="org.eclipse.chemclipse.ux.extension.xxd.ui.command.openMassSpectra" commandName="Open Mass Spectra"/>
     <elements xsi:type="commands:Command" xmi:id="_PyS4dPMVEfGRBDmfIW0qrA" elementId="org.eclipse.chemclipse.ux.extension.xxd.ui.command.openNMRSpectra" commandName="Open NMR Spectra"/>
     <elements xsi:type="commands:Command" xmi:id="_RaYL0PMVEfG7kZc_F2TTuw" elementId="org.eclipse.chemclipse.ux.extension.xxd.ui.command.openPCRPlates" commandName="Open PCR Plates"/>
+    <elements xsi:type="commands:Command" xmi:id="_Sb2nFPMVEfGUGY0C-646gw" elementId="org.eclipse.chemclipse.ux.extension.xxd.ui.command.openDSDChromatograms" commandName="Open DSD Chromatograms"/>
   </fragments>
   <fragments xsi:type="fragment:StringModelFragment" xmi:id="_YLSfYAykEeisZuYp3s9MTg" featurename="handlers" parentElementId="org.eclipse.chemclipse.rcp.ide.application">
     <elements xsi:type="commands:Handler" xmi:id="_haJG8CWdEeu5Pepo04c08Q" elementId="org.eclipse.chemclipse.ux.extension.xxd.ui.handler.partHandler" contributionURI="bundleclass://org.eclipse.chemclipse.ux.extension.xxd.ui/org.eclipse.chemclipse.ux.extension.xxd.ui.toolbar.CommandPartHandler" command="_aoksgCWdEeu5Pepo04c08Q"/>
@@ -184,6 +185,7 @@
     <elements xsi:type="commands:Handler" xmi:id="_q00tCPMTEfGOFL2IJOAxag" elementId="org.eclipse.chemclipse.ux.extension.xxd.ui.handler.openMassSpectra" contributionURI="bundleclass://org.eclipse.chemclipse.ux.extension.xxd.ui/org.eclipse.chemclipse.ux.extension.xxd.ui.handlers.OpenMassSpectraHandler" command="_q00shvMTEfGOFL2IJOAxag"/>
     <elements xsi:type="commands:Handler" xmi:id="_PyS4zvMVEfGRBDmfIW0qrA" elementId="org.eclipse.chemclipse.ux.extension.xxd.ui.handler.openNMRSpectra" contributionURI="bundleclass://org.eclipse.chemclipse.ux.extension.xxd.ui/org.eclipse.chemclipse.ux.extension.xxd.ui.handlers.OpenNMRSpectraHandler" command="_PyS4dPMVEfGRBDmfIW0qrA"/>
     <elements xsi:type="commands:Handler" xmi:id="_RaYMPvMVEfG7kZc_F2TTuw" elementId="org.eclipse.chemclipse.ux.extension.xxd.ui.handler.openPCRPlates" contributionURI="bundleclass://org.eclipse.chemclipse.ux.extension.xxd.ui/org.eclipse.chemclipse.ux.extension.xxd.ui.handlers.OpenPCRPlatesHandler" command="_RaYL0PMVEfG7kZc_F2TTuw"/>
+    <elements xsi:type="commands:Handler" xmi:id="_Sb2nePMVEfGUGY0C-646gw" elementId="org.eclipse.chemclipse.ux.extension.xxd.ui.handler.openDSDChromatograms" contributionURI="bundleclass://org.eclipse.chemclipse.ux.extension.xxd.ui/org.eclipse.chemclipse.ux.extension.xxd.ui.handlers.OpenDSDChromatogramsHandler" command="_Sb2nFPMVEfGUGY0C-646gw"/>
   </fragments>
   <fragments xsi:type="fragment:StringModelFragment" xmi:id="_VwT2QArbEeqMVtWeZukEuw" featurename="children" parentElementId="org.eclipse.chemclipse.rcp.app.ui.menu.file" positionInList="after:org.eclipse.chemclipse.rcp.app.ui.menuseparator.new">
     <elements xsi:type="menu:DirectMenuItem" xmi:id="_bwM8IArbEeqMVtWeZukEuw" elementId="org.eclipse.chemclipse.ux.extension.xxd.ui.directmenuitem.createnewprocessingmethod" label="%NewProcessMethod" iconURI="platform:/plugin/org.eclipse.chemclipse.rcp.ui.icons/icons/scalable/import_m2_project.svg" tooltip="Creates a new method that can be used to execute processing steps" contributionURI="bundleclass://org.eclipse.chemclipse.ux.extension.xxd.ui/org.eclipse.chemclipse.ux.extension.xxd.ui.handlers.NewProcessMethodHandler"/>
@@ -200,6 +202,9 @@
     </elements>
     <elements xsi:type="menu:HandledMenuItem" xmi:id="_RaYMcPMVEfG7kZc_F2TTuw" elementId="org.eclipse.chemclipse.ux.extension.xxd.ui.handledmenuitem.openPCRPlates" label="%OpenPCRPlates" iconURI="platform:/plugin/org.eclipse.chemclipse.rcp.ui.icons/icons/16x16/plateCharts.png" command="_RaYL0PMVEfG7kZc_F2TTuw">
       <visibleWhen xsi:type="ui:ImperativeExpression" xmi:id="_RaYMhPMVEfG7kZc_F2TTuw" contributionURI="bundleclass://org.eclipse.chemclipse.ux.extension.xxd.ui/org.eclipse.chemclipse.ux.extension.xxd.ui.internal.handlers.InPCRPerspective"/>
+    </elements>
+    <elements xsi:type="menu:HandledMenuItem" xmi:id="_Sb2nqvMVEfGUGY0C-646gw" elementId="org.eclipse.chemclipse.ux.extension.xxd.ui.handledmenuitem.openDSDChromatograms" label="%OpenDSDChromatograms" iconURI="platform:/plugin/org.eclipse.chemclipse.rcp.ui.icons/icons/16x16/chromatogram-dsd.gif" command="_Sb2nFPMVEfGUGY0C-646gw">
+      <visibleWhen xsi:type="ui:ImperativeExpression" xmi:id="_Sb2nvvMVEfGUGY0C-646gw" contributionURI="bundleclass://org.eclipse.chemclipse.ux.extension.xxd.ui/org.eclipse.chemclipse.ux.extension.xxd.ui.internal.handlers.InGeneAnalysisPerspective"/>
     </elements>
   </fragments>
   <fragments xsi:type="fragment:StringModelFragment" xmi:id="_U1HpQArvEeqMVtWeZukEuw" featurename="snippets" parentElementId="org.eclipse.chemclipse.rcp.ide.application">

@@ -27,6 +27,7 @@ public final class Perspectives {
 	public static final String MALDI = "org.eclipse.chemclipse.ux.extension.xxd.ui.perspective.maldi"; //$NON-NLS-1$
 	public static final String NMR = "org.eclipse.chemclipse.nmr.processing.supplier.base.ui.perspective.nmr"; //$NON-NLS-1$
 	public static final String PCR = "org.eclipse.chemclipse.ux.extension.pcr.ui.perspective.pcr"; //$NON-NLS-1$
+	public static final String GENE_ANALYSIS = "org.eclipse.chemclipse.ux.extension.xxd.ui.perspective.dsd"; //$NON-NLS-1$
 
 	private Perspectives() {
 
