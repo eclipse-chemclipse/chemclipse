@@ -180,4 +180,5 @@
   <addons xmi:id="_rRrvoCgVEeu5Pepo04c08Q" elementId="org.eclipse.chemclipse.ux.extension.xxd.ui.addons.PerspectiveSupport" contributionURI="bundleclass://org.eclipse.chemclipse.ux.extension.xxd.ui/org.eclipse.chemclipse.ux.extension.xxd.ui.addons.PerspectiveSupport"/>
   <addons xmi:id="_y_CRsEfLEfGSmdLsAusSyg" elementId="org.eclipse.chemclipse.progress.ui.addons.ProgressAddon" contributionURI="bundleclass://org.eclipse.chemclipse.progress.ui/org.eclipse.chemclipse.progress.ui.addons.ProgressAddon"/>
   <addons xmi:id="_tYqL4Hw3EfGlceNpx4XSsQ" elementId="org.eclipse.chemclipse.rcp.app.ui.addon.perspectiveSwitcherAddon" contributionURI="bundleclass://org.eclipse.chemclipse.rcp.app.ui/org.eclipse.chemclipse.rcp.app.ui.addons.PerspectiveSwitcherAddon"/>
+  <addons xmi:id="_mwIPvPMUEfGFNpFXw9Jlcg" elementId="org.eclipse.chemclipse.rcp.app.ui.addon.viewMenuAddon" contributionURI="bundleclass://org.eclipse.chemclipse.rcp.app.ui/org.eclipse.chemclipse.rcp.app.ui.addons.ViewMenuAddon"/>
 </application:Application>
