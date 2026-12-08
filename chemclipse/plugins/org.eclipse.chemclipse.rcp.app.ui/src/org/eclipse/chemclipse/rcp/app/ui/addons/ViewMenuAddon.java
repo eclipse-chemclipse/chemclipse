@@ -22,17 +22,12 @@ import org.eclipse.e4.ui.model.application.ui.menu.MMenu;
 import org.eclipse.e4.ui.model.application.ui.menu.MMenuElement;
 import org.eclipse.e4.ui.workbench.UIEvents;
 import org.eclipse.e4.ui.workbench.modeling.EModelService;
-import org.eclipse.swt.widgets.Menu;
-import org.eclipse.swt.widgets.MenuItem;
 import org.osgi.service.event.Event;
 
 import jakarta.annotation.PostConstruct;
 
 /**
- * Disables the View main menu in the welcome perspective.
- * The e4 renderer ignores the enabled state of a menu (only menu items are updated),
- * hence the cascade item of the menu bar is updated directly. JFace doesn't touch
- * its enabled state afterwards.
+ * Hides the View main menu in the welcome perspective.
  */
 public class ViewMenuAddon {
 
@@ -66,12 +61,9 @@ public class ViewMenuAddon {
 			}
 
 			for(MMenuElement element : mainMenu.getChildren()) {
-				if(MENU_VIEW.equals(element.getElementId()) && element.getWidget() instanceof Menu menu && !menu.isDisposed()) {
-					MenuItem menuItem = menu.getParentItem();
-					if(menuItem != null && !menuItem.isDisposed()) {
-						MPerspective perspective = modelService.getActivePerspective(window);
-						menuItem.setEnabled(perspective != null && !IPerspectiveAndViewIds.PERSPECTIVE_WELCOME.equals(perspective.getElementId()));
-					}
+				if(MENU_VIEW.equals(element.getElementId())) {
+					MPerspective perspective = modelService.getActivePerspective(window);
+					element.setVisible(perspective == null || !IPerspectiveAndViewIds.PERSPECTIVE_WELCOME.equals(perspective.getElementId()));
 				}
 			}
 		}
