@@ -13,21 +13,10 @@
  *******************************************************************************/
 package org.eclipse.chemclipse.ux.extension.xxd.ui.handlers;
 
-import java.io.File;
-import java.util.Collection;
-import java.util.Map;
-import java.util.Map.Entry;
-
 import org.eclipse.chemclipse.model.types.DataType;
-import org.eclipse.chemclipse.processing.converter.ISupplier;
-import org.eclipse.chemclipse.processing.converter.ISupplierFileIdentifier;
 import org.eclipse.chemclipse.support.ui.workbench.Perspectives;
-import org.eclipse.chemclipse.ux.extension.ui.provider.ISupplierFileEditorSupport;
-import org.eclipse.chemclipse.ux.extension.xxd.ui.Activator;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.l10n.ExtensionMessages;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.preferences.PreferenceSupplier;
-import org.eclipse.chemclipse.ux.extension.xxd.ui.wizards.InputEntriesWizard;
-import org.eclipse.chemclipse.ux.extension.xxd.ui.wizards.InputWizardSettings;
 import org.eclipse.e4.core.contexts.IEclipseContext;
 import org.eclipse.e4.core.di.annotations.CanExecute;
 import org.eclipse.e4.core.di.annotations.Execute;
@@ -36,7 +25,7 @@ import org.eclipse.swt.widgets.Shell;
 
 import jakarta.inject.Named;
 
-public class OpenChromatogramHandler {
+public class OpenChromatogramHandler extends AbstractOpenFilesHandler {
 
 	private static final DataType[] DATA_TYPES = { //
 			DataType.MSD, //
@@ -56,22 +45,6 @@ public class OpenChromatogramHandler {
 	@Execute
 	public void execute(@Named(IServiceConstants.ACTIVE_SHELL) Shell shell) {
 
-		InputWizardSettings inputWizardSettings = InputWizardSettings.create(Activator.getDefault().getPreferenceStore(), PreferenceSupplier.P_FILTER_PATH_CHROMATOGRAM, DATA_TYPES);
-		inputWizardSettings.setTitle(ExtensionMessages.openChromatogramFiles);
-		inputWizardSettings.setDescription(ExtensionMessages.selectFilesToBeOpened);
-		Map<File, Map<ISupplierFileIdentifier, Collection<ISupplier>>> selected = InputEntriesWizard.openWizard(shell, inputWizardSettings);
-		for(Entry<File, Map<ISupplierFileIdentifier, Collection<ISupplier>>> entry : selected.entrySet()) {
-			File file = entry.getKey();
-			for(Entry<ISupplierFileIdentifier, Collection<ISupplier>> supplier : entry.getValue().entrySet()) {
-				ISupplierFileIdentifier identifier = supplier.getKey();
-				if(identifier instanceof ISupplierFileEditorSupport supplierFileEditor) {
-					for(ISupplier converter : supplier.getValue()) {
-						if(supplierFileEditor.openEditor(file, converter)) {
-							break;
-						}
-					}
-				}
-			}
-		}
+		openFiles(shell, PreferenceSupplier.P_FILTER_PATH_CHROMATOGRAM, ExtensionMessages.openChromatogramFiles, DATA_TYPES);
 	}
 }
