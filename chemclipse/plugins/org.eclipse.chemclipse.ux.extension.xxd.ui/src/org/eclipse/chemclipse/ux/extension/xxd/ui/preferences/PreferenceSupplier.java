@@ -859,16 +859,8 @@ public class PreferenceSupplier extends AbstractPreferenceSupplier {
 	public static final String P_QUICK_ACCESS_PROCESSORS = "quickAccessProcessors";
 	public static final String DEF_QUICK_ACCESS_PROCESSORS = "";
 
-	public static final String P_FILTER_PATH_CHROMATOGRAM_MSD = "filterPathChromatogramMSD";
-	public static final String DEF_FILTER_PATH_CHROMATOGRAM_MSD = "";
-	public static final String P_FILTER_PATH_CHROMATOGRAM_CSD = "filterPathChromatogramCSD";
-	public static final String DEF_FILTER_PATH_CHROMATOGRAM_CSD = "";
-	public static final String P_FILTER_PATH_CHROMATOGRAM_WSD = "filterPathChromatogramWSD";
-	public static final String DEF_FILTER_PATH_CHROMATOGRAM_WSD = "";
-	public static final String P_FILTER_PATH_CHROMATOGRAM_DSD = "filterPathChromatogramDSD";
-	public static final String DEF_FILTER_PATH_CHROMATOGRAM_DSD = "";
-	public static final String P_FILTER_PATH_CHROMATOGRAM_FSD = "filterPathChromatogramFSD";
-	public static final String DEF_FILTER_PATH_CHROMATOGRAM_FSD = "";
+	public static final String P_FILTER_PATH_CHROMATOGRAM = "filterPathChromatogram";
+	public static final String DEF_FILTER_PATH_CHROMATOGRAM = "";
 	public static final String P_FILTER_PATH_RETENTION_INDICES = "filterPathRetentionIndices";
 	public static final String DEF_FILTER_PATH_RETENTION_INDICES = "";
 
@@ -1171,10 +1163,7 @@ public class PreferenceSupplier extends AbstractPreferenceSupplier {
 		putDefault(P_MERGE_PEAKS_IDENTIFICATION_TARGETS, DEF_MERGE_PEAKS_IDENTIFICATION_TARGETS);
 		putDefault(P_MERGE_PEAKS_DELETE_ORIGINS, DEF_MERGE_PEAKS_DELETE_ORIGINS);
 
-		putDefault(P_FILTER_PATH_CHROMATOGRAM_MSD, DEF_FILTER_PATH_CHROMATOGRAM_MSD);
-		putDefault(P_FILTER_PATH_CHROMATOGRAM_CSD, DEF_FILTER_PATH_CHROMATOGRAM_CSD);
-		putDefault(P_FILTER_PATH_CHROMATOGRAM_WSD, DEF_FILTER_PATH_CHROMATOGRAM_WSD);
-		putDefault(P_FILTER_PATH_CHROMATOGRAM_DSD, DEF_FILTER_PATH_CHROMATOGRAM_DSD);
+		putDefault(P_FILTER_PATH_CHROMATOGRAM, DEF_FILTER_PATH_CHROMATOGRAM);
 		putDefault(P_FILTER_PATH_RETENTION_INDICES, DEF_FILTER_PATH_RETENTION_INDICES);
 
 		putDefault(P_LIST_PATH_IMPORT, DEF_LIST_PATH_IMPORT);

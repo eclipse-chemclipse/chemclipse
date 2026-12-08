@@ -258,6 +258,7 @@ public class ExtensionMessages extends NLS {
 	public static String compressionType;
 	public static String displayColorScheme;
 	public static String openDataTypeFiles;
+	public static String openChromatogramFiles;
 	public static String processorQuickAccess;
 	public static String selectProcessorToolbarItems;
 	public static String transmittance;
