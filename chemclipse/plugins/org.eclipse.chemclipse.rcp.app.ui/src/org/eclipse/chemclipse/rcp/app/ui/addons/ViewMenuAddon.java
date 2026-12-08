@@ -12,7 +12,7 @@
  *******************************************************************************/
 package org.eclipse.chemclipse.rcp.app.ui.addons;
 
-import org.eclipse.chemclipse.support.ui.workbench.Perspectives;
+import org.eclipse.chemclipse.support.events.IPerspectiveAndViewIds;
 import org.eclipse.e4.core.services.events.IEventBroker;
 import org.eclipse.e4.ui.model.application.MApplication;
 import org.eclipse.e4.ui.model.application.ui.advanced.MPerspective;
@@ -29,7 +29,7 @@ import org.osgi.service.event.Event;
 import jakarta.annotation.PostConstruct;
 
 /**
- * Enables the View main menu only in the Data Analysis perspective.
+ * Disables the View main menu in the welcome perspective.
  * The e4 renderer ignores the enabled state of a menu (only menu items are updated),
  * hence the cascade item of the menu bar is updated directly. JFace doesn't touch
  * its enabled state afterwards.
@@ -70,7 +70,7 @@ public class ViewMenuAddon {
 					MenuItem menuItem = menu.getParentItem();
 					if(menuItem != null && !menuItem.isDisposed()) {
 						MPerspective perspective = modelService.getActivePerspective(window);
-						menuItem.setEnabled(perspective != null && Perspectives.DATA_ANALYSIS.equals(perspective.getElementId()));
+						menuItem.setEnabled(perspective != null && !IPerspectiveAndViewIds.PERSPECTIVE_WELCOME.equals(perspective.getElementId()));
 					}
 				}
 			}
