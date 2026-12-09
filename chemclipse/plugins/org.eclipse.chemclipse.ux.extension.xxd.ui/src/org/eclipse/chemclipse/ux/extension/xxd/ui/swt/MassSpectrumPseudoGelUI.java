@@ -44,6 +44,7 @@ public class MassSpectrumPseudoGelUI extends Composite implements IExtendedPartU
 
 		super(parent, style);
 		createControl();
+		addDisposeListener(_ -> disposeIntensityGraphFigure());
 	}
 
 	@Override
@@ -56,6 +57,7 @@ public class MassSpectrumPseudoGelUI extends Composite implements IExtendedPartU
 	private void updatePseudoGel(List<IScanMSD> scanSelections) {
 
 		if(scanSelections != null) {
+			disposeIntensityGraphFigure();
 			intensityGraphFigure = createIntensityGraphFigure(false);
 			lightweightSystem.setContents(intensityGraphFigure);
 			setPseudoGel(scanSelections);
@@ -170,9 +172,10 @@ public class MassSpectrumPseudoGelUI extends Composite implements IExtendedPartU
 		return intensityGraphFigure;
 	}
 
-	@Override
-	public void dispose() {
+	private void disposeIntensityGraphFigure() {
 
-		intensityGraphFigure.dispose();
+		if(intensityGraphFigure != null) {
+			intensityGraphFigure.dispose();
+		}
 	}
 }
