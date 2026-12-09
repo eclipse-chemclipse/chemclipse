@@ -70,18 +70,13 @@ public class ChromatogramHeatmapUI extends Composite implements IExtendedPartUI 
 
 		super(parent, style);
 		createControl();
+		addDisposeListener(_ -> intensityGraphFigure.dispose());
 	}
 
 	public void setInput(IChromatogramTSD chromatogramTSD) {
 
 		this.chromatogramTSD = chromatogramTSD;
 		updateChromatogram();
-	}
-
-	@Override
-	public void dispose() {
-
-		intensityGraphFigure.dispose();
 	}
 
 	private void createControl() {
