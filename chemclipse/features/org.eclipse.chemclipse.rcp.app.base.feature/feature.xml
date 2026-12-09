@@ -21,10 +21,6 @@
    </license>
 
    <plugin
-         id="org.eclipse.chemclipse.keystore"
-         version="0.0.0"/>
-
-   <plugin
          id="org.eclipse.chemclipse.rcp.app"
          version="0.0.0"/>
 
