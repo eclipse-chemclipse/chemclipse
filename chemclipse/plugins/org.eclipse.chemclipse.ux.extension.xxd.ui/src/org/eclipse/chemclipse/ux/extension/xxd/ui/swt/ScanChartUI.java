@@ -356,13 +356,6 @@ public class ScanChartUI extends ScrollableChart {
 		}
 	}
 
-	@Override
-	public void dispose() {
-
-		systemFont.dispose();
-		super.dispose();
-	}
-
 	private void prepareChart() {
 
 		customLabels.clear();
