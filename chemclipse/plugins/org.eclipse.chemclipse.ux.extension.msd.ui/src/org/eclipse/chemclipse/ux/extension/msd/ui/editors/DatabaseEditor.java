@@ -9,7 +9,7 @@
  * 
  * Contributors:
  * Philip Wenig - initial API and implementation
- * Matthias Mailänder - add dirty handling
+ * Matthias Mailänder - add dirty handling, release resources on close
  *******************************************************************************/
 package org.eclipse.chemclipse.ux.extension.msd.ui.editors;
 
@@ -37,6 +37,7 @@ import org.eclipse.chemclipse.support.events.IPerspectiveAndViewIds;
 import org.eclipse.chemclipse.support.ui.workbench.DisplayUtils;
 import org.eclipse.chemclipse.support.ui.workbench.EditorSupport;
 import org.eclipse.chemclipse.support.ui.workbench.XmiSupport;
+import org.eclipse.chemclipse.support.updates.IUpdateListener;
 import org.eclipse.chemclipse.swt.ui.notifier.UpdateNotifierUI;
 import org.eclipse.chemclipse.ux.extension.msd.ui.support.DatabaseImportRunnable;
 import org.eclipse.chemclipse.ux.extension.msd.ui.swt.MassSpectrumLibraryUI;
@@ -93,7 +94,8 @@ public class DatabaseEditor implements IChemClipseEditor {
 	private AtomicReference<MassSpectrumLibraryUI> massSpectrumLibraryControl = new AtomicReference<>();
 	private File massSpectrumFile = null;
 	private IMassSpectra massSpectra = null;
-	private ArrayList<EventHandler> registeredEventHandler;
+	private final IUpdateListener massSpectraUpdateListener = this::updateMassSpectrumListUI;
+	private final List<EventHandler> registeredEventHandler = new ArrayList<>();
 	private List<Object> objects = new ArrayList<>();
 
 	public void registerEvent(String topic, String property) {
@@ -196,7 +198,6 @@ public class DatabaseEditor implements IChemClipseEditor {
 
 		loadMassSpectra();
 		createPages(parent);
-		registeredEventHandler = new ArrayList<>();
 		registerEvents();
 	}
 
@@ -248,7 +249,7 @@ public class DatabaseEditor implements IChemClipseEditor {
 		massSpectrumFile = file;
 		massSpectra = runnable.getMassSpectra();
 		if(massSpectra != null) {
-			massSpectra.addUpdateListener(() -> updateMassSpectrumListUI());
+			massSpectra.addUpdateListener(massSpectraUpdateListener);
 		}
 	}
 
@@ -278,8 +279,23 @@ public class DatabaseEditor implements IChemClipseEditor {
 	@PreDestroy
 	private void preDestroy() {
 
-		MassSpectrumLibraryUI massSpectrumLibraryUI = massSpectrumLibraryControl.get();
-		if(massSpectrumLibraryUI != null) {
+		/*
+		 * The event broker and the mass spectra listeners would otherwise keep
+		 * this editor, and with it the whole library, alive after closing.
+		 */
+		if(eventBroker != null) {
+			for(EventHandler eventHandler : registeredEventHandler) {
+				eventBroker.unsubscribe(eventHandler);
+			}
+		}
+		registeredEventHandler.clear();
+		objects.clear();
+		if(massSpectra != null) {
+			massSpectra.removeUpdateListener(massSpectraUpdateListener);
+			massSpectra = null;
+		}
+		MassSpectrumLibraryUI massSpectrumLibraryUI = massSpectrumLibraryControl.getAndSet(null);
+		if(massSpectrumLibraryUI != null && !massSpectrumLibraryUI.isDisposed()) {
 			massSpectrumLibraryUI.dispose();
 		}
 		UpdateNotifierUI.update(Display.getDefault(), IChemClipseEvents.TOPIC_LIBRARY_MSD_UPDATE_SELECTION, null);
@@ -349,7 +365,7 @@ public class DatabaseEditor implements IChemClipseEditor {
 	private void update() {
 
 		MassSpectrumLibraryUI massSpectrumLibraryUI = massSpectrumLibraryControl.get();
-		if(massSpectrumLibraryUI != null) {
+		if(massSpectrumLibraryUI != null && !massSpectrumLibraryUI.isDisposed()) {
 			if(massSpectrumLibraryUI.isVisible()) {
 				updateObjects(objects);
 			}
@@ -359,7 +375,7 @@ public class DatabaseEditor implements IChemClipseEditor {
 	private void updateMassSpectrumListUI() {
 
 		MassSpectrumLibraryUI massSpectrumLibraryUI = massSpectrumLibraryControl.get();
-		if(massSpectrumLibraryUI != null) {
+		if(massSpectrumLibraryUI != null && !massSpectrumLibraryUI.isDisposed()) {
 			massSpectrumLibraryUI.update(massSpectrumFile, massSpectra);
 		}
 	}
