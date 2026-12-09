@@ -16,7 +16,7 @@ import org.eclipse.chemclipse.support.events.IChemClipseEvents;
 import org.eclipse.chemclipse.support.preferences.PreferenceSupplier;
 import org.eclipse.chemclipse.support.ui.activator.AbstractActivatorUI;
 import org.eclipse.chemclipse.ux.extension.ui.support.DataUpdateSupport;
-import org.eclipse.ui.preferences.ScopedPreferenceStore;
+import org.eclipse.jface.preference.ScopedPreferenceStore;
 import org.osgi.framework.BundleContext;
 
 public class Activator extends AbstractActivatorUI {
