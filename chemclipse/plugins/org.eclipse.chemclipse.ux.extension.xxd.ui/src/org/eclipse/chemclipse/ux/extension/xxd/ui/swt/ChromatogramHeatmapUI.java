@@ -81,6 +81,7 @@ public class ChromatogramHeatmapUI extends Composite implements IExtendedPartUI 
 
 		super(parent, style);
 		createControl();
+		addDisposeListener(_ -> disposeIntensityGraphFigure());
 	}
 
 	class WavelengthSelector extends MouseListener.Stub {
@@ -137,6 +138,7 @@ public class ChromatogramHeatmapUI extends Composite implements IExtendedPartUI 
 				saveScaleValues(scaleMin, scaleMax);
 				toolbarInfo.get().setText(ChromatogramDataSupport.getChromatogramSelectionLabel(chromatogramSelection));
 				boolean zoom = preferenceStore.getBoolean(PreferenceSupplier.P_HEATMAP_ENABLE_ZOOM);
+				disposeIntensityGraphFigure();
 				intensityGraphFigure = createIntensityGraphFigure(zoom);
 				boolean isWavelengthData = chromatogramSelection instanceof IChromatogramSelectionWSD;
 				setHeatMap(heatmapData.get(), isWavelengthData);
@@ -428,5 +430,12 @@ public class ChromatogramHeatmapUI extends Composite implements IExtendedPartUI 
 		intensityGraphFigure.getYAxis().setTitle("Trace");
 
 		return intensityGraphFigure;
+	}
+
+	private void disposeIntensityGraphFigure() {
+
+		if(intensityGraphFigure != null) {
+			intensityGraphFigure.dispose();
+		}
 	}
 }
