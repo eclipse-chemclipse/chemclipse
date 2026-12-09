@@ -74,12 +74,7 @@ public class MoleculeUI extends Composite implements IExtendedPartUI {
 
 		super(parent, style);
 		createControl();
-	}
-
-	@Override
-	public void dispose() {
-
-		disposeImage();
+		addDisposeListener(_ -> disposeImage());
 	}
 
 	public void setUpdateListenerUI(IUpdateListenerUI updateListenerUI) {
