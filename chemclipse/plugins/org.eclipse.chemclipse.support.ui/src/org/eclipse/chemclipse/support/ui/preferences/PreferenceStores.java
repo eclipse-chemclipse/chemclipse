@@ -16,7 +16,7 @@ import java.util.Map;
 
 import org.eclipse.chemclipse.support.preferences.IPreferenceSupplier;
 import org.eclipse.jface.preference.IPreferenceStore;
-import org.eclipse.ui.preferences.ScopedPreferenceStore;
+import org.eclipse.jface.preference.ScopedPreferenceStore;
 
 /**
  * Creates the preference store of a preference supplier, e.g. for a preference page, so
