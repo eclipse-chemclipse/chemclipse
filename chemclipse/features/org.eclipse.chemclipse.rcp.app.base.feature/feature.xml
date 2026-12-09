@@ -281,18 +281,6 @@
          version="0.0.0"/>
 
    <plugin
-         id="com.fasterxml.jackson.core.jackson-annotations"
-         version="0.0.0"/>
-
-   <plugin
-         id="com.fasterxml.jackson.core.jackson-core"
-         version="0.0.0"/>
-
-   <plugin
-         id="com.fasterxml.jackson.core.jackson-databind"
-         version="0.0.0"/>
-
-   <plugin
          id="org.eclipse.chemclipse.nmr.converter"
          version="0.0.0"/>
 
