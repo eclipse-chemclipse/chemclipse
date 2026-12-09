@@ -261,18 +261,6 @@
          version="0.0.0"/>
 
    <plugin
-         id="org.eclipse.e4.core.di.annotations"
-         version="0.0.0"/>
-
-   <plugin
-         id="org.eclipse.e4.core.di.extensions"
-         version="0.0.0"/>
-
-   <plugin
-         id="org.eclipse.e4.emf.xpath"
-         version="0.0.0"/>
-
-   <plugin
          id="org.eclipse.chemclipse.nmr.converter"
          version="0.0.0"/>
 
