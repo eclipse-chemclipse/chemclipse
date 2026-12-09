@@ -78,14 +78,18 @@ public class ProcessingInfoPartSupport {
 	/**
 	 * Update the message provider and show the processing info part on demand.
 	 *
-	 * @param messageProvider
+	 * @param processingInfo
 	 * @param focusProcessingInfoPart
 	 */
-	public void update(final IMessageProvider messageProvider, final boolean displayDialogOnError, final boolean focusProcessingInfoPart) {
+	public void update(final IMessageProvider processingInfo, final boolean displayDialogOnError, final boolean focusProcessingInfoPart) {
 
-		if(messageProvider == null) {
+		if(processingInfo == null) {
 			return;
 		}
+		/*
+		 * The feedback part keeps its input, so pass on the messages only, not the processing result.
+		 */
+		final IMessageProvider messageProvider = ProcessingInfoUpdateNotifier.detachMessages(processingInfo);
 		/*
 		 * Update the message.
 		 */
