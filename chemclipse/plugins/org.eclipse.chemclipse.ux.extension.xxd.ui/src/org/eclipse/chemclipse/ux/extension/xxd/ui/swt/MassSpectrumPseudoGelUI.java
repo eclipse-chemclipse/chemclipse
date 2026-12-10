@@ -26,6 +26,8 @@ import org.eclipse.nebula.visualization.widgets.datadefinition.ColorMap;
 import org.eclipse.nebula.visualization.widgets.figures.IntensityGraphFigure;
 import org.eclipse.nebula.visualization.xygraph.linearscale.Range;
 import org.eclipse.swt.SWT;
+import org.eclipse.swt.events.SelectionAdapter;
+import org.eclipse.swt.events.SelectionEvent;
 import org.eclipse.swt.graphics.RGB;
 import org.eclipse.swt.layout.FillLayout;
 import org.eclipse.swt.layout.GridData;
@@ -37,6 +39,7 @@ public class MassSpectrumPseudoGelUI extends Composite implements IExtendedPartU
 
 	private LightweightSystem lightweightSystem;
 	private IntensityGraphFigure intensityGraphFigure;
+	private IntensityRangeSlider rangeSlider;
 
 	private EditorUpdateSupport editorUpdateSupport = new EditorUpdateSupport();
 
@@ -107,6 +110,7 @@ public class MassSpectrumPseudoGelUI extends Composite implements IExtendedPartU
 
 		intensityGraphFigure.setMin(0);
 		intensityGraphFigure.setMax(highestAbundance);
+		rangeSlider.setIntensityRange(0, highestAbundance);
 
 		intensityGraphFigure.setDataWidth(dataWidth);
 		intensityGraphFigure.setDataHeight(dataHeight);
@@ -139,9 +143,30 @@ public class MassSpectrumPseudoGelUI extends Composite implements IExtendedPartU
 		setLayout(new FillLayout());
 
 		Composite composite = new Composite(this, SWT.FILL);
-		composite.setLayout(new GridLayout(1, true));
+		composite.setLayout(new GridLayout(2, false));
 
 		createCanvas(composite);
+		createRangeSlider(composite);
+	}
+
+	private void createRangeSlider(Composite parent) {
+
+		rangeSlider = new IntensityRangeSlider(parent, SWT.VERTICAL);
+		rangeSlider.setToolTipText("Select the displayed intensity range.");
+		rangeSlider.setLayoutData(new GridData(SWT.LEFT, SWT.FILL, false, true));
+		rangeSlider.setEnabled(false);
+		rangeSlider.addSelectionListener(new SelectionAdapter() {
+
+			@Override
+			public void widgetSelected(SelectionEvent e) {
+
+				if(intensityGraphFigure != null) {
+					intensityGraphFigure.setMin(rangeSlider.getLowerIntensity());
+					intensityGraphFigure.setMax(rangeSlider.getUpperIntensity());
+					intensityGraphFigure.repaint();
+				}
+			}
+		});
 	}
 
 	private Canvas createCanvas(Composite parent) {
