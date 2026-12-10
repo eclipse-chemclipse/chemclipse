@@ -13,13 +13,10 @@
  * Christoph Läubrich - propagate result of methods to the user, add label selection support
  * Matthias Mailänder - display selected wavelengths, audit trail
  *******************************************************************************/
-package org.eclipse.chemclipse.ux.extension.ui.support;
+package org.eclipse.chemclipse.processing.supplier;
 
 import org.eclipse.chemclipse.processing.core.IMessageProvider;
 import org.eclipse.chemclipse.processing.methods.IProcessMethod;
-import org.eclipse.chemclipse.processing.supplier.IProcessSupplier;
-import org.eclipse.chemclipse.processing.supplier.IProcessSupplierContext;
-import org.eclipse.chemclipse.processing.supplier.IProcessorPreferences;
 import org.eclipse.chemclipse.processing.system.ProcessSettingsSupport;
 import org.eclipse.chemclipse.support.history.EditInformation;
 import org.eclipse.chemclipse.support.history.IEditHistory;
