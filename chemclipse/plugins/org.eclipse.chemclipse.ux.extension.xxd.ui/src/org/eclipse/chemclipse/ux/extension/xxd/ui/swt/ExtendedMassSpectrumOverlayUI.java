@@ -33,7 +33,7 @@ import org.eclipse.chemclipse.ux.extension.ui.swt.IExtendedPartUI;
 import org.eclipse.chemclipse.ux.extension.ui.swt.RulerDetailsUI;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.Activator;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.part.support.EditorUpdateSupport;
-import org.eclipse.chemclipse.ux.extension.xxd.ui.preferences.PreferencePageOverlay;
+import org.eclipse.chemclipse.ux.extension.xxd.ui.preferences.PreferencePageOverlayMassSpectrum;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.preferences.PreferenceSupplier;
 import org.eclipse.e4.ui.model.application.MApplication;
 import org.eclipse.e4.ui.model.application.ui.basic.MPart;
@@ -219,7 +219,7 @@ public class ExtendedMassSpectrumOverlayUI extends Composite implements IExtende
 
 	private void createSettingsButton(Composite parent) {
 
-		createSettingsButton(parent, Arrays.asList(PreferencePageOverlay.class), _ -> applySettings());
+		createSettingsButton(parent, Arrays.asList(PreferencePageOverlayMassSpectrum.class), _ -> applySettings());
 	}
 
 	private void createOverlayChart(Composite parent) {
