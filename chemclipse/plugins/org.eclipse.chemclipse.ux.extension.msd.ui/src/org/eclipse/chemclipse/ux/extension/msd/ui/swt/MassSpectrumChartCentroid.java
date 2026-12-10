@@ -70,7 +70,6 @@ import org.eclipse.jface.dialogs.ProgressMonitorDialog;
 import org.eclipse.jface.operation.IRunnableWithProgress;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.events.PaintEvent;
-import org.eclipse.swt.graphics.Color;
 import org.eclipse.swt.graphics.Point;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.widgets.Composite;
@@ -175,7 +174,7 @@ public class MassSpectrumChartCentroid extends BarChart implements IMassSpectrum
 			mirroredMassSpectrum.normalize(1000);
 			IBarSeriesData barSeriesData = new BarSeriesData(getMassSpectrum(mirroredMassSpectrum, "Mirrored", true));
 			IBarSeriesSettings settings = barSeriesData.getSettings();
-			settings.setBarColor(getDisplay().getSystemColor(SWT.COLOR_BLACK));
+			settings.setBarColor(ChartThemeSupport.getColor(MassSpectrumChartCentroid.class.getName() + ".MirroredBarColor"));
 			settings.setBarOverlay(true);
 			barSeriesDataList.add(barSeriesData);
 		}
@@ -235,10 +234,10 @@ public class MassSpectrumChartCentroid extends BarChart implements IMassSpectrum
 
 		setPrimaryAxisSet(chartSettings);
 
-		Color white = getDisplay().getSystemColor(SWT.COLOR_LIST_BACKGROUND);
-		chartSettings.setBackground(white);
-		chartSettings.setBackgroundChart(white);
-		chartSettings.setBackgroundPlotArea(white);
+		// Use background from StyleSheet.
+		chartSettings.setBackground(null);
+		chartSettings.setBackgroundChart(null);
+		chartSettings.setBackgroundPlotArea(null);
 
 		applySettings(chartSettings);
 
