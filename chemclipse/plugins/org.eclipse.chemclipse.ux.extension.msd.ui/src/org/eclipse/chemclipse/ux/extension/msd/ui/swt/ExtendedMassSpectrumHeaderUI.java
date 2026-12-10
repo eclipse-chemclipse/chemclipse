@@ -88,7 +88,7 @@ public class ExtendedMassSpectrumHeaderUI extends Composite {
 	private void createControl() {
 
 		setLayout(new FillLayout());
-		styledText = new StyledText(this, SWT.BORDER | SWT.MULTI | SWT.V_SCROLL | SWT.H_SCROLL);
+		styledText = new StyledText(this, SWT.BORDER | SWT.MULTI | SWT.WRAP | SWT.V_SCROLL);
 		ColorRegistry colorRegistry = PlatformUI.getWorkbench().getThemeManager().getCurrentTheme().getColorRegistry();
 		styledText.setForeground(colorRegistry.get(ExtendedMassSpectrumHeaderUI.class.getName() + ".ForegroundColor"));
 		styledText.setBackground(colorRegistry.get(ExtendedMassSpectrumHeaderUI.class.getName() + ".BackgroundColor"));
