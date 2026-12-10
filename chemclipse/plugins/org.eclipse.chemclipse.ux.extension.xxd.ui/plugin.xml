@@ -910,6 +910,42 @@
             The title font
         </description>
     </fontDefinition>
+    <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.xxd.ui.swt.ChromatogramHeatmapUI.BackgroundColor"
+        label="Chromatogram Heatmap Background Color"
+        value="255,255,255">
+        <description>
+            The background color of the intensity graph.
+        </description>
+    </colorDefinition>
+    <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.xxd.ui.swt.ChromatogramHeatmapUI.ForegroundColor"
+        label="Chromatogram Heatmap Foreground Color"
+        value="0,0,0">
+        <description>
+            The color of the intensity graph axes and labels.
+        </description>
+    </colorDefinition>
+    <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.xxd.ui.swt.MassSpectrumPseudoGelUI.BackgroundColor"
+        label="Mass Spectrum Pseudo Gel Background Color"
+        value="255,255,255">
+        <description>
+            The background color of the intensity graph.
+        </description>
+    </colorDefinition>
+    <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.xxd.ui.swt.MassSpectrumPseudoGelUI.ForegroundColor"
+        label="Mass Spectrum Pseudo Gel Foreground Color"
+        value="0,0,0">
+        <description>
+            The color of the intensity graph axes and labels.
+        </description>
+    </colorDefinition>
 </extension>
 <extension
          point="org.eclipse.ui.commands">

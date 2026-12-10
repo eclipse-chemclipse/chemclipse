@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2018, 2025 Lablicate GmbH.
+ * Copyright (c) 2018, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -169,6 +169,11 @@ public class ChartSupport {
 		}
 
 		return null;
+	}
+
+	public static Color getThemeColor(String id) {
+
+		return PlatformUI.getWorkbench().getThemeManager().getCurrentTheme().getColorRegistry().get(id);
 	}
 
 	public static void themeAxis(IAxisSettings axisSettings, String part) {
