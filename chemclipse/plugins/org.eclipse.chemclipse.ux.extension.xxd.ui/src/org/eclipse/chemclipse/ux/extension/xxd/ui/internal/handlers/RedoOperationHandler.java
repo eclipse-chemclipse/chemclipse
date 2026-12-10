@@ -22,11 +22,16 @@ import org.eclipse.core.commands.AbstractHandler;
 import org.eclipse.core.commands.ExecutionEvent;
 import org.eclipse.core.commands.ExecutionException;
 import org.eclipse.core.commands.operations.IOperationHistory;
+import org.eclipse.core.commands.operations.IOperationHistoryListener;
 import org.eclipse.core.commands.operations.IUndoContext;
+import org.eclipse.core.commands.operations.IUndoableOperation;
+import org.eclipse.core.commands.operations.OperationHistoryEvent;
 import org.eclipse.core.commands.operations.OperationHistoryFactory;
 import org.eclipse.e4.core.di.annotations.CanExecute;
 import org.eclipse.e4.core.di.annotations.Execute;
+import org.eclipse.e4.core.services.events.IEventBroker;
 import org.eclipse.e4.ui.services.IServiceConstants;
+import org.eclipse.e4.ui.workbench.UIEvents;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.custom.CCombo;
 import org.eclipse.swt.custom.StyledText;
@@ -39,6 +44,9 @@ import org.eclipse.swt.widgets.Spinner;
 import org.eclipse.swt.widgets.Text;
 import org.eclipse.ui.handlers.HandlerUtil;
 
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 /**
@@ -50,6 +58,28 @@ import jakarta.inject.Named;
 public class RedoOperationHandler extends AbstractHandler {
 
 	private static final Logger logger = Logger.getLogger(RedoOperationHandler.class);
+	private static final String TOOL_ITEM_ID = "org.eclipse.chemclipse.ux.extension.xxd.ui.handledtoolitem.redo";
+
+	@Inject
+	private IEventBroker eventBroker;
+
+	private final IOperationHistoryListener operationHistoryListener = this::historyNotification;
+
+	/**
+	 * Only called for the instance created from fragment.e4xmi, so the toolbar
+	 * item is refreshed once whenever the history changes.
+	 */
+	@PostConstruct
+	public void postConstruct() {
+
+		OperationHistoryFactory.getOperationHistory().addOperationHistoryListener(operationHistoryListener);
+	}
+
+	@PreDestroy
+	public void preDestroy() {
+
+		OperationHistoryFactory.getOperationHistory().removeOperationHistoryListener(operationHistoryListener);
+	}
 
 	@CanExecute
 	boolean canExecute() {
@@ -89,6 +119,18 @@ public class RedoOperationHandler extends AbstractHandler {
 
 		redo(HandlerUtil.getActiveShell(event));
 		return null;
+	}
+
+	private void historyNotification(OperationHistoryEvent event) {
+
+		int type = event.getEventType();
+		if(type == OperationHistoryEvent.ABOUT_TO_EXECUTE || type == OperationHistoryEvent.ABOUT_TO_UNDO || type == OperationHistoryEvent.ABOUT_TO_REDO) {
+			return;
+		}
+		IUndoableOperation operation = event.getOperation();
+		if(eventBroker != null && operation != null && operation.hasContext(UndoContextFactory.getUndoContext())) {
+			eventBroker.post(UIEvents.REQUEST_ENABLEMENT_UPDATE_TOPIC, TOOL_ITEM_ID);
+		}
 	}
 
 	private void redo(Shell shell) {
