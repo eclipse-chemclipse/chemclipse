@@ -15,10 +15,10 @@ package org.eclipse.chemclipse.xxd.process.ui.support;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
-import java.util.TreeMap;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
@@ -269,32 +269,46 @@ public class ProcessorSupport {
 		return ApplicationImageFactory.getInstance().getImage(imageFileName, IApplicationImageProvider.SIZE_16x16);
 	}
 
-	public static void switchProcessor(List<Processor> processors, Processor processorActive, boolean moveUp) {
+	/**
+	 * Moves the selected active processors one position up or down.
+	 * A selected processor that hits the start or end, or a selected
+	 * neighbour that could not move, stays where it is, so the
+	 * selection keeps its relative order.
+	 */
+	public static void switchProcessors(List<Processor> processors, List<Processor> processorsSelected, boolean moveUp) {
 
-		if(processors != null && processorActive != null) {
+		if(processors != null && processorsSelected != null && !processorsSelected.isEmpty()) {
 			/*
-			 * Map active processor by index.
+			 * Positions of the active processors in the list.
 			 */
-			TreeMap<Integer, Processor> processorMap = new TreeMap<>();
-			int indexActive = -1;
-
+			List<Integer> positions = new ArrayList<>();
 			for(int i = 0; i < processors.size(); i++) {
-				Processor processor = processors.get(i);
-				if(processor.isActive()) {
-					processorMap.put(i, processor);
-					if(processor == processorActive) {
-						indexActive = i;
+				if(processors.get(i).isActive()) {
+					positions.add(i);
+				}
+			}
+
+			Set<Processor> selected = Collections.newSetFromMap(new IdentityHashMap<>());
+			selected.addAll(processorsSelected);
+			Set<Processor> blocked = Collections.newSetFromMap(new IdentityHashMap<>());
+			/*
+			 * Move the processor nearest to the target edge first.
+			 */
+			int size = positions.size();
+			for(int k = 0; k < size; k++) {
+				int current = moveUp ? k : size - 1 - k;
+				Processor processor = processors.get(positions.get(current));
+				if(selected.contains(processor)) {
+					int neighbour = moveUp ? current - 1 : current + 1;
+					if(neighbour < 0 || neighbour >= size || blocked.contains(processors.get(positions.get(neighbour)))) {
+						blocked.add(processor);
+					} else {
+						Collections.swap(processors, positions.get(current), positions.get(neighbour));
 					}
 				}
 			}
 
-			if(indexActive >= 0) {
-				Integer indexSwitch = moveUp ? processorMap.lowerKey(indexActive) : processorMap.higherKey(indexActive);
-				if(indexSwitch != null) {
-					Collections.swap(processors, indexActive, indexSwitch);
-					updateProcessorIndices(processors);
-				}
-			}
+			updateProcessorIndices(processors);
 		}
 	}
 
