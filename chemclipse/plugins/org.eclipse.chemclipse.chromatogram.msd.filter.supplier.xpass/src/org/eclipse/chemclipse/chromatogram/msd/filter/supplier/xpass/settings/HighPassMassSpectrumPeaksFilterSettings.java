@@ -42,8 +42,7 @@ public class HighPassMassSpectrumPeaksFilterSettings extends AbstractMassSpectru
 	public boolean isValidFor(IScanMSD scanMSD) {
 
 		if(scanMSD instanceof IStandaloneMassSpectrum standaloneMassSpectrum) {
-			return standaloneMassSpectrum.getMassSpectrumType() == MassSpectrumType.PROFILE && //
-					!standaloneMassSpectrum.getPeaks().isEmpty();
+			return standaloneMassSpectrum.getMassSpectrumType() == MassSpectrumType.PROFILE;
 		}
 		return false;
 	}
