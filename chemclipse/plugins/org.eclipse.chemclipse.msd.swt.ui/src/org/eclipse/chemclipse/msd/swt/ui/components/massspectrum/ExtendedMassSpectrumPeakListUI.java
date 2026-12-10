@@ -24,6 +24,7 @@ import org.eclipse.chemclipse.rcp.app.undo.UndoContextFactory;
 import org.eclipse.chemclipse.rcp.ui.icons.core.ApplicationImageFactory;
 import org.eclipse.chemclipse.rcp.ui.icons.core.IApplicationImage;
 import org.eclipse.chemclipse.rcp.ui.icons.core.IApplicationImageProvider;
+import org.eclipse.chemclipse.support.ui.swt.ITableSettings;
 import org.eclipse.core.commands.ExecutionException;
 import org.eclipse.core.commands.operations.OperationHistoryFactory;
 import org.eclipse.swt.SWT;
@@ -67,6 +68,13 @@ public class ExtendedMassSpectrumPeakListUI extends Composite {
 		MassSpectrumPeakListUI massSpectrumPeakListUI = new MassSpectrumPeakListUI(parent, SWT.BORDER | SWT.MULTI | SWT.H_SCROLL | SWT.V_SCROLL | SWT.FULL_SELECTION);
 		Table table = massSpectrumPeakListUI.getTable();
 		table.setLayoutData(new GridData(GridData.FILL_BOTH));
+		ITableSettings tableSettings = massSpectrumPeakListUI.getTableSettings();
+		tableSettings.addKeyEventProcessor((_, e) -> {
+			if(e.keyCode == SWT.DEL) {
+				deleteSelectedPeaks();
+			}
+		});
+		massSpectrumPeakListUI.applySettings(tableSettings);
 		return massSpectrumPeakListUI;
 	}
 
@@ -94,19 +102,26 @@ public class ExtendedMassSpectrumPeakListUI extends Composite {
 			@Override
 			public void widgetSelected(SelectionEvent e) {
 
-				if(regularMassSpectrum instanceof IStandaloneMassSpectrum standaloneMassSpectrum) {
-					List<IMassSpectrumPeak> peaksToDelete = new ArrayList<>();
-					for(Object object : massSpectrumPeaksListUI.getStructuredSelection().toList()) {
-						if(object instanceof IMassSpectrumPeak peak) {
-							peaksToDelete.add(peak);
-						}
-					}
-					deletePeaks(peaksToDelete, standaloneMassSpectrum);
-				}
+				deleteSelectedPeaks();
 			}
 		});
 
 		return button;
+	}
+
+	private void deleteSelectedPeaks() {
+
+		if(regularMassSpectrum instanceof IStandaloneMassSpectrum standaloneMassSpectrum) {
+			List<IMassSpectrumPeak> peaksToDelete = new ArrayList<>();
+			for(Object object : massSpectrumPeaksListUI.getStructuredSelection().toList()) {
+				if(object instanceof IMassSpectrumPeak peak) {
+					peaksToDelete.add(peak);
+				}
+			}
+			if(!peaksToDelete.isEmpty()) {
+				deletePeaks(peaksToDelete, standaloneMassSpectrum);
+			}
+		}
 	}
 
 	private Button createButtonDeleteAll(Composite parent) {
