@@ -18,11 +18,13 @@ import java.util.List;
 import org.eclipse.chemclipse.msd.model.core.IRegularMassSpectrum;
 import org.eclipse.chemclipse.msd.model.core.IStandaloneMassSpectrum;
 import org.eclipse.chemclipse.support.text.ValueFormat;
+import org.eclipse.jface.resource.ColorRegistry;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.custom.StyleRange;
 import org.eclipse.swt.custom.StyledText;
 import org.eclipse.swt.layout.FillLayout;
 import org.eclipse.swt.widgets.Composite;
+import org.eclipse.ui.PlatformUI;
 
 public class ExtendedMassSpectrumHeaderUI extends Composite {
 
@@ -87,5 +89,8 @@ public class ExtendedMassSpectrumHeaderUI extends Composite {
 
 		setLayout(new FillLayout());
 		styledText = new StyledText(this, SWT.BORDER | SWT.MULTI | SWT.V_SCROLL | SWT.H_SCROLL);
+		ColorRegistry colorRegistry = PlatformUI.getWorkbench().getThemeManager().getCurrentTheme().getColorRegistry();
+		styledText.setForeground(colorRegistry.get(ExtendedMassSpectrumHeaderUI.class.getName() + ".ForegroundColor"));
+		styledText.setBackground(colorRegistry.get(ExtendedMassSpectrumHeaderUI.class.getName() + ".BackgroundColor"));
 	}
 }
