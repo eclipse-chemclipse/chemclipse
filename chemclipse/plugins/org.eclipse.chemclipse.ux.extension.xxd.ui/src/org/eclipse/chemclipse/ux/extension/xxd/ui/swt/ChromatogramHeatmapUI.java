@@ -9,7 +9,7 @@
  *
  * Contributors:
  * Philip Wenig - initial API and implementation
- * Matthias Mailänder - add a wavelength selection mode
+ * Matthias Mailänder - add a wavelength selection mode, intensity range slider
  *******************************************************************************/
 package org.eclipse.chemclipse.ux.extension.xxd.ui.swt;
 
@@ -72,6 +72,7 @@ public class ChromatogramHeatmapUI extends Composite implements IExtendedPartUI 
 	private IntensityScaleUI intensityScaleMax;
 	private LightweightSystem lightweightSystem;
 	private IntensityGraphFigure intensityGraphFigure;
+	private IntensityRangeSlider rangeSlider;
 
 	private ChromatogramHeatmapSupport chromatogramHeatmapSupport = new ChromatogramHeatmapSupport();
 	private IChromatogramSelection chromatogramSelection = null;
@@ -203,6 +204,7 @@ public class ChromatogramHeatmapUI extends Composite implements IExtendedPartUI 
 
 			intensityGraphFigure.setMin(chromatogramHeatmapData.getMinimum());
 			intensityGraphFigure.setMax(chromatogramHeatmapData.getMaximum());
+			rangeSlider.setIntensityRange(chromatogramHeatmapData.getMinimum(), chromatogramHeatmapData.getMaximum());
 
 			intensityGraphFigure.setDataWidth(chromatogramHeatmapData.getDataWidth());
 			intensityGraphFigure.setDataHeight(chromatogramHeatmapData.getDataHeight());
@@ -225,6 +227,7 @@ public class ChromatogramHeatmapUI extends Composite implements IExtendedPartUI 
 	public void clear() {
 
 		float[] heatmapData = new float[0];
+		rangeSlider.setIntensityRange(0, 0);
 		if(intensityGraphFigure != null) {
 			intensityGraphFigure.setMin(0);
 			intensityGraphFigure.setMax(0);
@@ -246,9 +249,42 @@ public class ChromatogramHeatmapUI extends Composite implements IExtendedPartUI 
 		createToolbarMain(composite);
 		createToolbarInfo(composite);
 		createToolbarEdit(composite);
-		createCanvas(composite);
+		createHeatmap(composite);
 
 		initialize();
+	}
+
+	private void createHeatmap(Composite parent) {
+
+		Composite composite = new Composite(parent, SWT.NONE);
+		composite.setLayoutData(new GridData(GridData.FILL_BOTH));
+		GridLayout gridLayout = new GridLayout(2, false);
+		gridLayout.marginWidth = 0;
+		gridLayout.marginHeight = 0;
+		composite.setLayout(gridLayout);
+
+		createCanvas(composite);
+		createRangeSlider(composite);
+	}
+
+	private void createRangeSlider(Composite parent) {
+
+		rangeSlider = new IntensityRangeSlider(parent, SWT.VERTICAL);
+		rangeSlider.setToolTipText("Select the displayed intensity range.");
+		rangeSlider.setLayoutData(new GridData(SWT.LEFT, SWT.FILL, false, true));
+		rangeSlider.setEnabled(false);
+		rangeSlider.addSelectionListener(new SelectionAdapter() {
+
+			@Override
+			public void widgetSelected(SelectionEvent e) {
+
+				if(intensityGraphFigure != null) {
+					intensityGraphFigure.setMin(rangeSlider.getLowerIntensity());
+					intensityGraphFigure.setMax(rangeSlider.getUpperIntensity());
+					intensityGraphFigure.repaint();
+				}
+			}
+		});
 	}
 
 	private void initialize() {
