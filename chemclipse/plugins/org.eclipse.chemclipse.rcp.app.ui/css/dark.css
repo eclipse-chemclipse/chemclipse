@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2013, 2023 Lablicate GmbH.
+ * Copyright (c) 2013, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -78,6 +78,86 @@ ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-swt-editors-ExtendedC
 }
 
 ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-swt-editors-ExtendedChromatogramUI-ScanAxis-GridColor {
+  color: #404040;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-swt-ExtendedScanChartUI-AxisIons-LineColor {
+  color: #fcfcf7;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-swt-ExtendedScanChartUI-AxisIons-GridColor {
+  color: #404040;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-swt-ExtendedScanChartUI-AxisIntensity-LineColor {
+  color: #fcfcf7;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-swt-ExtendedScanChartUI-AxisIntensity-GridColor {
+  color: #404040;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-swt-ExtendedScanChartUI-AxisRelativeIntensity-LineColor {
+  color: #fcfcf7;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-swt-ExtendedScanChartUI-AxisRelativeIntensity-GridColor {
+  color: #404040;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-swt-ExtendedScanChartUI-AxisMilliseconds-LineColor {
+  color: #fcfcf7;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-swt-ExtendedScanChartUI-AxisMilliseconds-GridColor {
+  color: #404040;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-swt-ExtendedScanChartUI-AxisMinutes-LineColor {
+  color: #fcfcf7;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-swt-ExtendedScanChartUI-AxisMinutes-GridColor {
+  color: #404040;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-swt-ExtendedScanChartUI-AxisWavelengths-LineColor {
+  color: #fcfcf7;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-swt-ExtendedScanChartUI-AxisWavelengths-GridColor {
+  color: #404040;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-msd-ui-swt-MassSpectrumChartCentroid-AxisIons-LineColor {
+  color: #fcfcf7;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-msd-ui-swt-MassSpectrumChartCentroid-AxisIons-GridColor {
+  color: #404040;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-msd-ui-swt-MassSpectrumChartCentroid-AxisIntensity-LineColor {
+  color: #fcfcf7;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-msd-ui-swt-MassSpectrumChartCentroid-AxisIntensity-GridColor {
+  color: #404040;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-msd-ui-swt-MassSpectrumChartProfile-AxisIons-LineColor {
+  color: #fcfcf7;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-msd-ui-swt-MassSpectrumChartProfile-AxisIons-GridColor {
+  color: #404040;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-msd-ui-swt-MassSpectrumChartProfile-AxisIntensity-LineColor {
+  color: #fcfcf7;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-msd-ui-swt-MassSpectrumChartProfile-AxisIntensity-GridColor {
   color: #404040;
 }
 

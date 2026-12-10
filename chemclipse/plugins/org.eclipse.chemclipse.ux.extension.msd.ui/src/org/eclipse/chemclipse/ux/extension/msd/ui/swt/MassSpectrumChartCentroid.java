@@ -57,6 +57,7 @@ import org.eclipse.chemclipse.support.ui.activator.ContextAddon;
 import org.eclipse.chemclipse.swt.ui.notifier.UpdateNotifierUI;
 import org.eclipse.chemclipse.ux.extension.msd.ui.handlers.DynamicHandler;
 import org.eclipse.chemclipse.ux.extension.msd.ui.internal.provider.UpdateMenuEntry;
+import org.eclipse.chemclipse.ux.extension.msd.ui.internal.support.ChartThemeSupport;
 import org.eclipse.chemclipse.ux.extension.ui.editors.ProcessorSupplierMenuEntry;
 import org.eclipse.chemclipse.ux.extension.ui.methods.SettingsWizard;
 import org.eclipse.chemclipse.xxd.process.comparators.CategoryNameComparator;
@@ -387,9 +388,11 @@ public class MassSpectrumChartCentroid extends BarChart implements IMassSpectrum
 		IPrimaryAxisSettings primaryAxisSettingsX = chartSettings.getPrimaryAxisSettingsX();
 		primaryAxisSettingsX.setTitle("m/z");
 		primaryAxisSettingsX.setDecimalFormat(new DecimalFormat(("0"), ENGLISH_SYMBOLS));
+		ChartThemeSupport.themeAxis(primaryAxisSettingsX, MassSpectrumChartCentroid.class.getName() + ".AxisIons");
 
 		IPrimaryAxisSettings primaryAxisSettingsY = chartSettings.getPrimaryAxisSettingsY();
 		primaryAxisSettingsY.setTitle("Intensity");
+		ChartThemeSupport.themeAxis(primaryAxisSettingsY, MassSpectrumChartCentroid.class.getName() + ".AxisIntensity");
 	}
 
 	private class LabelPaintListener implements ICustomPaintListener {
@@ -397,6 +400,7 @@ public class MassSpectrumChartCentroid extends BarChart implements IMassSpectrum
 		@Override
 		public void paintControl(PaintEvent e) {
 
+			e.gc.setForeground(getChartSettings().getPrimaryAxisSettingsX().getColor());
 			List<double[]> positiveValues = new ArrayList<>();
 			List<double[]> negativeValues = new ArrayList<>();
 			for(double[] entry : getVisibleBarSeriesValues()) {

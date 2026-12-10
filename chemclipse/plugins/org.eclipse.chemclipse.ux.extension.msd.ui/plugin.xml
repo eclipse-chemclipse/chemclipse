@@ -16,4 +16,78 @@
             plugin="org.eclipse.chemclipse.ux.extension.msd.ui">
       </contexts>
    </extension>
+   <extension point="org.eclipse.ui.themes">
+   <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.msd.ui.swt.MassSpectrumChartCentroid.AxisIons.GridColor"
+        label="Mass Spectrum Centroid Chart Axis Ions Grid Color"
+        value="192,192,192">
+        <description>
+            The color of the chart grid.
+        </description>
+    </colorDefinition>
+   <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.msd.ui.swt.MassSpectrumChartCentroid.AxisIons.LineColor"
+        label="Mass Spectrum Centroid Chart Axis Ions Line Color"
+        value="0,0,0">
+        <description>
+            The color of the chart line.
+        </description>
+    </colorDefinition>
+   <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.msd.ui.swt.MassSpectrumChartCentroid.AxisIntensity.GridColor"
+        label="Mass Spectrum Centroid Chart Axis Intensity Grid Color"
+        value="192,192,192">
+        <description>
+            The color of the chart grid.
+        </description>
+    </colorDefinition>
+   <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.msd.ui.swt.MassSpectrumChartCentroid.AxisIntensity.LineColor"
+        label="Mass Spectrum Centroid Chart Axis Intensity Line Color"
+        value="0,0,0">
+        <description>
+            The color of the chart line.
+        </description>
+    </colorDefinition>
+   <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.msd.ui.swt.MassSpectrumChartProfile.AxisIons.GridColor"
+        label="Mass Spectrum Profile Chart Axis Ions Grid Color"
+        value="192,192,192">
+        <description>
+            The color of the chart grid.
+        </description>
+    </colorDefinition>
+   <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.msd.ui.swt.MassSpectrumChartProfile.AxisIons.LineColor"
+        label="Mass Spectrum Profile Chart Axis Ions Line Color"
+        value="0,0,0">
+        <description>
+            The color of the chart line.
+        </description>
+    </colorDefinition>
+   <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.msd.ui.swt.MassSpectrumChartProfile.AxisIntensity.GridColor"
+        label="Mass Spectrum Profile Chart Axis Intensity Grid Color"
+        value="192,192,192">
+        <description>
+            The color of the chart grid.
+        </description>
+    </colorDefinition>
+   <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.msd.ui.swt.MassSpectrumChartProfile.AxisIntensity.LineColor"
+        label="Mass Spectrum Profile Chart Axis Intensity Line Color"
+        value="0,0,0">
+        <description>
+            The color of the chart line.
+        </description>
+    </colorDefinition>
+   </extension>
 </plugin>

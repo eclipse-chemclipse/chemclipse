@@ -59,6 +59,7 @@ import org.eclipse.chemclipse.support.ui.activator.ContextAddon;
 import org.eclipse.chemclipse.swt.ui.notifier.UpdateNotifierUI;
 import org.eclipse.chemclipse.ux.extension.msd.ui.handlers.DynamicHandler;
 import org.eclipse.chemclipse.ux.extension.msd.ui.internal.provider.UpdateMenuEntry;
+import org.eclipse.chemclipse.ux.extension.msd.ui.internal.support.ChartThemeSupport;
 import org.eclipse.chemclipse.ux.extension.ui.editors.ProcessorSupplierMenuEntry;
 import org.eclipse.chemclipse.ux.extension.ui.methods.SettingsWizard;
 import org.eclipse.chemclipse.xxd.process.comparators.CategoryNameComparator;
@@ -363,9 +364,11 @@ public class MassSpectrumChartProfile extends LineChart implements IMassSpectrum
 		IPrimaryAxisSettings primaryAxisSettingsX = chartSettings.getPrimaryAxisSettingsX();
 		primaryAxisSettingsX.setTitle("m/z");
 		primaryAxisSettingsX.setDecimalFormat(new DecimalFormat(("0"), ENGLISH_SYMBOLS));
+		ChartThemeSupport.themeAxis(primaryAxisSettingsX, MassSpectrumChartProfile.class.getName() + ".AxisIons");
 
 		IPrimaryAxisSettings primaryAxisSettingsY = chartSettings.getPrimaryAxisSettingsY();
 		primaryAxisSettingsY.setTitle("Intensity");
+		ChartThemeSupport.themeAxis(primaryAxisSettingsY, MassSpectrumChartProfile.class.getName() + ".AxisIntensity");
 	}
 
 	private ISeriesData getMassSpectrum(IScanMSD massSpectrum) {

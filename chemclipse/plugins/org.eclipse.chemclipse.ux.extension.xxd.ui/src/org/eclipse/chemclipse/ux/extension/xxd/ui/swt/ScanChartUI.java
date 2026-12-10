@@ -719,7 +719,9 @@ public class ScanChartUI extends ScrollableChart {
 	private void printLabel(BarSeriesValue barSeriesValue, boolean useX, PaintEvent e) {
 
 		Font currentFont = e.gc.getFont();
+		Color currentForeground = e.gc.getForeground();
 		e.gc.setFont(systemFont);
+		e.gc.setForeground(getChartSettings().getPrimaryAxisSettingsX().getColor());
 
 		Point point = barSeriesValue.getPoint();
 		String label = (useX) ? getLabel(barSeriesValue.getX()) : getLabel(barSeriesValue.getY());
@@ -732,6 +734,7 @@ public class ScanChartUI extends ScrollableChart {
 		}
 		e.gc.drawText(label, x, y, true);
 		e.gc.setFont(currentFont);
+		e.gc.setForeground(currentForeground);
 		/*
 		 * Print Export
 		 */
