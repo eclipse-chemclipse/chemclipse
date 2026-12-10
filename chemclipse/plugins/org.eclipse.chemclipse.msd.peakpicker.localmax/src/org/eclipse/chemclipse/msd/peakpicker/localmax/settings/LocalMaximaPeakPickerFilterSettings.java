@@ -35,7 +35,7 @@ public class LocalMaximaPeakPickerFilterSettings extends AbstractMassSpectrumFil
 
 	@JsonProperty(value = "S/N ratio", defaultValue = "2")
 	@JsonPropertyDescription(value = "Signal to noise/ratio above which peaks are detected.")
-	private int signalToNoiseRatio = 2;
+	private float signalToNoiseRatio = 2;
 
 	public int getHalfWindowSize() {
 
@@ -47,12 +47,12 @@ public class LocalMaximaPeakPickerFilterSettings extends AbstractMassSpectrumFil
 		this.halfWindowSize = halfWindowSize;
 	}
 
-	public int getSignalToNoiseRatio() {
+	public float getSignalToNoiseRatio() {
 
 		return signalToNoiseRatio;
 	}
 
-	public void setSignalToNoiseRatio(int signalToNoiseRatio) {
+	public void setSignalToNoiseRatio(float signalToNoiseRatio) {
 
 		this.signalToNoiseRatio = signalToNoiseRatio;
 	}
