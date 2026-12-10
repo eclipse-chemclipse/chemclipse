@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2018, 2025 Lablicate GmbH.
+ * Copyright (c) 2018, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -29,6 +29,8 @@ public class MassSpectrumOverlayPart extends AbstractPart<ExtendedMassSpectrumOv
 
 	private static final String TOPIC = IChemClipseEvents.TOPIC_SCAN_XXD_UPDATE_SELECTION;
 
+	private boolean updatePending = false;
+
 	@Inject
 	public MassSpectrumOverlayPart(Composite parent) {
 
@@ -51,15 +53,29 @@ public class MassSpectrumOverlayPart extends AbstractPart<ExtendedMassSpectrumOv
 	@Override
 	protected boolean updateData(List<Object> objects, String topic) {
 
-		// No action required. Action on Focus.
+		/*
+		 * Editors announce their scan synchronously from @PostConstruct,
+		 * before the part object is set, and from @PreDestroy, before the
+		 * part is removed. Defer, so that the editor list is up to date.
+		 * Several events in a row cause only one update.
+		 */
+		if(!updatePending) {
+			updatePending = true;
+			getControl().getDisplay().asyncExec(() -> {
+				updatePending = false;
+				ExtendedMassSpectrumOverlayUI control = getControl();
+				if(control != null && !control.isDisposed()) {
+					control.update();
+				}
+			});
+		}
 		return true;
 	}
 
 	@Override
 	protected boolean isUpdateTopic(String topic) {
 
-		// No action required. Action on Focus.
-		return false;
+		return IChemClipseEvents.TOPIC_SCAN_XXD_UPDATE_SELECTION.equals(topic) || IChemClipseEvents.TOPIC_MASS_SPECTRUM_UPDATE_SELECTION.equals(topic);
 	}
 
 	@Override
