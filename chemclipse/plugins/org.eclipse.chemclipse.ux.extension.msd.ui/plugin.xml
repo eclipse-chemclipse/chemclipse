@@ -89,5 +89,23 @@
             The color of the chart line.
         </description>
     </colorDefinition>
+   <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.msd.ui.swt.ExtendedMassSpectrumHeaderUI.ForegroundColor"
+        label="Mass Spectrum Header Foreground Color"
+        value="0,0,0">
+        <description>
+            The color of the header text.
+        </description>
+    </colorDefinition>
+   <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.msd.ui.swt.ExtendedMassSpectrumHeaderUI.BackgroundColor"
+        label="Mass Spectrum Header Background Color"
+        value="255,255,255">
+        <description>
+            The background color of the header text.
+        </description>
+    </colorDefinition>
    </extension>
 </plugin>

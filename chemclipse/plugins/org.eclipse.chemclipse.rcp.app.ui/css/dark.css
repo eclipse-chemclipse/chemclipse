@@ -161,6 +161,14 @@ ColorDefinition#org-eclipse-chemclipse-ux-extension-msd-ui-swt-MassSpectrumChart
   color: #404040;
 }
 
+ColorDefinition#org-eclipse-chemclipse-ux-extension-msd-ui-swt-ExtendedMassSpectrumHeaderUI-ForegroundColor {
+  color: #fcfcf7;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-msd-ui-swt-ExtendedMassSpectrumHeaderUI-BackgroundColor {
+  color: #2f2f2f;
+}
+
 ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-PeaksChart-YAxisRelativeResponse-LineColor {
   color: #fcfcf7;
 }
