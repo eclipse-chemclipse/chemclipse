@@ -161,6 +161,10 @@ ColorDefinition#org-eclipse-chemclipse-ux-extension-msd-ui-swt-MassSpectrumChart
   color: #404040;
 }
 
+ColorDefinition#org-eclipse-chemclipse-ux-extension-msd-ui-swt-MassSpectrumChartCentroid-MirroredBarColor {
+  color: #fcfcf7;
+}
+
 ColorDefinition#org-eclipse-chemclipse-ux-extension-msd-ui-swt-ExtendedMassSpectrumHeaderUI-ForegroundColor {
   color: #fcfcf7;
 }

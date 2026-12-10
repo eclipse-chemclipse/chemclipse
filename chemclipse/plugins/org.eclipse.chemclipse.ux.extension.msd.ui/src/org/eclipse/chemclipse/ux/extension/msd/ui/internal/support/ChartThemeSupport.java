@@ -13,6 +13,7 @@
 package org.eclipse.chemclipse.ux.extension.msd.ui.internal.support;
 
 import org.eclipse.jface.resource.ColorRegistry;
+import org.eclipse.swt.graphics.Color;
 import org.eclipse.swtchart.extensions.core.IAxisSettings;
 import org.eclipse.ui.PlatformUI;
 
@@ -22,14 +23,24 @@ public class ChartThemeSupport {
 
 	}
 
+	public static Color getColor(String id) {
+
+		return getColorRegistry().get(id);
+	}
+
 	/**
 	 * Applies the theme colors {@code <part>.LineColor} and {@code <part>.GridColor}
 	 * contributed via org.eclipse.ui.themes, so that dark.css can invert them.
 	 */
 	public static void themeAxis(IAxisSettings axisSettings, String part) {
 
-		ColorRegistry colorRegistry = PlatformUI.getWorkbench().getThemeManager().getCurrentTheme().getColorRegistry();
+		ColorRegistry colorRegistry = getColorRegistry();
 		axisSettings.setColor(colorRegistry.get(part + ".LineColor"));
 		axisSettings.setGridColor(colorRegistry.get(part + ".GridColor"));
+	}
+
+	private static ColorRegistry getColorRegistry() {
+
+		return PlatformUI.getWorkbench().getThemeManager().getCurrentTheme().getColorRegistry();
 	}
 }

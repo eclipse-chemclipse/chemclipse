@@ -91,6 +91,15 @@
     </colorDefinition>
    <colorDefinition
         categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.msd.ui.swt.MassSpectrumChartCentroid.MirroredBarColor"
+        label="Mass Spectrum Centroid Chart Mirrored Bar Color"
+        value="0,0,0">
+        <description>
+            The bar color of the mirrored mass spectrum.
+        </description>
+    </colorDefinition>
+   <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
         id="org.eclipse.chemclipse.ux.extension.msd.ui.swt.ExtendedMassSpectrumHeaderUI.ForegroundColor"
         label="Mass Spectrum Header Foreground Color"
         value="0,0,0">
