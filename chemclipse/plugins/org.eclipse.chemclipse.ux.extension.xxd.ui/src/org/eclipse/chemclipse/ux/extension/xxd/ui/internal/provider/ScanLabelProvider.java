@@ -47,9 +47,10 @@ public class ScanLabelProvider extends ColumnLabelProvider implements ITableLabe
 	public static final String DAUGHTER_RESOLUTION = ExtensionMessages.daughterResolution;
 	public static final String COLLISION_ENERGY = ExtensionMessages.collisionEnergy;
 	public static final String WAVENUMBER = ExtensionMessages.wavenumber;
+	public static final String NORMALIZED_INTENSITY = ExtensionMessages.normalizedIntensity;
 
-	public static final String[] TITLES_MSD_NOMINAL = {ION, INTENSITY, RELATIVE_INTENSITY};
-	public static final int[] BOUNDS_MSD_NOMINAL = {150, 150, 150};
+	public static final String[] TITLES_MSD_NOMINAL = {ION, INTENSITY, RELATIVE_INTENSITY, NORMALIZED_INTENSITY};
+	public static final int[] BOUNDS_MSD_NOMINAL = {150, 150, 150, 150};
 	public static final String[] TITLES_MSD_TANDEM = {ION, INTENSITY, RELATIVE_INTENSITY, PARENT_ION, PARENT_RESOLUTION, DAUGHTER_ION, DAUGHTER_RESOLUTION, COLLISION_ENERGY};
 	public static final int[] BOUNDS_MSD_TANDEM = {100, 100, 100, 120, 120, 120, 120, 120};
 	public static final String[] TITLES_MSD_HIGHRES = {ION, INTENSITY, RELATIVE_INTENSITY};
@@ -80,6 +81,7 @@ public class ScanLabelProvider extends ColumnLabelProvider implements ITableLabe
 
 	private double relativeIntensityFactorPositive = 0.0d;
 	private double relativeIntensityFactorNegative = 0.0d;
+	private double normalizedIntensityFactor = 0.0d;
 
 	public ScanLabelProvider(DataType dataType) {
 
@@ -99,6 +101,17 @@ public class ScanLabelProvider extends ColumnLabelProvider implements ITableLabe
 
 		relativeIntensityFactorNegative = (minIntensity < 0) ? 100.0d / minIntensity : 0.0d;
 		relativeIntensityFactorPositive = (maxIntensity > 0) ? 100.0d / maxIntensity : 0.0d;
+	}
+
+	/**
+	 * Sets the total signal (TIC) used to calculate the normalized intensity:
+	 * normalizedIntensity = (100 / Intensity(TIC)) * Intensity(m/z)
+	 * 
+	 * @param totalSignal
+	 */
+	public void setTotalSignal(double totalSignal) {
+
+		normalizedIntensityFactor = (totalSignal > 0) ? 100.0d / totalSignal : 0.0d;
 	}
 
 	@Override
@@ -156,6 +169,9 @@ public class ScanLabelProvider extends ColumnLabelProvider implements ITableLabe
 					break;
 				case 2:
 					text = decimalFormatRelativeIntensity.format(relativeIntensityFactorPositive * ion.getAbundance());
+					break;
+				case 3:
+					text = decimalFormatRelativeIntensity.format(normalizedIntensityFactor * ion.getAbundance());
 					break;
 				default:
 					text = NO_VALUE;
