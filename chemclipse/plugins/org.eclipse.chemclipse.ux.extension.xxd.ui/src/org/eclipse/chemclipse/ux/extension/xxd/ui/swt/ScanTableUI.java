@@ -173,6 +173,10 @@ public class ScanTableUI extends ExtendedTableViewer {
 			}
 
 			scanLabelProvider.setTotalIntensity(minIntensity, maxIntensity);
+			/*
+			 * Normalized Intensity [%] calculation (TIC)
+			 */
+			scanLabelProvider.setTotalSignal(scan != null ? scan.getTotalSignal() : 0.0d);
 		}
 
 		IContentProvider contentProvider = getContentProvider(dataType);

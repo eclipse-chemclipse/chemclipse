@@ -271,6 +271,7 @@ public class ExtensionMessages extends NLS {
 	public static String scan;
 	// Chart
 	public static String relativeIntensity;
+	public static String normalizedIntensity;
 	public static String ion;
 	public static String minutes;
 	public static String seconds;

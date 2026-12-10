@@ -79,6 +79,9 @@ public class ScanTableComparator extends AbstractRecordTableComparator {
 				case 2: // rel. abundance == abundance
 					sortOrder = Float.compare(ion2.getAbundance(), ion1.getAbundance());
 					break;
+				case 3: // norm. abundance == abundance
+					sortOrder = Float.compare(ion2.getAbundance(), ion1.getAbundance());
+					break;
 				default:
 					sortOrder = 0;
 			}
