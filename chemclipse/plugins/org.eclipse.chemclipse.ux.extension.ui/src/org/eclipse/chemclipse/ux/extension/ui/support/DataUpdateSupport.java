@@ -84,9 +84,13 @@ public class DataUpdateSupport {
 		return objectMap.getOrDefault(topic, Collections.emptyList());
 	}
 
+	/**
+	 * Returns a copy of the received topics, oldest first.
+	 * Callers may reorder it without affecting other listeners.
+	 */
 	public List<String> getTopics() {
 
-		return topicList;
+		return new ArrayList<>(topicList);
 	}
 
 	public void clearObjects() {
