@@ -20,6 +20,7 @@ import org.eclipse.chemclipse.model.types.DataType;
 import org.eclipse.chemclipse.msd.converter.massspectrum.MassSpectrumConverter;
 import org.eclipse.chemclipse.msd.model.core.IMassSpectra;
 import org.eclipse.chemclipse.msd.model.core.IScanMSD;
+import org.eclipse.chemclipse.msd.model.core.IStandaloneMassSpectrum;
 import org.eclipse.chemclipse.process.supplier.batchprocess.core.BatchProcessJob;
 import org.eclipse.chemclipse.process.supplier.batchprocess.core.IBatchProcess;
 import org.eclipse.chemclipse.process.supplier.batchprocess.io.IBatchProcessInputEntry;
@@ -28,6 +29,7 @@ import org.eclipse.chemclipse.processing.core.ProcessingInfo;
 import org.eclipse.chemclipse.processing.methods.AbstractProcessEntryContainer;
 import org.eclipse.chemclipse.processing.methods.IProcessMethod;
 import org.eclipse.chemclipse.processing.methods.ProcessMethod;
+import org.eclipse.chemclipse.processing.supplier.AuditTrailSupport;
 import org.eclipse.chemclipse.processing.supplier.IProcessSupplierContext;
 import org.eclipse.chemclipse.processing.supplier.ProcessExecutionContext;
 import org.eclipse.core.runtime.IProgressMonitor;
@@ -63,6 +65,9 @@ public class BatchProcess implements IBatchProcess {
 					for(IScanMSD scanMSD : massSpectra.getList()) {
 						ProcessingInfo<?> processorResult = new ProcessingInfo<>();
 						AbstractProcessEntryContainer.applyProcessEntries(processMethod, new ProcessExecutionContext(monitor, processorResult, processSupplierContext), IScanProcessSupplier.createConsumer(scanMSD));
+						if(scanMSD instanceof IStandaloneMassSpectrum standaloneMassSpectrum) {
+							AuditTrailSupport.updateAuditTrail(standaloneMassSpectrum, processorResult, processMethod, processSupplierContext);
+						}
 						if(processorResult.hasErrorMessages()) {
 							processingInfo.addErrorMessage(DESCRIPTION, "Processing: " + file + " failed");
 						} else {
