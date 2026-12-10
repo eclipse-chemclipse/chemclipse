@@ -12,7 +12,6 @@
  *******************************************************************************/
 package org.eclipse.chemclipse.ux.extension.xxd.ui.swt;
 
-import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicReference;
 
 import org.eclipse.chemclipse.model.identifier.ILibraryInformation;
@@ -21,7 +20,6 @@ import org.eclipse.chemclipse.support.ui.swt.ExtendedTableViewer;
 import org.eclipse.chemclipse.support.ui.swt.ITableSettings;
 import org.eclipse.chemclipse.swt.ui.components.SearchSupportUI;
 import org.eclipse.chemclipse.swt.ui.notifier.UpdateNotifierUI;
-import org.eclipse.chemclipse.ux.extension.xxd.ui.preferences.PreferencePage;
 import org.eclipse.jface.viewers.StructuredSelection;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.layout.GridData;
@@ -83,11 +81,10 @@ public class ExtendedSynonymsUI extends LibraryInformationComposite {
 		GridData gridData = new GridData(GridData.FILL_HORIZONTAL);
 		gridData.horizontalAlignment = SWT.END;
 		composite.setLayoutData(gridData);
-		composite.setLayout(new GridLayout(3, false));
+		composite.setLayout(new GridLayout(2, false));
 
 		createButtonToolbarInfo(composite);
 		buttonToolbarSearch = createButtonToggleToolbar(composite, toolbarSearch, IMAGE_SEARCH, TOOLTIP_SEARCH);
-		createButtonSettings(composite);
 	}
 
 	private void createToolbarSearch(Composite parent) {
@@ -146,11 +143,6 @@ public class ExtendedSynonymsUI extends LibraryInformationComposite {
 		});
 
 		listControl.set(synonymsListUI);
-	}
-
-	private void createButtonSettings(Composite parent) {
-
-		createSettingsButton(parent, Arrays.asList(PreferencePage.class), _ -> applySettings());
 	}
 
 	private void applySettings() {
