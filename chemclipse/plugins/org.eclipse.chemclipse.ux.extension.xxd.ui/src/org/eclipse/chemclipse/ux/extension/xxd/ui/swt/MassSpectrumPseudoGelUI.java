@@ -20,6 +20,7 @@ import org.eclipse.chemclipse.msd.model.core.IIon;
 import org.eclipse.chemclipse.msd.model.core.IScanMSD;
 import org.eclipse.chemclipse.support.ui.workbench.PreferencesSupport;
 import org.eclipse.chemclipse.ux.extension.ui.swt.IExtendedPartUI;
+import org.eclipse.chemclipse.ux.extension.xxd.ui.charts.ChartSupport;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.part.support.EditorUpdateSupport;
 import org.eclipse.draw2d.LightweightSystem;
 import org.eclipse.nebula.visualization.widgets.datadefinition.ColorMap;
@@ -173,7 +174,7 @@ public class MassSpectrumPseudoGelUI extends Composite implements IExtendedPartU
 
 		Canvas canvas = new Canvas(parent, SWT.FILL | SWT.BORDER);
 		canvas.setLayoutData(new GridData(GridData.FILL_BOTH));
-		canvas.setBackground(getDisplay().getSystemColor(SWT.COLOR_WIDGET_BACKGROUND));
+		canvas.setBackground(ChartSupport.getThemeColor(MassSpectrumPseudoGelUI.class.getName() + ".BackgroundColor"));
 
 		lightweightSystem = createLightweightSystem(canvas);
 
@@ -183,14 +184,14 @@ public class MassSpectrumPseudoGelUI extends Composite implements IExtendedPartU
 	private LightweightSystem createLightweightSystem(Canvas canvas) {
 
 		LightweightSystem lightweightSystem = new LightweightSystem(canvas);
-		lightweightSystem.getRootFigure().setBackgroundColor(getDisplay().getSystemColor(SWT.COLOR_LIST_BACKGROUND));
+		lightweightSystem.getRootFigure().setBackgroundColor(ChartSupport.getThemeColor(MassSpectrumPseudoGelUI.class.getName() + ".BackgroundColor"));
 		return lightweightSystem;
 	}
 
 	private IntensityGraphFigure createIntensityGraphFigure(boolean zoom) {
 
 		IntensityGraphFigure intensityGraphFigure = new IntensityGraphFigure(zoom);
-		intensityGraphFigure.setForegroundColor(getDisplay().getSystemColor(SWT.COLOR_WIDGET_FOREGROUND));
+		intensityGraphFigure.setForegroundColor(ChartSupport.getThemeColor(MassSpectrumPseudoGelUI.class.getName() + ".ForegroundColor"));
 		intensityGraphFigure.getXAxis().setTitle("m/z");
 		intensityGraphFigure.getYAxis().setTitle("");
 

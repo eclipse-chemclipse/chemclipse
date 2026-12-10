@@ -169,6 +169,22 @@ ColorDefinition#org-eclipse-chemclipse-ux-extension-msd-ui-swt-ExtendedMassSpect
   color: #2f2f2f;
 }
 
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-swt-ChromatogramHeatmapUI-BackgroundColor {
+  color: #2f2f2f;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-swt-ChromatogramHeatmapUI-ForegroundColor {
+  color: #fcfcf7;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-swt-MassSpectrumPseudoGelUI-BackgroundColor {
+  color: #2f2f2f;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-swt-MassSpectrumPseudoGelUI-ForegroundColor {
+  color: #fcfcf7;
+}
+
 ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-PeaksChart-YAxisRelativeResponse-LineColor {
   color: #fcfcf7;
 }
