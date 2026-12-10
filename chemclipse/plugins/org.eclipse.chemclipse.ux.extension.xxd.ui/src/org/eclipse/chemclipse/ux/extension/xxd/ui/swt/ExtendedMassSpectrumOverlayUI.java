@@ -158,14 +158,14 @@ public class ExtendedMassSpectrumOverlayUI extends Composite implements IExtende
 		composite.setLayoutData(gridData);
 		composite.setLayout(new GridLayout(7, false));
 
+		buttonToolbarDataShift = createButtonToggleToolbar(composite, toolbarDataShift, IMAGE_SHIFT, TOOLTIP_SHIFT);
+		buttonToolbarRulerDetails = createButtonToggleToolbar(composite, toolbarRulerDetails, IMAGE_RULER, TOOLTIP_RULER);
+
 		labelStatus = createLabelStatus(composite);
 		createButtonToggleChartLegend(composite, chartControl, IMAGE_LEGEND);
 		createResetButton(composite);
-		createSettingsButton(composite);
 		createNewOverlayPartButton(composite);
-
-		buttonToolbarDataShift = createButtonToggleToolbar(composite, toolbarDataShift, IMAGE_SHIFT, TOOLTIP_SHIFT);
-		buttonToolbarRulerDetails = createButtonToggleToolbar(composite, toolbarRulerDetails, IMAGE_RULER, TOOLTIP_RULER);
+		createSettingsButton(composite);
 	}
 
 	private void createDataShiftControllerUI(Composite parent) {
