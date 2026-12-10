@@ -17,6 +17,7 @@ import java.util.List;
 
 import org.eclipse.chemclipse.xxd.process.supplier.pca.model.EvaluationPCA;
 import org.eclipse.chemclipse.xxd.process.supplier.pca.ui.swt.ExtendedVarianceUI;
+import org.eclipse.e4.ui.di.Focus;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.widgets.Composite;
 
@@ -31,6 +32,7 @@ public class VariancePart extends AbstractPartPCA<ExtendedVarianceUI> {
 	}
 
 	@Override
+	@Focus
 	public void setFocus() {
 
 		ExtendedVarianceUI control = getControl();

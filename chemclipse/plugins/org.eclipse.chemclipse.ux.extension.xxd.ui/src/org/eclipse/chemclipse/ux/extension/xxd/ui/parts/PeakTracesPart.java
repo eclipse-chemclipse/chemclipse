@@ -19,6 +19,7 @@ import org.eclipse.chemclipse.support.events.IChemClipseEvents;
 import org.eclipse.chemclipse.ux.extension.ui.parts.AbstractPart;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.Activator;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.swt.ExtendedPeakTracesUI;
+import org.eclipse.e4.ui.di.Focus;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.widgets.Composite;
 
@@ -41,6 +42,7 @@ public class PeakTracesPart extends AbstractPart<ExtendedPeakTracesUI> {
 	}
 
 	@Override
+	@Focus
 	public void setFocus() {
 
 		getControl().setFocus();
