@@ -824,7 +824,7 @@ public class ExtendedTargetsUI extends Composite implements IExtendedPartUI {
 
 	private void deleteTargetsAll(Display display) {
 
-		if(chromatogramSelection != null && getObject() instanceof ITargetSupplier targetSupplier) {
+		if(getObject() instanceof ITargetSupplier targetSupplier) {
 			Set<IIdentificationTarget> targetsToDelete = targetSupplier.getTargets();
 			DeleteTargetsOperation deleteTargetsOperation = new DeleteTargetsOperation(getDisplay(), chromatogramSelection, targetSupplier, targetsToDelete);
 			deleteTargetsOperation.addContext(UndoContextFactory.getUndoContext());
@@ -871,7 +871,14 @@ public class ExtendedTargetsUI extends Composite implements IExtendedPartUI {
 
 	private void setChromatogramDirty() {
 
-		if(objectCacheChromatogram instanceof IChromatogram chromatogram) {
+		if(chromatogramSelection == null) {
+			/*
+			 * Standalone mass spectra have no chromatogram.
+			 */
+			if(getObject() instanceof IScan scan) {
+				scan.setDirty(true);
+			}
+		} else if(objectCacheChromatogram instanceof IChromatogram chromatogram) {
 			chromatogram.setDirty(true);
 		}
 	}
