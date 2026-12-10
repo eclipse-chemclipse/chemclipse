@@ -17,6 +17,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import org.eclipse.chemclipse.model.core.ITargetSupplier;
 import org.eclipse.chemclipse.support.events.IChemClipseEvents;
 import org.eclipse.chemclipse.ux.extension.msd.ui.Activator;
 import org.eclipse.chemclipse.ux.extension.msd.ui.swt.ExtendedMassSpectrumTargetsUI;
@@ -80,9 +81,18 @@ public class MassSpectrumTargetsPart extends AbstractPart<ExtendedMassSpectrumTa
 			Object object = objects.get(0);
 			if(isPartUpdateEvent(topic)) {
 				getControl().updatePart();
-			} else if(isScanTopic(topic) || isIdentificationTopic(topic)) {
+			} else if(isScanTopic(topic)) {
 				getControl().update(object);
 				return true;
+			} else if(isIdentificationTopic(topic)) {
+				/*
+				 * Some senders only post a message, e.g. "Target deleted.".
+				 */
+				if(object instanceof ITargetSupplier) {
+					getControl().update(object);
+					return true;
+				}
+				getControl().updatePart();
 			}
 		}
 
