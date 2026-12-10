@@ -161,7 +161,7 @@ public class ProcessorToolbarSelectionUI extends Composite {
 
 	private ProcessSupplierListUI createProcessSupplierListUI(Composite parent, boolean enableSorting) {
 
-		ProcessSupplierListUI processSupplierListUI = new ProcessSupplierListUI(parent, SWT.BORDER | SWT.H_SCROLL | SWT.V_SCROLL | SWT.FULL_SELECTION);
+		ProcessSupplierListUI processSupplierListUI = new ProcessSupplierListUI(parent, SWT.BORDER | SWT.H_SCROLL | SWT.V_SCROLL | SWT.FULL_SELECTION | SWT.MULTI);
 		GridData gridData = new GridData(GridData.FILL_BOTH);
 		gridData.heightHint = 300;
 		gridData.widthHint = 100;
@@ -276,16 +276,20 @@ public class ProcessorToolbarSelectionUI extends Composite {
 			@Override
 			public void widgetSelected(SelectionEvent e) {
 
-				Object object = processorListActive.getStructuredSelection().getFirstElement();
-				if(object instanceof Processor processor) {
+				Object[] objects = processorListActive.getStructuredSelection().toArray();
+				if(objects.length > 0) {
 					ImageDialog imageDialog = new ImageDialog(e.display.getActiveShell());
 					if(imageDialog.open() == Window.OK) {
 						String imageFileName = imageDialog.getImageFileName();
 						if(imageFileName != null) {
+							for(Object object : objects) {
+								if(object instanceof Processor processor) {
+									processor.setImageFileName(imageFileName);
+								}
+							}
 							/*
 							 * No need to update the indices, only image changed
 							 */
-							processor.setImageFileName(imageFileName);
 							updateProcessorLists(false);
 						}
 					}
@@ -334,10 +338,13 @@ public class ProcessorToolbarSelectionUI extends Composite {
 
 	private void switchProcessor(boolean moveUp) {
 
-		Object object = processorListActive.getStructuredSelection().getFirstElement();
-		if(object instanceof Processor processor) {
-			ProcessorSupport.switchProcessor(processors, processor, moveUp);
+		List<Processor> processorsSelected = new ArrayList<>();
+		for(Object object : processorListActive.getStructuredSelection().toArray()) {
+			if(object instanceof Processor processor) {
+				processorsSelected.add(processor);
+			}
 		}
+		ProcessorSupport.switchProcessors(processors, processorsSelected, moveUp);
 	}
 
 	private void runSearch() {

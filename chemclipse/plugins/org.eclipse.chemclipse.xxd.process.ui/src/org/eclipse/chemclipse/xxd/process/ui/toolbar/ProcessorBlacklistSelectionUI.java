@@ -159,7 +159,7 @@ public class ProcessorBlacklistSelectionUI extends Composite {
 
 	private ProcessSupplierListUI createProcessSupplierListUI(Composite parent) {
 
-		ProcessSupplierListUI processSupplierListUI = new ProcessSupplierListUI(parent, SWT.BORDER | SWT.H_SCROLL | SWT.V_SCROLL | SWT.FULL_SELECTION);
+		ProcessSupplierListUI processSupplierListUI = new ProcessSupplierListUI(parent, SWT.BORDER | SWT.H_SCROLL | SWT.V_SCROLL | SWT.FULL_SELECTION | SWT.MULTI);
 		GridData gridData = new GridData(GridData.FILL_BOTH);
 		gridData.heightHint = 300;
 		gridData.widthHint = 100;
