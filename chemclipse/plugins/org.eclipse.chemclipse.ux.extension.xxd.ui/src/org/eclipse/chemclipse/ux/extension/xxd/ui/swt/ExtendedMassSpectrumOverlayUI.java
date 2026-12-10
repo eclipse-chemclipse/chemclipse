@@ -82,7 +82,7 @@ public class ExtendedMassSpectrumOverlayUI extends Composite implements IExtende
 	private List<IScanMSD> scanSelections = new ArrayList<>();
 	private List<Float> scanSignals = new ArrayList<>();
 	private IPreferenceStore preferenceStore = Activator.getDefault().getPreferenceStore();
-	private IColorScheme colorSchemeNormal = Colors.getColorScheme(preferenceStore.getString(PreferenceSupplier.P_COLOR_SCHEME_DISPLAY_OVERLAY));
+	private IColorScheme colorSchemeNormal = getColorScheme();
 
 	@Inject
 	public ExtendedMassSpectrumOverlayUI(Composite parent, int style) {
@@ -255,8 +255,14 @@ public class ExtendedMassSpectrumOverlayUI extends Composite implements IExtende
 		chartControl.set(chart);
 	}
 
+	private IColorScheme getColorScheme() {
+
+		return Colors.getColorScheme(preferenceStore.getString(PreferenceSupplier.P_COLOR_SCHEME_DISPLAY_OVERLAY));
+	}
+
 	private void applySettings() {
 
+		colorSchemeNormal = getColorScheme();
 		refreshUpdateOverlayChart();
 		toolbarDataShift.get().update();
 		modifyDataStatusLabel();
@@ -268,6 +274,7 @@ public class ExtendedMassSpectrumOverlayUI extends Composite implements IExtende
 		chart.deleteSeries();
 		if(!scanSelections.isEmpty()) {
 			List<ILineSeriesData> lineSeriesDataList = new ArrayList<>();
+			colorSchemeNormal.reset();
 			Color color = colorSchemeNormal.getColor();
 			for(IScanMSD scanMSD : scanSelections) {
 				/*
