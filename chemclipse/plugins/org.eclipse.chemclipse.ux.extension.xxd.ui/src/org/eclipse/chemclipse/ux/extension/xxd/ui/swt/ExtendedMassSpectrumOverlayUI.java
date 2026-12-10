@@ -80,6 +80,7 @@ public class ExtendedMassSpectrumOverlayUI extends Composite implements IExtende
 	private EditorUpdateSupport editorUpdateSupport = new EditorUpdateSupport();
 
 	private List<IScanMSD> scanSelections = new ArrayList<>();
+	private List<Float> scanSignals = new ArrayList<>();
 	private IPreferenceStore preferenceStore = Activator.getDefault().getPreferenceStore();
 	private IColorScheme colorSchemeNormal = Colors.getColorScheme(preferenceStore.getString(PreferenceSupplier.P_COLOR_SCHEME_DISPLAY_OVERLAY));
 
@@ -93,8 +94,44 @@ public class ExtendedMassSpectrumOverlayUI extends Composite implements IExtende
 	@Override
 	public void update() {
 
-		scanSelections = editorUpdateSupport.getMassSpectrumSelections();
+		/*
+		 * Called on every focus. Only redraw if the selected spectra or their
+		 * data changed, otherwise zoom and colors would be reset each time.
+		 */
+		List<IScanMSD> selections = editorUpdateSupport.getMassSpectrumSelections();
+		List<Float> signals = getTotalSignals(selections);
+		if(isSameSelection(selections) && signals.equals(scanSignals)) {
+			return;
+		}
+
+		scanSelections = selections;
+		scanSignals = signals;
 		refreshUpdateOverlayChart();
+	}
+
+	private boolean isSameSelection(List<IScanMSD> selections) {
+
+		if(selections.size() != scanSelections.size()) {
+			return false;
+		}
+
+		for(int i = 0; i < selections.size(); i++) {
+			if(selections.get(i) != scanSelections.get(i)) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	private static List<Float> getTotalSignals(List<IScanMSD> selections) {
+
+		List<Float> signals = new ArrayList<>(selections.size());
+		for(IScanMSD scanMSD : selections) {
+			signals.add(scanMSD.getTotalSignal());
+		}
+
+		return signals;
 	}
 
 	private void createControl() {
