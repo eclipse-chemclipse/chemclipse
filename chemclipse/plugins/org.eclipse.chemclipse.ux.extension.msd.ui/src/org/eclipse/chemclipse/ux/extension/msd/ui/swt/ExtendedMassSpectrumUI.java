@@ -13,11 +13,15 @@
 package org.eclipse.chemclipse.ux.extension.msd.ui.swt;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
+import org.eclipse.chemclipse.model.core.ITargetSupplier;
+import org.eclipse.chemclipse.model.identifier.IIdentificationTarget;
 import org.eclipse.chemclipse.model.notifier.UpdateNotifier;
 import org.eclipse.chemclipse.model.supplier.IScanProcessSupplier;
 import org.eclipse.chemclipse.msd.model.core.IMassSpectra;
@@ -274,16 +278,21 @@ public class ExtendedMassSpectrumUI extends Composite implements IExtendedPartUI
 		methodSupportUI.setMethodListener((processMethod, monitor) -> executeMethod(massSpectrum, scanMSD -> {
 
 			IProcessingInfo<?> processingInfo = new ProcessingInfo<>();
+			Set<IIdentificationTarget> targets = new HashSet<>(scanMSD.getTargets());
 			AbstractProcessEntryContainer.applyProcessEntries(processMethod, new ProcessExecutionContext(monitor, processingInfo, processTypeSupport), IScanProcessSupplier.createConsumer(scanMSD));
 			scanMSD.setDirty(true);
 			if(scanMSD instanceof IStandaloneMassSpectrum standaloneMassSpectrum) {
 				AuditTrailSupport.updateAuditTrail(standaloneMassSpectrum, processingInfo, processMethod, processTypeSupport);
 			}
+			boolean targetsChanged = !targets.equals(scanMSD.getTargets());
 
 			parent.getDisplay().syncExec(() -> {
 				update(scanMSD);
 				massSpectrumChart.update();
 				MassSpectrumUpdateNotifierUI.update(getDisplay(), scanMSD);
+				if(targetsChanged) {
+					UpdateNotifier.update((ITargetSupplier)scanMSD);
+				}
 				updateResult(processingInfo);
 			});
 		}));

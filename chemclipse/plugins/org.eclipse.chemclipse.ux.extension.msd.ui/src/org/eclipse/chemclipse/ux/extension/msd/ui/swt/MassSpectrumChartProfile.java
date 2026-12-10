@@ -18,13 +18,16 @@ import java.lang.reflect.InvocationTargetException;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.model.core.IMassSpectrumPeak;
+import org.eclipse.chemclipse.model.core.ITargetSupplier;
 import org.eclipse.chemclipse.model.identifier.IIdentificationTarget;
 import org.eclipse.chemclipse.model.identifier.ILibraryInformation;
 import org.eclipse.chemclipse.model.supplier.IScanProcessSupplier;
@@ -53,6 +56,7 @@ import org.eclipse.chemclipse.processing.system.ProcessSettingsSupport;
 import org.eclipse.chemclipse.processing.ui.support.ProcessingInfoPartSupport;
 import org.eclipse.chemclipse.support.formats.MagnitudeScaledDecimalFormat;
 import org.eclipse.chemclipse.support.ui.activator.ContextAddon;
+import org.eclipse.chemclipse.swt.ui.notifier.UpdateNotifierUI;
 import org.eclipse.chemclipse.ux.extension.msd.ui.handlers.DynamicHandler;
 import org.eclipse.chemclipse.ux.extension.msd.ui.internal.provider.UpdateMenuEntry;
 import org.eclipse.chemclipse.ux.extension.ui.editors.ProcessorSupplierMenuEntry;
@@ -301,10 +305,14 @@ public class MassSpectrumChartProfile extends LineChart implements IMassSpectrum
 			processMassSpectrum(monitor -> executeMethod(massSpectrum, scanMSD -> {
 
 				DefaultProcessingResult<Object> processingInfo = new DefaultProcessingResult<>();
+				Set<IIdentificationTarget> targets = new HashSet<>(scanMSD.getTargets());
 				AbstractProcessSupplier.applyProcessor(settings, IScanProcessSupplier.createConsumer(scanMSD), new ProcessExecutionContext(monitor, processingInfo, processSupplierContext));
 				updateResult(processingInfo);
 				if(scanMSD instanceof IStandaloneMassSpectrum standaloneMassSpectrum) {
 					AuditTrailSupport.updateAuditTrail(standaloneMassSpectrum, processingInfo, processSupplier);
+				}
+				if(!targets.equals(scanMSD.getTargets())) {
+					UpdateNotifierUI.update(getDisplay(), (ITargetSupplier)scanMSD);
 				}
 			}), shell);
 		} catch(IOException e) {

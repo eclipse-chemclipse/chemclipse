@@ -105,12 +105,21 @@ public class DeleteTargetsOperation extends AbstractOperation {
 	private void notifyTargetsRestored() {
 
 		UpdateNotifierUI.update(display, IChemClipseEvents.TOPIC_IDENTIFICATION_TARGETS_UPDATE_SELECTION, ExtensionMessages.targetsRestored);
-		chromatogramSelection.getChromatogram().setDirty(true);
+		/*
+		 * Standalone mass spectra have no chromatogram selection.
+		 */
+		if(chromatogramSelection != null) {
+			chromatogramSelection.getChromatogram().setDirty(true);
+		}
 		if(targetSupplier instanceof IPeak peak) {
-			chromatogramSelection.setSelectedPeak(peak);
+			if(chromatogramSelection != null) {
+				chromatogramSelection.setSelectedPeak(peak);
+			}
 			UpdateNotifierUI.update(display, peak);
 		} else if(targetSupplier instanceof IScan scan) {
-			chromatogramSelection.getSelectedScan();
+			if(chromatogramSelection == null) {
+				scan.setDirty(true);
+			}
 			UpdateNotifierUI.update(display, scan);
 		}
 	}

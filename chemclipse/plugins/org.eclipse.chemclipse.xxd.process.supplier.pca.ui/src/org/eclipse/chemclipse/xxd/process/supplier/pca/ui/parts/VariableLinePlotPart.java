@@ -16,6 +16,7 @@ import java.util.List;
 
 import org.eclipse.chemclipse.xxd.process.supplier.pca.model.IEvaluation;
 import org.eclipse.chemclipse.xxd.process.supplier.pca.ui.swt.ExtendedVariableLinePlot;
+import org.eclipse.e4.ui.di.Focus;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.widgets.Composite;
 
@@ -30,6 +31,7 @@ public class VariableLinePlotPart extends AbstractPartPCA<ExtendedVariableLinePl
 	}
 
 	@Override
+	@Focus
 	public void setFocus() {
 
 		ExtendedVariableLinePlot control = getControl();

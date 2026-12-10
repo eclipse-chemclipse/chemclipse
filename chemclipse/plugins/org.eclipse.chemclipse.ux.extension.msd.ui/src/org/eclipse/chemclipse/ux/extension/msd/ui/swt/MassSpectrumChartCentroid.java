@@ -18,13 +18,17 @@ import java.lang.reflect.InvocationTargetException;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.model.core.IScan;
+import org.eclipse.chemclipse.model.core.ITargetSupplier;
+import org.eclipse.chemclipse.model.identifier.IIdentificationTarget;
 import org.eclipse.chemclipse.model.supplier.IScanProcessSupplier;
 import org.eclipse.chemclipse.model.supplier.ScanProcessSupplier;
 import org.eclipse.chemclipse.msd.converter.massspectrum.MassSpectrumConverter;
@@ -327,12 +331,16 @@ public class MassSpectrumChartCentroid extends BarChart implements IMassSpectrum
 
 				DefaultProcessingResult<Object> processingInfo = new DefaultProcessingResult<>();
 				ProcessExecutionContext processExecutionContext = new ProcessExecutionContext(monitor, processingInfo, processSupplierContext);
+				Set<IIdentificationTarget> targets = new HashSet<>(scanMSD.getTargets());
 				IScan result = AbstractProcessSupplier.applyProcessor(settings, IScanProcessSupplier.createConsumer(scanMSD), processExecutionContext);
 				updateResult(processingInfo);
 				if(scanMSD instanceof IStandaloneMassSpectrum standaloneMassSpectrum) {
 					AuditTrailSupport.updateAuditTrail(standaloneMassSpectrum, processingInfo, processSupplier);
 				}
 				UpdateNotifierUI.update(getDisplay(), result);
+				if(!targets.equals(scanMSD.getTargets())) {
+					UpdateNotifierUI.update(getDisplay(), (ITargetSupplier)scanMSD);
+				}
 			}), shell);
 		} catch(IOException e) {
 			DefaultProcessingResult<Object> processingInfo = new DefaultProcessingResult<>();

@@ -23,6 +23,7 @@ import org.eclipse.chemclipse.support.events.IChemClipseEvents;
 import org.eclipse.chemclipse.ux.extension.ui.parts.AbstractPart;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.Activator;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.swt.ExtendedComparisonScanUI;
+import org.eclipse.e4.ui.di.Focus;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.widgets.Composite;
 
@@ -45,6 +46,7 @@ public class ComparisonScanChartPart extends AbstractPart<ExtendedComparisonScan
 	}
 
 	@Override
+	@Focus
 	public void setFocus() {
 
 		getControl().setFocus();

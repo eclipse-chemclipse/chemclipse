@@ -13,7 +13,6 @@
  *******************************************************************************/
 package org.eclipse.chemclipse.ux.extension.msd.ui.swt;
 
-import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
@@ -33,8 +32,6 @@ import org.eclipse.chemclipse.support.ui.swt.ITableSettings;
 import org.eclipse.chemclipse.support.updates.IUpdateListener;
 import org.eclipse.chemclipse.swt.ui.components.SearchSupportUI;
 import org.eclipse.chemclipse.swt.ui.notifier.UpdateNotifierUI;
-import org.eclipse.chemclipse.ux.extension.msd.ui.Activator;
-import org.eclipse.chemclipse.ux.extension.ui.support.DataUpdateSupport;
 import org.eclipse.chemclipse.ux.extension.ui.swt.IExtendedPartUI;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.events.MouseAdapter;
@@ -70,13 +67,6 @@ public class ExtendedMassSpectrumTargetsUI extends Composite implements IExtende
 
 		super(parent, style);
 		createControl();
-	}
-
-	@Override
-	public boolean setFocus() {
-
-		updateOnFocus();
-		return true;
 	}
 
 	public void setUpdateListener(IUpdateListener updateListener) {
@@ -409,32 +399,6 @@ public class ExtendedMassSpectrumTargetsUI extends Composite implements IExtende
 				UpdateNotifierUI.update(display, scan);
 			}
 		}
-	}
-
-	private void updateOnFocus() {
-
-		DataUpdateSupport dataUpdateSupport = Activator.getDefault().getDataUpdateSupport();
-		List<Object> objects = dataUpdateSupport.getUpdates(getLastTopic(dataUpdateSupport.getTopics()));
-
-		if(!objects.isEmpty()) {
-			Object object = objects.get(0);
-			update(object);
-		}
-	}
-
-	private String getLastTopic(List<String> topics) {
-
-		Collections.reverse(topics);
-		for(String topic : topics) {
-			if(topic.equals(IChemClipseEvents.TOPIC_SCAN_XXD_UPDATE_SELECTION)) {
-				return topic;
-			}
-			if(topic.equals(IChemClipseEvents.TOPIC_IDENTIFICATION_TARGETS_UPDATE_SELECTION)) {
-				return topic;
-			}
-		}
-
-		return "";
 	}
 
 	/**

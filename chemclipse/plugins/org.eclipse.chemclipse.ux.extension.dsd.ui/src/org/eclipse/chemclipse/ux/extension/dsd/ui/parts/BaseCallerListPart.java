@@ -20,6 +20,7 @@ import org.eclipse.chemclipse.support.events.IChemClipseEvents;
 import org.eclipse.chemclipse.ux.extension.dsd.ui.Activator;
 import org.eclipse.chemclipse.ux.extension.dsd.ui.swt.ExtendedBaseCallerListUI;
 import org.eclipse.chemclipse.ux.extension.ui.parts.AbstractPart;
+import org.eclipse.e4.ui.di.Focus;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.widgets.Composite;
 
@@ -37,6 +38,7 @@ public class BaseCallerListPart extends AbstractPart<ExtendedBaseCallerListUI> {
 	}
 
 	@Override
+	@Focus
 	public void setFocus() {
 
 		ExtendedBaseCallerListUI control = getControl();
