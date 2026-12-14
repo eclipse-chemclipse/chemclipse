@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2018, 2025 Lablicate GmbH.
+ * Copyright (c) 2018, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -12,19 +12,30 @@
  *******************************************************************************/
 package org.eclipse.chemclipse.vsd.model.implementation;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.eclipse.chemclipse.model.core.AbstractMeasurementInfo;
 import org.eclipse.chemclipse.vsd.model.core.IScanVSD;
+import org.eclipse.chemclipse.vsd.model.core.ISignalVSD;
 import org.eclipse.chemclipse.vsd.model.core.ISpectrumVSD;
 
 public class SpectrumVSD extends AbstractMeasurementInfo implements ISpectrumVSD {
 
 	private static final long serialVersionUID = 118019458936673272L;
-	private IScanVSD scanVSD = new ScanVSD();
+	private final IScanVSD scanVSD = new ScanVSD();
+	private final List<ISignalVSD> peaks = new ArrayList<>();
 
 	@Override
 	public IScanVSD getScanVSD() {
 
 		return scanVSD;
+	}
+
+	@Override
+	public List<ISignalVSD> getPeaks() {
+
+		return peaks;
 	}
 
 	@Override
