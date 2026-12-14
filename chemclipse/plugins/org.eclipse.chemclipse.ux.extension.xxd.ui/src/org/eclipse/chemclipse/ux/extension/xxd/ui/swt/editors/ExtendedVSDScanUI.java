@@ -52,6 +52,7 @@ public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
 	private Label labelDataInfo;
 	private boolean showRawData = false;
 	private boolean showAbsorbance = false;
+	private Button buttonRawProcessed;
 
 	public ExtendedVSDScanUI(Composite parent, int style) {
 
@@ -64,6 +65,7 @@ public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
 		this.spectrumVSD = spectrumVSD;
 		if(spectrumVSD != null) {
 			showRawData = spectrumVSD.getScanVSD().getProcessedSignals().isEmpty();
+			buttonRawProcessed.setEnabled(spectrumVSD.getScanVSD().getRawSignals().length > 0);
 		}
 		chartVSD.modifyChart(showRawData, showAbsorbance);
 		updateScan();
@@ -180,7 +182,7 @@ public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
 
 		createDataInfoLabel(composite);
 		createTransmittanceAbsorbanceButton(composite);
-		createRawProcessedButton(composite);
+		buttonRawProcessed = createRawProcessedButton(composite);
 		createToggleChartSeriesLegendButton(composite);
 		createToggleLegendMarkerButton(composite);
 		createToggleRangeSelectorButton(composite);
@@ -219,10 +221,10 @@ public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
 		return showAbsorbance ? IApplicationImage.IMAGE_SCAN_VSD_INVERTED : IApplicationImage.IMAGE_SCAN_VSD;
 	}
 
-	private void createRawProcessedButton(Composite parent) {
+	private Button createRawProcessedButton(Composite parent) {
 
 		Button button = new Button(parent, SWT.PUSH);
-		button.setToolTipText("Toggle the raw/processed modus");
+		button.setToolTipText("Toggle the raw/processed mode.");
 		button.setImage(ApplicationImageFactory.getInstance().getImage(IApplicationImage.IMAGE_SCAN_VSD_RAW, IApplicationImageProvider.SIZE_16x16));
 		button.addSelectionListener(new SelectionAdapter() {
 
@@ -234,6 +236,8 @@ public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
 				updateScan();
 			}
 		});
+
+		return button;
 	}
 
 	private void createToggleChartSeriesLegendButton(Composite parent) {
