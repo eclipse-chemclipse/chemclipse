@@ -13,18 +13,32 @@
  *******************************************************************************/
 package org.eclipse.chemclipse.ux.extension.xxd.ui.swt.editors;
 
+import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.TreeSet;
 
+import org.eclipse.chemclipse.logging.core.Logger;
+import org.eclipse.chemclipse.processing.core.DefaultProcessingResult;
+import org.eclipse.chemclipse.processing.supplier.AbstractProcessSupplier;
+import org.eclipse.chemclipse.processing.supplier.IProcessSupplier;
+import org.eclipse.chemclipse.processing.supplier.IProcessSupplier.SupplierType;
+import org.eclipse.chemclipse.processing.supplier.IProcessSupplierContext;
+import org.eclipse.chemclipse.processing.supplier.IProcessorPreferences;
+import org.eclipse.chemclipse.processing.supplier.ProcessExecutionContext;
+import org.eclipse.chemclipse.processing.system.ProcessSettingsSupport;
+import org.eclipse.chemclipse.processing.ui.support.ProcessingInfoPartSupport;
 import org.eclipse.chemclipse.rcp.ui.icons.core.ApplicationImageFactory;
 import org.eclipse.chemclipse.rcp.ui.icons.core.IApplicationImage;
 import org.eclipse.chemclipse.rcp.ui.icons.core.IApplicationImageProvider;
 import org.eclipse.chemclipse.support.text.ValueFormat;
 import org.eclipse.chemclipse.swt.ui.preferences.PreferencePageSystem;
 import org.eclipse.chemclipse.swt.ui.support.Colors;
+import org.eclipse.chemclipse.ux.extension.ui.editors.ProcessorSupplierMenuEntry;
+import org.eclipse.chemclipse.ux.extension.ui.methods.SettingsWizard;
 import org.eclipse.chemclipse.ux.extension.ui.swt.IExtendedPartUI;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.Activator;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.charts.ChartVSD;
@@ -35,6 +49,11 @@ import org.eclipse.chemclipse.vsd.model.core.ISignalInfrared;
 import org.eclipse.chemclipse.vsd.model.core.ISignalVSD;
 import org.eclipse.chemclipse.vsd.model.core.ISpectrumVSD;
 import org.eclipse.chemclipse.vsd.model.core.Ordinate;
+import org.eclipse.chemclipse.vsd.model.supplier.ISpectrumProcessSupplier;
+import org.eclipse.chemclipse.xxd.process.comparators.CategoryNameComparator;
+import org.eclipse.chemclipse.xxd.process.support.ProcessTypeSupport;
+import org.eclipse.chemclipse.xxd.process.ui.support.ProcessorMenuBlacklist;
+import org.eclipse.jface.dialogs.ProgressMonitorDialog;
 import org.eclipse.jface.preference.IPreferenceStore;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.events.SelectionAdapter;
@@ -45,6 +64,7 @@ import org.eclipse.swt.layout.GridLayout;
 import org.eclipse.swt.widgets.Button;
 import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.Label;
+import org.eclipse.swt.widgets.Shell;
 import org.eclipse.swtchart.ILineSeries.PlotSymbolType;
 import org.eclipse.swtchart.IPlotArea;
 import org.eclipse.swtchart.LineStyle;
@@ -55,8 +75,11 @@ import org.eclipse.swtchart.extensions.core.SeriesData;
 import org.eclipse.swtchart.extensions.linecharts.ILineSeriesData;
 import org.eclipse.swtchart.extensions.linecharts.ILineSeriesSettings;
 import org.eclipse.swtchart.extensions.linecharts.LineSeriesData;
+import org.eclipse.swtchart.extensions.menu.IChartMenuEntry;
 
 public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
+
+	private static final Logger logger = Logger.getLogger(ExtendedVSDScanUI.class);
 
 	private static final String SERIES_ID_PEAKS = "Peaks";
 	/*
@@ -75,6 +98,8 @@ public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
 	private boolean showAbsorbance = false;
 	private Button buttonRawProcessed;
 
+	private final IProcessSupplierContext processTypeSupport = new ProcessTypeSupport();
+	private final List<IChartMenuEntry> cachedMenuEntries = new ArrayList<>();
 	private final IPreferenceStore preferenceStore = Activator.getDefault().getPreferenceStore();
 	private final DecimalFormat decimalFormat = ValueFormat.getDecimalFormatEnglish("0");
 
@@ -97,12 +122,76 @@ public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
 	private void updateChart() {
 
 		/*
-		 * The label space is part of the chart
-		 * settings, which are applied by modifying the chart.
+		 * The menu and the label space are part of the
+		 * chart settings, which are applied by modifying the chart.
 		 */
+		updateMenu();
 		updateLabelSpace();
 		chartVSD.modifyChart(showRawData, showAbsorbance);
 		updateScan();
+	}
+
+	private void updateMenu() {
+
+		IChartSettings chartSettings = chartVSD.getChartSettings();
+		for(IChartMenuEntry cachedEntry : cachedMenuEntries) {
+			chartSettings.removeMenuEntry(cachedEntry);
+		}
+		cachedMenuEntries.clear();
+
+		if(spectrumVSD != null && !showRawData) {
+			List<IProcessSupplier<?>> processSuppliers = new ArrayList<>(processTypeSupport.getSupplier(this::isValidSupplier));
+			processSuppliers.sort(new CategoryNameComparator());
+			for(IProcessSupplier<?> processSupplier : processSuppliers) {
+				IChartMenuEntry chartMenuEntry = new ProcessorSupplierMenuEntry<>(processSupplier, processTypeSupport, this::executeSupplier);
+				cachedMenuEntries.add(chartMenuEntry);
+				chartSettings.addMenuEntry(chartMenuEntry);
+			}
+		}
+	}
+
+	private boolean isValidSupplier(IProcessSupplier<?> supplier) {
+
+		if(supplier.getType() == SupplierType.STRUCTURAL) {
+			return false;
+		}
+
+		if(ProcessorMenuBlacklist.contains(supplier)) {
+			return false;
+		}
+
+		if(supplier instanceof ISpectrumProcessSupplier<?> spectrumProcessSupplier) {
+			return spectrumProcessSupplier.isValidFor(spectrumVSD, getOrdinate());
+		}
+
+		return false;
+	}
+
+	private <C> void executeSupplier(IProcessSupplier<C> processSupplier, IProcessSupplierContext processSupplierContext) {
+
+		DefaultProcessingResult<Object> processingInfo = new DefaultProcessingResult<>();
+		try {
+			Shell shell = getShell();
+			IProcessorPreferences<C> settings = SettingsWizard.getSettings(shell, ProcessSettingsSupport.getWorkspacePreferences(processSupplier), true);
+			if(settings == null) {
+				return;
+			}
+
+			ISpectrumVSD spectrum = spectrumVSD;
+			ProgressMonitorDialog dialog = new ProgressMonitorDialog(shell);
+			dialog.run(true, true, monitor -> AbstractProcessSupplier.applyProcessor(settings, ISpectrumProcessSupplier.createConsumer(spectrum), new ProcessExecutionContext(monitor, processingInfo, processSupplierContext)));
+			updateChart();
+		} catch(IOException e) {
+			processingInfo.addErrorMessage(processSupplier.getName(), "The processor can't be applied.");
+			logger.error(e);
+		} catch(InvocationTargetException e) {
+			processingInfo.addErrorMessage(processSupplier.getName(), "The processor has failed.");
+			logger.warn(e.getCause());
+		} catch(InterruptedException e) {
+			logger.warn(e);
+			Thread.currentThread().interrupt();
+		}
+		ProcessingInfoPartSupport.getInstance().update(processingInfo, true);
 	}
 
 	private void updateLabelSpace() {
