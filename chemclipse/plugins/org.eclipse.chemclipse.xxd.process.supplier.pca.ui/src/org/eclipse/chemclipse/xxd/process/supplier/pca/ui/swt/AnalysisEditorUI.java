@@ -664,7 +664,6 @@ public class AnalysisEditorUI extends Composite implements IExtendedPartUI {
 			public void execute(ExtendedTableViewer extendedTableViewer) {
 
 				Shell shell = extendedTableViewer.getControl().getShell();
-				Display display = shell.getDisplay();
 				InputDialog inputDialog = new InputDialog(shell, StatisticsMessages.applySelectedSamplesToClassificationColumn, StatisticsMessages.enterCharacterToApply, "", null); //$NON-NLS-1$
 				if(inputDialog.open() == Window.OK) {
 					String userInput = inputDialog.getValue();
@@ -673,12 +672,6 @@ public class AnalysisEditorUI extends Composite implements IExtendedPartUI {
 							sample.setClassification(userInput);
 						}
 						sampleListUI.updateContent();
-					}
-				}
-				// Main event loop
-				while(!shell.isDisposed()) {
-					if(!display.readAndDispatch()) {
-						display.sleep();
 					}
 				}
 			}
