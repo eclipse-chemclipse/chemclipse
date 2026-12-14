@@ -201,7 +201,7 @@ public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
 	private void createTransmittanceAbsorbanceButton(Composite parent) {
 
 		Button button = new Button(parent, SWT.PUSH);
-		button.setToolTipText("Toggle the transmittance/absorbance modus");
+		button.setToolTipText("Toggle the transmittance/absorbance mode.");
 		button.setImage(ApplicationImageFactory.getInstance().getImage(getTransmittanceAbsorbanceImage(), IApplicationImageProvider.SIZE_16x16));
 		button.addSelectionListener(new SelectionAdapter() {
 
