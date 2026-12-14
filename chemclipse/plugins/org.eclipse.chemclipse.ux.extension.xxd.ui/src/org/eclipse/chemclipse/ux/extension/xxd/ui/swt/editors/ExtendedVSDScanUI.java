@@ -13,32 +13,44 @@
  *******************************************************************************/
 package org.eclipse.chemclipse.ux.extension.xxd.ui.swt.editors;
 
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.TreeSet;
 
 import org.eclipse.chemclipse.rcp.ui.icons.core.ApplicationImageFactory;
 import org.eclipse.chemclipse.rcp.ui.icons.core.IApplicationImage;
 import org.eclipse.chemclipse.rcp.ui.icons.core.IApplicationImageProvider;
+import org.eclipse.chemclipse.support.text.ValueFormat;
 import org.eclipse.chemclipse.swt.ui.preferences.PreferencePageSystem;
 import org.eclipse.chemclipse.swt.ui.support.Colors;
 import org.eclipse.chemclipse.ux.extension.ui.swt.IExtendedPartUI;
+import org.eclipse.chemclipse.ux.extension.xxd.ui.Activator;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.charts.ChartVSD;
+import org.eclipse.chemclipse.ux.extension.xxd.ui.internal.listener.PeakLabelMarker;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.preferences.PreferencePageChromatogram;
+import org.eclipse.chemclipse.ux.extension.xxd.ui.preferences.PreferenceSupplier;
 import org.eclipse.chemclipse.vsd.model.core.ISignalInfrared;
-import org.eclipse.chemclipse.vsd.model.core.ISignalRaman;
 import org.eclipse.chemclipse.vsd.model.core.ISignalVSD;
 import org.eclipse.chemclipse.vsd.model.core.ISpectrumVSD;
+import org.eclipse.chemclipse.vsd.model.core.Ordinate;
+import org.eclipse.jface.preference.IPreferenceStore;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.events.SelectionAdapter;
 import org.eclipse.swt.events.SelectionEvent;
+import org.eclipse.swt.graphics.Color;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.layout.GridLayout;
 import org.eclipse.swt.widgets.Button;
 import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.Label;
+import org.eclipse.swtchart.ILineSeries.PlotSymbolType;
+import org.eclipse.swtchart.IPlotArea;
+import org.eclipse.swtchart.LineStyle;
 import org.eclipse.swtchart.extensions.core.IChartSettings;
 import org.eclipse.swtchart.extensions.core.ISeriesData;
+import org.eclipse.swtchart.extensions.core.RangeRestriction;
 import org.eclipse.swtchart.extensions.core.SeriesData;
 import org.eclipse.swtchart.extensions.linecharts.ILineSeriesData;
 import org.eclipse.swtchart.extensions.linecharts.ILineSeriesSettings;
@@ -46,13 +58,25 @@ import org.eclipse.swtchart.extensions.linecharts.LineSeriesData;
 
 public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
 
+	private static final String SERIES_ID_PEAKS = "Peaks";
+	/*
+	 * The share of the intensity range that is added to the
+	 * chart, so that the labels of the peaks are not cut off.
+	 */
+	private static final double LABEL_SPACE = 0.25d;
+	private static final int LABEL_GAP = 4;
+
 	private ChartVSD chartVSD;
+	private PeakLabelMarker peakLabelMarker;
 	private ISpectrumVSD spectrumVSD;
 
 	private Label labelDataInfo;
 	private boolean showRawData = false;
 	private boolean showAbsorbance = false;
 	private Button buttonRawProcessed;
+
+	private final IPreferenceStore preferenceStore = Activator.getDefault().getPreferenceStore();
+	private final DecimalFormat decimalFormat = ValueFormat.getDecimalFormatEnglish("0");
 
 	public ExtendedVSDScanUI(Composite parent, int style) {
 
@@ -67,13 +91,81 @@ public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
 			showRawData = spectrumVSD.getScanVSD().getProcessedSignals().isEmpty();
 			buttonRawProcessed.setEnabled(spectrumVSD.getScanVSD().getRawSignals().length > 0);
 		}
+		updateChart();
+	}
+
+	private void updateChart() {
+
+		/*
+		 * The label space is part of the chart
+		 * settings, which are applied by modifying the chart.
+		 */
+		updateLabelSpace();
 		chartVSD.modifyChart(showRawData, showAbsorbance);
 		updateScan();
+	}
+
+	private void updateLabelSpace() {
+
+		double extendMinY = 0.0d;
+		double extendMaxY = 0.0d;
+
+		if(isShowPeaks()) {
+			Ordinate ordinate = getOrdinate();
+			double minimum = Double.POSITIVE_INFINITY;
+			double maximum = Double.NEGATIVE_INFINITY;
+			for(ISignalVSD signal : spectrumVSD.getScanVSD().getProcessedSignals()) {
+				double value = ordinate.getValue(signal);
+				if(Double.isFinite(value)) {
+					minimum = Math.min(minimum, value);
+					maximum = Math.max(maximum, value);
+				}
+			}
+
+			if(minimum < maximum) {
+				/*
+				 * The chart moves a limit away from zero by the extension.
+				 * Hence, the sign is switched if the limit is on the other side of zero.
+				 */
+				double space = LABEL_SPACE * (maximum - minimum);
+				if(ordinate == Ordinate.TRANSMITTANCE) {
+					extendMinY = minimum > 0.0d ? space : -space;
+				} else {
+					extendMaxY = maximum > 0.0d ? space : -space;
+				}
+			}
+		}
+
+		RangeRestriction rangeRestriction = chartVSD.getChartSettings().getRangeRestriction();
+		rangeRestriction.setExtendTypeY(RangeRestriction.ExtendType.ABSOLUTE);
+		rangeRestriction.setExtendMinY(extendMinY);
+		rangeRestriction.setExtendMaxY(extendMaxY);
+	}
+
+	private boolean isShowPeaks() {
+
+		return spectrumVSD != null && !showRawData && !spectrumVSD.getPeaks().isEmpty();
+	}
+
+	/*
+	 * Only infrared signals can be displayed as transmittance or absorbance.
+	 */
+	private Ordinate getOrdinate() {
+
+		if(spectrumVSD != null) {
+			TreeSet<ISignalVSD> signals = spectrumVSD.getScanVSD().getProcessedSignals();
+			if(!signals.isEmpty() && !(signals.first() instanceof ISignalInfrared)) {
+				return Ordinate.SCATTERING;
+			}
+		}
+
+		return showAbsorbance ? Ordinate.ABSORBANCE : Ordinate.TRANSMITTANCE;
 	}
 
 	private void updateScan() {
 
 		chartVSD.deleteSeries();
+		peakLabelMarker.clear();
 		String dataInfo = showRawData ? "Raw Data" : "Processed Data";
 
 		if(spectrumVSD != null) {
@@ -109,12 +201,67 @@ public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
 				lineSeriesSettings.setLineColor(Colors.RED);
 				lineSeriesSettings.setEnableArea(false);
 				lineSeriesDataList.add(lineSeriesData);
+
+				addPeaks(lineSeriesDataList);
 			}
 
 			chartVSD.addSeriesData(lineSeriesDataList);
 		}
 
+		/*
+		 * Applying the chart settings must not lead to a marker that is registered twice.
+		 */
+		IPlotArea plotArea = chartVSD.getBaseChart().getPlotArea();
+		plotArea.removeCustomPaintListener(peakLabelMarker);
+		plotArea.addCustomPaintListener(peakLabelMarker);
+
 		labelDataInfo.setText(dataInfo);
+	}
+
+	/*
+	 * The peaks are marked like those of a chromatogram. The label is placed
+	 * on the side the band points to, which is down in transmittance and up otherwise.
+	 */
+	private void addPeaks(List<ILineSeriesData> lineSeriesDataList) {
+
+		if(!isShowPeaks()) {
+			return;
+		}
+
+		Ordinate ordinate = getOrdinate();
+		List<ISignalVSD> peaks = new ArrayList<>();
+		for(ISignalVSD peak : spectrumVSD.getPeaks()) {
+			if(Double.isFinite(ordinate.getValue(peak))) {
+				peaks.add(peak);
+			}
+		}
+
+		int size = peaks.size();
+		double[] xSeries = new double[size];
+		double[] ySeries = new double[size];
+		List<String> labels = new ArrayList<>(size);
+		for(int i = 0; i < size; i++) {
+			ISignalVSD peak = peaks.get(i);
+			xSeries[i] = peak.getWavenumber();
+			ySeries[i] = ordinate.getValue(peak);
+			labels.add(decimalFormat.format(peak.getWavenumber()));
+		}
+
+		boolean labelBelow = ordinate == Ordinate.TRANSMITTANCE;
+		int symbolSize = preferenceStore.getInt(PreferenceSupplier.P_CHROMATOGRAM_PEAK_LABEL_SYMBOL_SIZE);
+		Color color = Colors.getColor(preferenceStore.getString(PreferenceSupplier.P_COLOR_CHROMATOGRAM_PEAKS_ACTIVE_NORMAL));
+
+		ILineSeriesData lineSeriesData = new LineSeriesData(new SeriesData(xSeries, ySeries, SERIES_ID_PEAKS));
+		ILineSeriesSettings lineSeriesSettings = lineSeriesData.getSettings();
+		lineSeriesSettings.setEnableArea(false);
+		lineSeriesSettings.setLineStyle(LineStyle.NONE);
+		lineSeriesSettings.setSymbolType(labelBelow ? PlotSymbolType.TRIANGLE : PlotSymbolType.INVERTED_TRIANGLE);
+		lineSeriesSettings.setSymbolSize(symbolSize);
+		lineSeriesSettings.setSymbolColor(color);
+		lineSeriesSettings.setLineColor(color);
+		lineSeriesDataList.add(lineSeriesData);
+
+		peakLabelMarker.setLabels(SERIES_ID_PEAKS, labels, labelBelow, symbolSize + LABEL_GAP);
 	}
 
 	private ISeriesData getSeriesDataProcessed(ISpectrumVSD spectrumVSD, String id) {
@@ -123,21 +270,14 @@ public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
 		double[] ySeries;
 
 		if(spectrumVSD != null) {
+			Ordinate ordinate = getOrdinate();
 			int size = spectrumVSD.getScanVSD().getProcessedSignals().size();
 			xSeries = new double[size];
 			ySeries = new double[size];
 			int index = 0;
 			for(ISignalVSD scanSignal : spectrumVSD.getScanVSD().getProcessedSignals()) {
 				xSeries[index] = scanSignal.getWavenumber();
-				if(scanSignal instanceof ISignalInfrared signalInfrared) {
-					if(showAbsorbance) {
-						ySeries[index] = signalInfrared.getAbsorbance();
-					} else {
-						ySeries[index] = signalInfrared.getTransmittance();
-					}
-				} else if(scanSignal instanceof ISignalRaman signalRaman) {
-					ySeries[index] = signalRaman.getScattering();
-				}
+				ySeries[index] = ordinate.getValue(scanSignal);
 				index++;
 			}
 		} else {
@@ -210,8 +350,7 @@ public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
 
 				showAbsorbance = !showAbsorbance;
 				button.setImage(ApplicationImageFactory.getInstance().getImage(getTransmittanceAbsorbanceImage(), IApplicationImageProvider.SIZE_16x16));
-				chartVSD.modifyChart(showRawData, showAbsorbance);
-				updateScan();
+				updateChart();
 			}
 		});
 	}
@@ -232,8 +371,7 @@ public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
 			public void widgetSelected(SelectionEvent e) {
 
 				showRawData = !showRawData;
-				chartVSD.modifyChart(showRawData, showAbsorbance);
-				updateScan();
+				updateChart();
 			}
 		});
 
@@ -329,5 +467,6 @@ public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
 		chartSettings.setShowRangeSelectorInitially(false);
 
 		chartVSD.applySettings(chartSettings);
+		peakLabelMarker = new PeakLabelMarker(chartVSD.getBaseChart());
 	}
 }
