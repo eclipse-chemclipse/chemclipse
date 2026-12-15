@@ -331,7 +331,7 @@ public class PageLibrarySearch extends AbstractExtendedWizardPage implements IEx
 
 	private void createFlavorMarkerSection(Composite parent) {
 
-		ExtendedFlavorMarkerUI extendedFlavorMarkerUI = new ExtendedFlavorMarkerUI(parent, SWT.BORDER);
+		ExtendedFlavorMarkerUI extendedFlavorMarkerUI = new ExtendedFlavorMarkerUI(parent, SWT.NONE);
 
 		flavorMarkerControl.set(extendedFlavorMarkerUI);
 	}
@@ -349,7 +349,7 @@ public class PageLibrarySearch extends AbstractExtendedWizardPage implements IEx
 		TabItem tabItem = new TabItem(tabFolder, SWT.NONE);
 		tabItem.setText("Column Indices");
 
-		ExtendedColumnIndicesUI extendedColumnIndicesUI = new ExtendedColumnIndicesUI(tabFolder, SWT.BORDER);
+		ExtendedColumnIndicesUI extendedColumnIndicesUI = new ExtendedColumnIndicesUI(tabFolder, SWT.NONE);
 		tabItem.setControl(extendedColumnIndicesUI);
 
 		columnIndicesControl.set(extendedColumnIndicesUI);
@@ -360,7 +360,7 @@ public class PageLibrarySearch extends AbstractExtendedWizardPage implements IEx
 		TabItem tabItem = new TabItem(tabFolder, SWT.NONE);
 		tabItem.setText("Synonyms");
 
-		ExtendedSynonymsUI extendedSynonymsUI = new ExtendedSynonymsUI(tabFolder, SWT.BORDER);
+		ExtendedSynonymsUI extendedSynonymsUI = new ExtendedSynonymsUI(tabFolder, SWT.NONE);
 		tabItem.setControl(extendedSynonymsUI);
 
 		synonymsControl.set(extendedSynonymsUI);
@@ -368,12 +368,12 @@ public class PageLibrarySearch extends AbstractExtendedWizardPage implements IEx
 
 	private void createMoleculeSection(Composite parent) {
 
-		moleculeControl.set(new ExtendedMoleculeUI(parent, SWT.BORDER));
+		moleculeControl.set(new ExtendedMoleculeUI(parent, SWT.NONE));
 	}
 
 	private void createLiteratureSection(Composite parent) {
 
-		literatureControl.set(new ExtendedLiteratureUI(parent, SWT.BORDER));
+		literatureControl.set(new ExtendedLiteratureUI(parent, SWT.NONE));
 	}
 
 	private void updateInfoToolbars() {
