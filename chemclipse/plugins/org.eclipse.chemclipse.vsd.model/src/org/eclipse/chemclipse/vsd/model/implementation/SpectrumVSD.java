@@ -17,14 +17,14 @@ import java.util.List;
 
 import org.eclipse.chemclipse.model.core.AbstractMeasurementInfo;
 import org.eclipse.chemclipse.vsd.model.core.IScanVSD;
-import org.eclipse.chemclipse.vsd.model.core.ISignalVSD;
 import org.eclipse.chemclipse.vsd.model.core.ISpectrumVSD;
+import org.eclipse.chemclipse.vsd.model.core.InfraredSpectrumPeak;
 
 public class SpectrumVSD extends AbstractMeasurementInfo implements ISpectrumVSD {
 
 	private static final long serialVersionUID = 118019458936673272L;
 	private final IScanVSD scanVSD = new ScanVSD();
-	private final List<ISignalVSD> peaks = new ArrayList<>();
+	private final List<InfraredSpectrumPeak> peaks = new ArrayList<>();
 
 	@Override
 	public IScanVSD getScanVSD() {
@@ -33,7 +33,7 @@ public class SpectrumVSD extends AbstractMeasurementInfo implements ISpectrumVSD
 	}
 
 	@Override
-	public List<ISignalVSD> getPeaks() {
+	public List<InfraredSpectrumPeak> getPeaks() {
 
 		return peaks;
 	}

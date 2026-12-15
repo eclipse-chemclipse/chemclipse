@@ -15,13 +15,13 @@ package org.eclipse.chemclipse.ux.extension.xxd.ui.swt.editors;
 
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
-import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.TreeSet;
 
 import org.eclipse.chemclipse.logging.core.Logger;
+import org.eclipse.chemclipse.model.targets.TargetSupport;
 import org.eclipse.chemclipse.processing.core.DefaultProcessingResult;
 import org.eclipse.chemclipse.processing.supplier.AbstractProcessSupplier;
 import org.eclipse.chemclipse.processing.supplier.IProcessSupplier;
@@ -34,7 +34,6 @@ import org.eclipse.chemclipse.processing.ui.support.ProcessingInfoPartSupport;
 import org.eclipse.chemclipse.rcp.ui.icons.core.ApplicationImageFactory;
 import org.eclipse.chemclipse.rcp.ui.icons.core.IApplicationImage;
 import org.eclipse.chemclipse.rcp.ui.icons.core.IApplicationImageProvider;
-import org.eclipse.chemclipse.support.text.ValueFormat;
 import org.eclipse.chemclipse.swt.ui.preferences.PreferencePageSystem;
 import org.eclipse.chemclipse.swt.ui.support.Colors;
 import org.eclipse.chemclipse.ux.extension.ui.editors.ProcessorSupplierMenuEntry;
@@ -48,6 +47,7 @@ import org.eclipse.chemclipse.ux.extension.xxd.ui.preferences.PreferenceSupplier
 import org.eclipse.chemclipse.vsd.model.core.ISignalInfrared;
 import org.eclipse.chemclipse.vsd.model.core.ISignalVSD;
 import org.eclipse.chemclipse.vsd.model.core.ISpectrumVSD;
+import org.eclipse.chemclipse.vsd.model.core.InfraredSpectrumPeak;
 import org.eclipse.chemclipse.vsd.model.core.Ordinate;
 import org.eclipse.chemclipse.vsd.model.supplier.ISpectrumProcessSupplier;
 import org.eclipse.chemclipse.xxd.process.comparators.CategoryNameComparator;
@@ -101,7 +101,6 @@ public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
 	private final IProcessSupplierContext processTypeSupport = new ProcessTypeSupport();
 	private final List<IChartMenuEntry> cachedMenuEntries = new ArrayList<>();
 	private final IPreferenceStore preferenceStore = Activator.getDefault().getPreferenceStore();
-	private final DecimalFormat decimalFormat = ValueFormat.getDecimalFormatEnglish("0");
 
 	public ExtendedVSDScanUI(Composite parent, int style) {
 
@@ -318,22 +317,25 @@ public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
 		}
 
 		Ordinate ordinate = getOrdinate();
-		List<ISignalVSD> peaks = new ArrayList<>();
-		for(ISignalVSD peak : spectrumVSD.getPeaks()) {
-			if(Double.isFinite(ordinate.getValue(peak))) {
+		List<InfraredSpectrumPeak> peaks = new ArrayList<>();
+		for(InfraredSpectrumPeak peak : spectrumVSD.getPeaks()) {
+			if(Double.isFinite(ordinate.getValue(peak.getSignal()))) {
 				peaks.add(peak);
 			}
 		}
 
+		/*
+		 * The label is the best target, hence peaks that are not identified yet are only marked.
+		 */
 		int size = peaks.size();
 		double[] xSeries = new double[size];
 		double[] ySeries = new double[size];
 		List<String> labels = new ArrayList<>(size);
 		for(int i = 0; i < size; i++) {
-			ISignalVSD peak = peaks.get(i);
+			InfraredSpectrumPeak peak = peaks.get(i);
 			xSeries[i] = peak.getWavenumber();
-			ySeries[i] = ordinate.getValue(peak);
-			labels.add(decimalFormat.format(peak.getWavenumber()));
+			ySeries[i] = ordinate.getValue(peak.getSignal());
+			labels.add(TargetSupport.getBestTargetLibraryField(peak));
 		}
 
 		boolean labelBelow = ordinate == Ordinate.TRANSMITTANCE;
