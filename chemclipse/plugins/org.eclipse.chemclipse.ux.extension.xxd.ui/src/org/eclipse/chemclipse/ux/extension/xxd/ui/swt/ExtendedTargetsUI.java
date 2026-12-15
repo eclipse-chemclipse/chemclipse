@@ -75,6 +75,7 @@ import org.eclipse.swt.events.MouseAdapter;
 import org.eclipse.swt.events.MouseEvent;
 import org.eclipse.swt.events.SelectionAdapter;
 import org.eclipse.swt.events.SelectionEvent;
+import org.eclipse.swt.layout.FillLayout;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.layout.GridLayout;
 import org.eclipse.swt.widgets.Button;
@@ -275,17 +276,20 @@ public class ExtendedTargetsUI extends Composite implements IExtendedPartUI {
 
 	private void createControl() {
 
+		setLayout(new FillLayout());
+
+		Composite composite = new Composite(this, SWT.NONE);
 		GridLayout gridLayout = new GridLayout(1, true);
 		gridLayout.marginWidth = 0;
 		gridLayout.marginLeft = 0;
 		gridLayout.marginRight = 0;
-		setLayout(gridLayout);
+		composite.setLayout(gridLayout);
 
-		createToolbarMain(this);
-		createToolbarInfo(this);
-		createToolbarSearch(this);
-		createToolbarEdit(this);
-		createTableSection(this);
+		createToolbarMain(composite);
+		createToolbarInfo(composite);
+		createToolbarSearch(composite);
+		createToolbarEdit(composite);
+		createTableSection(composite);
 
 		initialize();
 	}
@@ -486,7 +490,6 @@ public class ExtendedTargetsUI extends Composite implements IExtendedPartUI {
 		composite.setLayout(new GridLayout(1, true));
 
 		TabFolder tabFolder = new TabFolder(composite, SWT.BOTTOM);
-		tabFolder.setBackground(getDisplay().getSystemColor(SWT.COLOR_WIDGET_BACKGROUND));
 		tabFolder.setLayoutData(new GridData(GridData.FILL_BOTH));
 		tabFolder.addSelectionListener(new SelectionAdapter() {
 
