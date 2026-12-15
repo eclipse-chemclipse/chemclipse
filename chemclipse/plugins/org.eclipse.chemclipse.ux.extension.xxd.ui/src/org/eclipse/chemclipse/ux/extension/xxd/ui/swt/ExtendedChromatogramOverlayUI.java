@@ -60,6 +60,7 @@ import org.eclipse.chemclipse.ux.extension.ui.swt.ChartGridSupport;
 import org.eclipse.chemclipse.ux.extension.ui.swt.IExtendedPartUI;
 import org.eclipse.chemclipse.ux.extension.ui.swt.RulerDetailsUI;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.Activator;
+import org.eclipse.chemclipse.ux.extension.xxd.ui.charts.ChartSupport;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.charts.ChromatogramChart;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.charts.ChromatogramRulerChart;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.help.HelpContext;
@@ -1437,7 +1438,7 @@ public class ExtendedChromatogramOverlayUI extends Composite implements IExtende
 		Color color = colorDefault;
 		Set<DisplayType> displayType = getDisplayType();
 		if(displayType.size() > 1) {
-			color = Colors.getColor(preferenceStore.getString(PreferenceSupplier.P_COLOR_CHROMATOGRAM_INACTIVE));
+			color = ChartSupport.getThemeColor(ChromatogramChart.COLOR_CHROMATOGRAM_INACTIVE);
 		}
 
 		return color;

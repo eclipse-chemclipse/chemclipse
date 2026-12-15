@@ -36,6 +36,7 @@ import org.eclipse.chemclipse.swt.ui.support.IColorScheme;
 import org.eclipse.chemclipse.ux.extension.ui.charts.TargetReferenceLabelMarker;
 import org.eclipse.chemclipse.ux.extension.ui.charts.TargetReferenceSettings;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.Activator;
+import org.eclipse.chemclipse.ux.extension.xxd.ui.charts.ChartSupport;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.charts.ChromatogramChart;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.preferences.PreferenceSupplier;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.support.DisplayType;
@@ -293,8 +294,8 @@ public class ChromatogramPeakChart extends ChromatogramChart implements ITraceSu
 
 		if(chromatogramSelection != null) {
 			boolean containsTraces = containsTraces(chromatogramSelection);
-			Color colorActive = Colors.getColor(preferenceStore.getString(PreferenceSupplier.P_COLOR_CHROMATOGRAM));
-			Color colorInactive = Colors.getColor(preferenceStore.getString(PreferenceSupplier.P_COLOR_CHROMATOGRAM_INACTIVE));
+			Color colorActive = ChartSupport.getThemeColor(ChromatogramChart.COLOR_CHROMATOGRAM);
+			Color colorInactive = ChartSupport.getThemeColor(ChromatogramChart.COLOR_CHROMATOGRAM_INACTIVE);
 			Color colorTIC = containsTraces ? colorInactive : colorActive;
 			boolean enableChromatogramArea = preferenceStore.getBoolean(PreferenceSupplier.P_ENABLE_CHROMATOGRAM_AREA);
 			/*
@@ -352,7 +353,7 @@ public class ChromatogramPeakChart extends ChromatogramChart implements ITraceSu
 		boolean showChromatogramBaseline = preferenceStore.getBoolean(PreferenceSupplier.P_SHOW_CHROMATOGRAM_BASELINE);
 
 		if(chromatogramSelection != null && showChromatogramBaseline) {
-			Color color = Colors.getColor(preferenceStore.getString(PreferenceSupplier.P_COLOR_CHROMATOGRAM_BASELINE));
+			Color color = ChartSupport.getThemeColor(ChromatogramChart.COLOR_BASELINE);
 			boolean enableBaselineArea = preferenceStore.getBoolean(PreferenceSupplier.P_ENABLE_BASELINE_AREA);
 			ILineSeriesData lineSeriesData = null;
 			lineSeriesData = chromatogramChartSupport.getLineSeriesDataBaseline(chromatogramSelection, SERIES_ID_BASELINE, DisplayType.TIC, color, false);
@@ -440,7 +441,7 @@ public class ChromatogramPeakChart extends ChromatogramChart implements ITraceSu
 			 * Settings
 			 */
 			boolean mirrored = false;
-			Color colorPeak = Colors.getColor(preferenceStore.getString(PreferenceSupplier.P_COLOR_CHROMATOGRAM_SELECTED_PEAK));
+			Color colorPeak = ChartSupport.getThemeColor(ChromatogramChart.COLOR_SELECTED_PEAK);
 			int symbolSize = preferenceStore.getInt(PreferenceSupplier.P_CHROMATOGRAM_PEAK_LABEL_SYMBOL_SIZE);
 			PlotSymbolType symbolTypePeakMarker = PlotSymbolType.valueOf(preferenceStore.getString(PreferenceSupplier.P_CHROMATOGRAM_SELECTED_PEAK_MARKER_TYPE));
 			int scanMarkerSize = preferenceStore.getInt(PreferenceSupplier.P_CHROMATOGRAM_SELECTED_PEAK_SCAN_MARKER_SIZE);
@@ -514,7 +515,7 @@ public class ChromatogramPeakChart extends ChromatogramChart implements ITraceSu
 		if(chromatogramSelection != null) {
 			IScan scan = chromatogramSelection.getSelectedScan();
 			if(scan != null) {
-				Color color = Colors.getColor(preferenceStore.getString(PreferenceSupplier.P_COLOR_CHROMATOGRAM_SELECTED_SCAN));
+				Color color = ChartSupport.getThemeColor(ChromatogramChart.COLOR_SELECTED_SCAN);
 				int markerSize = preferenceStore.getInt(PreferenceSupplier.P_CHROMATOGRAM_SELECTED_SCAN_MARKER_SIZE);
 				PlotSymbolType symbolType = PlotSymbolType.valueOf(preferenceStore.getString(PreferenceSupplier.P_CHROMATOGRAM_SELECTED_SCAN_MARKER_TYPE));
 				ILineSeriesData lineSeriesData = scanChartSupport.getLineSeriesDataPoint(scan, false, SERIES_ID_SELECTED_SCAN, displayType, chromatogramSelection);
@@ -534,7 +535,7 @@ public class ChromatogramPeakChart extends ChromatogramChart implements ITraceSu
 			List<IScan> selectedIdentifiedScans = chromatogramSelection.getSelectedIdentifiedScans();
 			if(!selectedIdentifiedScans.isEmpty()) {
 				String seriesId = SERIES_ID_IDENTIFIED_SCAN_SELECTED;
-				Color color = Colors.getColor(preferenceStore.getString(PreferenceSupplier.P_COLOR_CHROMATOGRAM_IDENTIFIED_SCAN));
+				Color color = ChartSupport.getThemeColor(ChromatogramChart.COLOR_IDENTIFIED_SCAN);
 				PlotSymbolType symbolType = PlotSymbolType.valueOf(preferenceStore.getString(PreferenceSupplier.P_CHROMATOGRAM_IDENTIFIED_SCAN_MARKER_TYPE));
 				int symbolSize = preferenceStore.getInt(PreferenceSupplier.P_CHROMATOGRAM_SCAN_LABEL_SYMBOL_SIZE);
 				addIdentifiedScansData(chromatogramSelection, lineSeriesDataList, selectedIdentifiedScans, symbolType, symbolSize, color, seriesId);

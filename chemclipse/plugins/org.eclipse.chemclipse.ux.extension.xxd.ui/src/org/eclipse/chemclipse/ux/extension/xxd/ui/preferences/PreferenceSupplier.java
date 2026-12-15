@@ -509,28 +509,18 @@ public class PreferenceSupplier extends AbstractPreferenceSupplier {
 	 */
 	public static final String P_CHROMATOGRAM_CHART_COMPRESSION_TYPE = "chromatogramChartCompressionType";
 	public static final String DEF_CHROMATOGRAM_CHART_COMPRESSION_TYPE = ICompressionSupport.COMPRESSION_NONE;
-	public static final String P_COLOR_CHROMATOGRAM = "colorChromatogram";
-	public static final String DEF_COLOR_CHROMATOGRAM = "255,0,0";
-	public static final String P_COLOR_CHROMATOGRAM_INACTIVE = "colorChromatogramInactive";
-	public static final String DEF_COLOR_CHROMATOGRAM_INACTIVE = "125,125,125";
 	public static final String P_ENABLE_CHROMATOGRAM_AREA = "enableChromatogramArea";
 	public static final boolean DEF_ENABLE_CHROMATOGRAM_AREA = true;
-	public static final String P_COLOR_CHROMATOGRAM_SELECTED_PEAK = "colorChromatogramSelectedPeak";
-	public static final String DEF_COLOR_CHROMATOGRAM_SELECTED_PEAK = "128,0,0";
 	public static final String P_CHROMATOGRAM_SELECTED_PEAK_SCAN_MARKER_SIZE = "showChromatogramSelectedPeakScanMarkerSize";
 	public static final int DEF_CHROMATOGRAM_SELECTED_PEAK_SCAN_MARKER_SIZE = 2;
 	public static final String P_CHROMATOGRAM_SELECTED_PEAK_SCAN_MARKER_TYPE = "showChromatogramSelectedPeakScanMarkerType";
 	public static final String DEF_CHROMATOGRAM_SELECTED_PEAK_SCAN_MARKER_TYPE = PlotSymbolType.CIRCLE.toString();
-	public static final String P_COLOR_CHROMATOGRAM_SELECTED_SCAN = "colorChromatogramSelectedScan";
-	public static final String DEF_COLOR_CHROMATOGRAM_SELECTED_SCAN = "128,0,0";
 	public static final String P_CHROMATOGRAM_SELECTED_SCAN_MARKER_SIZE = "showChromatogramSelectedScanMarkerSize";
 	public static final int DEF_CHROMATOGRAM_SELECTED_SCAN_MARKER_SIZE = 5;
 	public static final String P_CHROMATOGRAM_SELECTED_SCAN_MARKER_TYPE = "showChromatogramSelectedScanMarkerType";
 	public static final String DEF_CHROMATOGRAM_SELECTED_SCAN_MARKER_TYPE = PlotSymbolType.CROSS.toString();
 	public static final String P_SHOW_CHROMATOGRAM_BASELINE = "showChromatogramBaseline";
 	public static final boolean DEF_SHOW_CHROMATOGRAM_BASELINE = true;
-	public static final String P_COLOR_CHROMATOGRAM_BASELINE = "colorChromatogramBaseline";
-	public static final String DEF_COLOR_CHROMATOGRAM_BASELINE = "0,0,0";
 	public static final String P_ENABLE_BASELINE_AREA = "enableBaselineArea";
 	public static final boolean DEF_ENABLE_BASELINE_AREA = true;
 	public static final String P_CHROMATOGRAM_PEAK_LABEL_SYMBOL_SIZE = "chromatogramPeakLabelSymbolSize";
@@ -545,23 +535,8 @@ public class PreferenceSupplier extends AbstractPreferenceSupplier {
 	public static final String P_CHROMATOGRAM_PEAKS_INACTIVE_ISTD_MARKER_TYPE = "chromatogramPeaksInactiveIstdMarkerType";
 	public static final String DEF_CHROMATOGRAM_PEAKS_INACTIVE_ISTD_MARKER_TYPE = PlotSymbolType.DIAMOND.toString();
 
-	public static final String P_COLOR_CHROMATOGRAM_PEAKS_ACTIVE_NORMAL = "colorChromatogramPeaksActiveNormal";
-	public static final String DEF_COLOR_CHROMATOGRAM_PEAKS_ACTIVE_NORMAL = "128, 128, 128";
-	public static final String P_COLOR_CHROMATOGRAM_PEAKS_ACTIVE_NORMAL_TARGETS_HIDDEN = "colorChromatogramPeaksActiveNormalTargetsHidden";
-	public static final String DEF_COLOR_CHROMATOGRAM_PEAKS_ACTIVE_NORMAL_TARGETS_HIDDEN = "128, 0, 0";
-	public static final String P_COLOR_CHROMATOGRAM_PEAKS_INACTIVE_NORMAL = "colorChromatogramPeaksInactiveNormal";
-	public static final String DEF_COLOR_CHROMATOGRAM_PEAKS_INACTIVE_NORMAL = "192, 192, 192";
-	public static final String P_COLOR_CHROMATOGRAM_PEAKS_ACTIVE_ISTD = "colorChromatogramPeaksActiveIstd";
-	public static final String DEF_COLOR_CHROMATOGRAM_PEAKS_ACTIVE_ISTD = "255, 0, 0";
-	public static final String P_COLOR_CHROMATOGRAM_PEAKS_ACTIVE_ISTD_TARGETS_HIDDEN = "colorChromatogramPeaksActiveIstdTargetsHidden";
-	public static final String DEF_COLOR_CHROMATOGRAM_PEAKS_ACTIVE_ISTD_TARGETS_HIDDEN = "128,0,0";
-	public static final String P_COLOR_CHROMATOGRAM_PEAKS_INACTIVE_ISTD = "colorChromatogramPeaksInactiveIstd";
-	public static final String DEF_COLOR_CHROMATOGRAM_PEAKS_INACTIVE_ISTD = "192, 192, 192";
-
 	public static final String P_CHROMATOGRAM_SCAN_LABEL_SYMBOL_SIZE = "chromatogramScanLabelSymbolSize";
 
-	public static final String P_COLOR_CHROMATOGRAM_IDENTIFIED_SCAN = "colorChromatogramIdentifiedScan";
-	public static final String DEF_COLOR_CHROMATOGRAM_IDENTIFIED_SCAN = "128,0,0";
 	public static final String P_CHROMATOGRAM_SCAN_MARKER_TYPE = "chromatogramScanMarkerType";
 	public static final String DEF_CHROMATOGRAM_SCAN_MARKER_TYPE = PlotSymbolType.CIRCLE.toString();
 	public static final String P_CHROMATOGRAM_IDENTIFIED_SCAN_MARKER_TYPE = "chromatogramIdentifiedScanMarkerType";
@@ -1190,17 +1165,12 @@ public class PreferenceSupplier extends AbstractPreferenceSupplier {
 		 * Chromatogram
 		 */
 		putDefault(P_CHROMATOGRAM_CHART_COMPRESSION_TYPE, DEF_CHROMATOGRAM_CHART_COMPRESSION_TYPE);
-		putDefault(P_COLOR_CHROMATOGRAM, DEF_COLOR_CHROMATOGRAM);
-		putDefault(P_COLOR_CHROMATOGRAM_INACTIVE, DEF_COLOR_CHROMATOGRAM_INACTIVE);
 		putDefault(P_ENABLE_CHROMATOGRAM_AREA, DEF_ENABLE_CHROMATOGRAM_AREA);
-		putDefault(P_COLOR_CHROMATOGRAM_SELECTED_PEAK, DEF_COLOR_CHROMATOGRAM_SELECTED_PEAK);
 		putDefault(P_CHROMATOGRAM_SELECTED_PEAK_SCAN_MARKER_SIZE, DEF_CHROMATOGRAM_SELECTED_PEAK_SCAN_MARKER_SIZE);
 		putDefault(P_CHROMATOGRAM_SELECTED_PEAK_SCAN_MARKER_TYPE, DEF_CHROMATOGRAM_SELECTED_PEAK_SCAN_MARKER_TYPE);
-		putDefault(P_COLOR_CHROMATOGRAM_SELECTED_SCAN, DEF_COLOR_CHROMATOGRAM_SELECTED_SCAN);
 		putDefault(P_CHROMATOGRAM_SELECTED_SCAN_MARKER_SIZE, DEF_CHROMATOGRAM_SELECTED_SCAN_MARKER_SIZE);
 		putDefault(P_CHROMATOGRAM_SELECTED_SCAN_MARKER_TYPE, DEF_CHROMATOGRAM_SELECTED_SCAN_MARKER_TYPE);
 		putDefault(P_SHOW_CHROMATOGRAM_BASELINE, DEF_SHOW_CHROMATOGRAM_BASELINE);
-		putDefault(P_COLOR_CHROMATOGRAM_BASELINE, DEF_COLOR_CHROMATOGRAM_BASELINE);
 		putDefault(P_ENABLE_BASELINE_AREA, DEF_ENABLE_BASELINE_AREA);
 		putDefault(P_CHROMATOGRAM_PEAK_LABEL_SYMBOL_SIZE, DEF_SYMBOL_SIZE);
 		putDefault(P_CHROMATOGRAM_SELECTED_PEAK_MARKER_TYPE, DEF_CHROMATOGRAM_SELECTED_PEAK_MARKER_TYPE);
@@ -1209,15 +1179,7 @@ public class PreferenceSupplier extends AbstractPreferenceSupplier {
 		putDefault(P_CHROMATOGRAM_PEAKS_ACTIVE_ISTD_MARKER_TYPE, DEF_CHROMATOGRAM_PEAKS_ACTIVE_ISTD_MARKER_TYPE);
 		putDefault(P_CHROMATOGRAM_PEAKS_INACTIVE_ISTD_MARKER_TYPE, DEF_CHROMATOGRAM_PEAKS_INACTIVE_ISTD_MARKER_TYPE);
 
-		putDefault(P_COLOR_CHROMATOGRAM_PEAKS_ACTIVE_NORMAL, DEF_COLOR_CHROMATOGRAM_PEAKS_ACTIVE_NORMAL);
-		putDefault(P_COLOR_CHROMATOGRAM_PEAKS_ACTIVE_NORMAL_TARGETS_HIDDEN, DEF_COLOR_CHROMATOGRAM_PEAKS_ACTIVE_NORMAL_TARGETS_HIDDEN);
-		putDefault(P_COLOR_CHROMATOGRAM_PEAKS_INACTIVE_NORMAL, DEF_COLOR_CHROMATOGRAM_PEAKS_INACTIVE_NORMAL);
-		putDefault(P_COLOR_CHROMATOGRAM_PEAKS_ACTIVE_ISTD, DEF_COLOR_CHROMATOGRAM_PEAKS_ACTIVE_ISTD);
-		putDefault(P_COLOR_CHROMATOGRAM_PEAKS_ACTIVE_ISTD_TARGETS_HIDDEN, DEF_COLOR_CHROMATOGRAM_PEAKS_ACTIVE_ISTD_TARGETS_HIDDEN);
-		putDefault(P_COLOR_CHROMATOGRAM_PEAKS_INACTIVE_ISTD, DEF_COLOR_CHROMATOGRAM_PEAKS_INACTIVE_ISTD);
-
 		putDefault(P_CHROMATOGRAM_SCAN_LABEL_SYMBOL_SIZE, DEF_SYMBOL_SIZE);
-		putDefault(P_COLOR_CHROMATOGRAM_IDENTIFIED_SCAN, DEF_COLOR_CHROMATOGRAM_IDENTIFIED_SCAN);
 		putDefault(P_CHROMATOGRAM_SCAN_MARKER_TYPE, DEF_CHROMATOGRAM_SCAN_MARKER_TYPE);
 		putDefault(P_CHROMATOGRAM_IDENTIFIED_SCAN_MARKER_TYPE, DEF_CHROMATOGRAM_IDENTIFIED_SCAN_MARKER_TYPE);
 		putDefault(P_MOVE_RETENTION_TIME_ON_PEAK_SELECTION, DEF_MOVE_RETENTION_TIME_ON_PEAK_SELECTION);
