@@ -73,6 +73,54 @@ ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChromatogramCh
   color: #404040;
 }
 
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChromatogramChart-Chromatogram-Color {
+  color: #ff5555;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChromatogramChart-Chromatogram-InactiveColor {
+  color: #9a9a9a;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChromatogramChart-Baseline-Color {
+  color: #fcfcf7;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChromatogramChart-SelectedPeak-Color {
+  color: #ffaaaa;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChromatogramChart-Peaks-ActiveNormalColor {
+  color: #c8c8c8;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChromatogramChart-Peaks-ActiveNormalTargetsHiddenColor {
+  color: #ffaaaa;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChromatogramChart-Peaks-InactiveNormalColor {
+  color: #6d6d6d;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChromatogramChart-Peaks-ActiveIstdColor {
+  color: #ff5555;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChromatogramChart-Peaks-ActiveIstdTargetsHiddenColor {
+  color: #ffaaaa;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChromatogramChart-Peaks-InactiveIstdColor {
+  color: #6d6d6d;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChromatogramChart-SelectedScan-Color {
+  color: #ffaaaa;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChromatogramChart-IdentifiedScan-Color {
+  color: #ffaaaa;
+}
+
 ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-swt-editors-ExtendedChromatogramUI-ScanAxis-LineColor {
   color: #fcfcf7;
 }
