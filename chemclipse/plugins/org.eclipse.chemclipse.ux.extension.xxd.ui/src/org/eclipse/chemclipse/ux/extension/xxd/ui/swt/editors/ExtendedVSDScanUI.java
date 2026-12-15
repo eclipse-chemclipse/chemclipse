@@ -83,10 +83,11 @@ public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
 
 	private static final String SERIES_ID_PEAKS = "Peaks";
 	/*
-	 * The share of the intensity range that is added to the
-	 * chart, so that the labels of the peaks are not cut off.
+	 * The share of the plot height that is reserved for the labels of the peaks,
+	 * so that they are not cut off. Long labels get more space up to the maximum.
 	 */
-	private static final double LABEL_SPACE = 0.25d;
+	private static final double LABEL_SPACE_MIN = 0.2d;
+	private static final double LABEL_SPACE_MAX = 0.6d;
 	private static final int LABEL_GAP = 4;
 
 	private ChartVSD chartVSD;
@@ -215,7 +216,8 @@ public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
 				 * The chart moves a limit away from zero by the extension.
 				 * Hence, the sign is switched if the limit is on the other side of zero.
 				 */
-				double space = LABEL_SPACE * (maximum - minimum);
+				double share = getLabelShare(ordinate);
+				double space = (maximum - minimum) * share / (1.0d - share);
 				if(ordinate == Ordinate.TRANSMITTANCE) {
 					extendMinY = minimum > 0.0d ? space : -space;
 				} else {
@@ -228,6 +230,15 @@ public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
 		rangeRestriction.setExtendTypeY(RangeRestriction.ExtendType.ABSOLUTE);
 		rangeRestriction.setExtendMinY(extendMinY);
 		rangeRestriction.setExtendMaxY(extendMaxY);
+	}
+
+	/*
+	 * The labels are rotated, hence the space depends on the longest label and on the height of the plot.
+	 */
+	private double getLabelShare(Ordinate ordinate) {
+
+		double share = peakLabelMarker.getLabelShare(getLabels(getPeaks(ordinate)), getLabelOffset());
+		return Math.min(LABEL_SPACE_MAX, Math.max(LABEL_SPACE_MIN, share));
 	}
 
 	private boolean isShowPeaks() {
@@ -317,25 +328,14 @@ public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
 		}
 
 		Ordinate ordinate = getOrdinate();
-		List<InfraredSpectrumPeak> peaks = new ArrayList<>();
-		for(InfraredSpectrumPeak peak : spectrumVSD.getPeaks()) {
-			if(Double.isFinite(ordinate.getValue(peak.getSignal()))) {
-				peaks.add(peak);
-			}
-		}
-
-		/*
-		 * The label is the best target, hence peaks that are not identified yet are only marked.
-		 */
+		List<InfraredSpectrumPeak> peaks = getPeaks(ordinate);
 		int size = peaks.size();
 		double[] xSeries = new double[size];
 		double[] ySeries = new double[size];
-		List<String> labels = new ArrayList<>(size);
 		for(int i = 0; i < size; i++) {
 			InfraredSpectrumPeak peak = peaks.get(i);
 			xSeries[i] = peak.getWavenumber();
 			ySeries[i] = ordinate.getValue(peak.getSignal());
-			labels.add(TargetSupport.getBestTargetLibraryField(peak));
 		}
 
 		boolean labelBelow = ordinate == Ordinate.TRANSMITTANCE;
@@ -352,7 +352,40 @@ public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
 		lineSeriesSettings.setLineColor(color);
 		lineSeriesDataList.add(lineSeriesData);
 
-		peakLabelMarker.setLabels(SERIES_ID_PEAKS, labels, labelBelow, symbolSize + LABEL_GAP);
+		peakLabelMarker.setLabels(SERIES_ID_PEAKS, getLabels(peaks), labelBelow, getLabelOffset());
+	}
+
+	/*
+	 * Only peaks with a defined value in the ordinate can be displayed.
+	 */
+	private List<InfraredSpectrumPeak> getPeaks(Ordinate ordinate) {
+
+		List<InfraredSpectrumPeak> peaks = new ArrayList<>();
+		for(InfraredSpectrumPeak peak : spectrumVSD.getPeaks()) {
+			if(Double.isFinite(ordinate.getValue(peak.getSignal()))) {
+				peaks.add(peak);
+			}
+		}
+
+		return peaks;
+	}
+
+	/*
+	 * The label is the best target, hence peaks that are not identified yet are only marked.
+	 */
+	private List<String> getLabels(List<InfraredSpectrumPeak> peaks) {
+
+		List<String> labels = new ArrayList<>(peaks.size());
+		for(InfraredSpectrumPeak peak : peaks) {
+			labels.add(TargetSupport.getBestTargetLibraryField(peak));
+		}
+
+		return labels;
+	}
+
+	private int getLabelOffset() {
+
+		return preferenceStore.getInt(PreferenceSupplier.P_CHROMATOGRAM_PEAK_LABEL_SYMBOL_SIZE) + LABEL_GAP;
 	}
 
 	private ISeriesData getSeriesDataProcessed(ISpectrumVSD spectrumVSD, String id) {
@@ -535,14 +568,17 @@ public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
 		createSettingsButton(parent, Arrays.asList(PreferencePageChromatogram.class, PreferencePageSystem.class), _ -> applySettings());
 	}
 
+	/*
+	 * The space for the labels depends on the font and on the size of the chart, hence it is calculated again.
+	 */
 	private void applySettings() {
 
-		updateScan();
+		updateChart();
 	}
 
 	private void reset() {
 
-		updateScan();
+		updateChart();
 	}
 
 	private void createScanChart(Composite parent) {

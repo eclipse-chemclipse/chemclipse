@@ -1,0 +1,21 @@
+Manifest-Version: 1.0
+Automatic-Module-Name: org.eclipse.chemclipse.vsd.identifier.bands
+Bundle-ManifestVersion: 2
+Bundle-Name: Band Identifier (VSD)
+Bundle-SymbolicName: org.eclipse.chemclipse.vsd.identifier.bands
+Bundle-Version: 0.9.0.qualifier
+Bundle-Vendor: ChemClipse
+Require-Bundle: org.eclipse.equinox.common,
+ org.eclipse.chemclipse.vsd.model;bundle-version="0.9.0",
+ org.eclipse.chemclipse.model;bundle-version="0.9.0",
+ org.eclipse.chemclipse.support;bundle-version="0.9.0",
+ org.eclipse.chemclipse.logging;bundle-version="0.9.0",
+ org.eclipse.chemclipse.processing;bundle-version="0.9.0"
+Bundle-RequiredExecutionEnvironment: JavaSE-25
+Bundle-ActivationPolicy: lazy
+Import-Package: com.fasterxml.jackson.annotation;version="2.9.2"
+Export-Package: org.eclipse.chemclipse.vsd.identifier.bands.core,
+ org.eclipse.chemclipse.vsd.identifier.bands.model,
+ org.eclipse.chemclipse.vsd.identifier.bands.settings,
+ org.eclipse.chemclipse.vsd.identifier.bands.util
+Service-Component: OSGI-INF/org.eclipse.chemclipse.vsd.identifier.bands.BandProcessTypeSupplier.xml
