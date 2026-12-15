@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2013, 2023 Lablicate GmbH.
+ * Copyright (c) 2013, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -15,6 +15,15 @@
 
 .MPart {
   background-color: #FFFFFF;
+}
+
+/*
+ * StackRenderer gives each CTabItem the CSS classes of its part, so .MPart
+ * also matches the tabs and would color their CTabFolder (and with it the
+ * min/max toolbar) white. Keep the tabs at the theme's tab color.
+ */
+CTabItem.MPart {
+  background-color: '#org-eclipse-ui-workbench-INACTIVE_TAB_BG_END';
 }
 
 .ScrollableChart {
