@@ -358,6 +358,115 @@
         </description>
     </themeElementCategory>
 
+    <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.xxd.ui.charts.ChromatogramChart.Chromatogram.Color"
+        label="Chromatogram Chart Color"
+        value="255,0,0">
+        <description>
+            The color of the chromatogram.
+        </description>
+    </colorDefinition>
+    <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.xxd.ui.charts.ChromatogramChart.Chromatogram.InactiveColor"
+        label="Chromatogram Chart Color (Inactive)"
+        value="125,125,125">
+        <description>
+            The color of the chromatogram if traces are displayed.
+        </description>
+    </colorDefinition>
+    <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.xxd.ui.charts.ChromatogramChart.Baseline.Color"
+        label="Chromatogram Chart Baseline Color"
+        value="0,0,0">
+        <description>
+            The color of the chromatogram baseline.
+        </description>
+    </colorDefinition>
+    <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.xxd.ui.charts.ChromatogramChart.SelectedPeak.Color"
+        label="Chromatogram Peaks Color (Selected Peak)"
+        value="128,0,0">
+        <description>
+            The color of the selected peak and its scan marker.
+        </description>
+    </colorDefinition>
+    <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.xxd.ui.charts.ChromatogramChart.Peaks.ActiveNormalColor"
+        label="Chromatogram Peaks Color (Active Normal)"
+        value="128,128,128">
+        <description>
+            The color of active peaks.
+        </description>
+    </colorDefinition>
+    <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.xxd.ui.charts.ChromatogramChart.Peaks.ActiveNormalTargetsHiddenColor"
+        label="Chromatogram Peaks Color (Active Normal - Targets Hidden)"
+        value="128,0,0">
+        <description>
+            The color of active peaks with hidden targets.
+        </description>
+    </colorDefinition>
+    <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.xxd.ui.charts.ChromatogramChart.Peaks.InactiveNormalColor"
+        label="Chromatogram Peaks Color (Inactive Normal)"
+        value="192,192,192">
+        <description>
+            The color of inactive peaks.
+        </description>
+    </colorDefinition>
+    <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.xxd.ui.charts.ChromatogramChart.Peaks.ActiveIstdColor"
+        label="Chromatogram Peaks Color (Active ISTD)"
+        value="255,0,0">
+        <description>
+            The color of active internal standard peaks.
+        </description>
+    </colorDefinition>
+    <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.xxd.ui.charts.ChromatogramChart.Peaks.ActiveIstdTargetsHiddenColor"
+        label="Chromatogram Peaks Color (Active ISTD - Targets Hidden)"
+        value="128,0,0">
+        <description>
+            The color of active internal standard peaks with hidden targets.
+        </description>
+    </colorDefinition>
+    <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.xxd.ui.charts.ChromatogramChart.Peaks.InactiveIstdColor"
+        label="Chromatogram Peaks Color (Inactive ISTD)"
+        value="192,192,192">
+        <description>
+            The color of inactive internal standard peaks.
+        </description>
+    </colorDefinition>
+    <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.xxd.ui.charts.ChromatogramChart.SelectedScan.Color"
+        label="Chromatogram Scans Color (Selected Scan)"
+        value="128,0,0">
+        <description>
+            The color of the selected scan marker.
+        </description>
+    </colorDefinition>
+    <colorDefinition
+        categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
+        id="org.eclipse.chemclipse.ux.extension.xxd.ui.charts.ChromatogramChart.IdentifiedScan.Color"
+        label="Chromatogram Scans Color (Identified)"
+        value="128,0,0">
+        <description>
+            The color of identified scan markers.
+        </description>
+    </colorDefinition>
+
    <colorDefinition
         categoryId="org.eclipse.chemclipse.ux.extension.xxd.ui.charts"
         id="org.eclipse.chemclipse.ux.extension.xxd.ui.charts.ChromatogramChart.AxisMilliseconds.GridColor"

@@ -932,7 +932,7 @@ public class ExtendedChromatogramUI extends Composite implements IToolbarConfig,
 	private void addChromatogramData(List<ILineSeriesData> lineSeriesDataList) {
 
 		boolean enableChromatogramArea = preferenceStore.getBoolean(PreferenceSupplier.P_ENABLE_CHROMATOGRAM_AREA);
-		Color color = Colors.getColor(preferenceStore.getString(PreferenceSupplier.P_COLOR_CHROMATOGRAM));
+		Color color = ChartSupport.getThemeColor(ChromatogramChart.COLOR_CHROMATOGRAM);
 		ILineSeriesData lineSeriesData = chromatogramChartSupport.getLineSeriesData(chromatogramSelection, SERIES_ID_CHROMATOGRAM, displayType, color, false);
 		lineSeriesData.getSettings().setEnableArea(enableChromatogramArea);
 		lineSeriesData.getSettings().setAreaFromLowerBound(true);
@@ -954,12 +954,12 @@ public class ExtendedChromatogramUI extends Composite implements IToolbarConfig,
 			PlotSymbolType symbolTypeActiveIstd = PlotSymbolType.valueOf(preferenceStore.getString(PreferenceSupplier.P_CHROMATOGRAM_PEAKS_ACTIVE_ISTD_MARKER_TYPE));
 			PlotSymbolType symbolTypeInactiveIstd = PlotSymbolType.valueOf(preferenceStore.getString(PreferenceSupplier.P_CHROMATOGRAM_PEAKS_INACTIVE_ISTD_MARKER_TYPE));
 
-			Color colorTypeActiveNormal = Colors.getColor(preferenceStore.getString(PreferenceSupplier.P_COLOR_CHROMATOGRAM_PEAKS_ACTIVE_NORMAL));
-			Color colorTypeActiveTargetsHidden = Colors.getColor(preferenceStore.getString(PreferenceSupplier.P_COLOR_CHROMATOGRAM_PEAKS_ACTIVE_NORMAL_TARGETS_HIDDEN));
-			Color colorTypeInactiveNormal = Colors.getColor(preferenceStore.getString(PreferenceSupplier.P_COLOR_CHROMATOGRAM_PEAKS_INACTIVE_NORMAL));
-			Color colorTypeActiveIstd = Colors.getColor(preferenceStore.getString(PreferenceSupplier.P_COLOR_CHROMATOGRAM_PEAKS_ACTIVE_ISTD));
-			Color colorTypeActiveIstdTargetsHidden = Colors.getColor(preferenceStore.getString(PreferenceSupplier.P_COLOR_CHROMATOGRAM_PEAKS_ACTIVE_ISTD_TARGETS_HIDDEN));
-			Color colorTypeInactiveIstd = Colors.getColor(preferenceStore.getString(PreferenceSupplier.P_COLOR_CHROMATOGRAM_PEAKS_INACTIVE_ISTD));
+			Color colorTypeActiveNormal = ChartSupport.getThemeColor(ChromatogramChart.COLOR_PEAKS_ACTIVE_NORMAL);
+			Color colorTypeActiveTargetsHidden = ChartSupport.getThemeColor(ChromatogramChart.COLOR_PEAKS_ACTIVE_NORMAL_TARGETS_HIDDEN);
+			Color colorTypeInactiveNormal = ChartSupport.getThemeColor(ChromatogramChart.COLOR_PEAKS_INACTIVE_NORMAL);
+			Color colorTypeActiveIstd = ChartSupport.getThemeColor(ChromatogramChart.COLOR_PEAKS_ACTIVE_ISTD);
+			Color colorTypeActiveIstdTargetsHidden = ChartSupport.getThemeColor(ChromatogramChart.COLOR_PEAKS_ACTIVE_ISTD_TARGETS_HIDDEN);
+			Color colorTypeInactiveIstd = ChartSupport.getThemeColor(ChromatogramChart.COLOR_PEAKS_INACTIVE_ISTD);
 
 			List<? extends IPeak> peaks = ChromatogramDataSupport.getPeaks(chromatogram);
 			List<IPeak> peaksActiveNormal = new ArrayList<>();
@@ -1109,7 +1109,7 @@ public class ExtendedChromatogramUI extends Composite implements IToolbarConfig,
 			List<IScan> selectedIdentifiedScans = chromatogramSelection.getSelectedIdentifiedScans();
 			if(!selectedIdentifiedScans.isEmpty()) {
 				String seriesId = SERIES_ID_IDENTIFIED_SCAN_SELECTED;
-				Color color = Colors.getColor(preferenceStore.getString(PreferenceSupplier.P_COLOR_CHROMATOGRAM_IDENTIFIED_SCAN));
+				Color color = ChartSupport.getThemeColor(ChromatogramChart.COLOR_IDENTIFIED_SCAN);
 				PlotSymbolType symbolType = PlotSymbolType.valueOf(preferenceStore.getString(PreferenceSupplier.P_CHROMATOGRAM_IDENTIFIED_SCAN_MARKER_TYPE));
 				int symbolSize = preferenceStore.getInt(PreferenceSupplier.P_CHROMATOGRAM_SCAN_LABEL_SYMBOL_SIZE);
 				addIdentifiedScansData(lineSeriesDataList, selectedIdentifiedScans, symbolType, symbolSize, color, seriesId);
@@ -1126,7 +1126,7 @@ public class ExtendedChromatogramUI extends Composite implements IToolbarConfig,
 			 */
 			boolean mirrored = false;
 			ILineSeriesData lineSeriesData;
-			Color colorPeak = Colors.getColor(preferenceStore.getString(PreferenceSupplier.P_COLOR_CHROMATOGRAM_SELECTED_PEAK));
+			Color colorPeak = ChartSupport.getThemeColor(ChromatogramChart.COLOR_SELECTED_PEAK);
 			int symbolSize = preferenceStore.getInt(PreferenceSupplier.P_CHROMATOGRAM_PEAK_LABEL_SYMBOL_SIZE);
 			PlotSymbolType symbolTypePeakMarker = PlotSymbolType.valueOf(preferenceStore.getString(PreferenceSupplier.P_CHROMATOGRAM_SELECTED_PEAK_MARKER_TYPE));
 			int scanMarkerSize = preferenceStore.getInt(PreferenceSupplier.P_CHROMATOGRAM_SELECTED_PEAK_SCAN_MARKER_SIZE);
@@ -1156,7 +1156,7 @@ public class ExtendedChromatogramUI extends Composite implements IToolbarConfig,
 
 		IScan scan = chromatogramSelection.getSelectedScan();
 		if(scan != null) {
-			Color color = Colors.getColor(preferenceStore.getString(PreferenceSupplier.P_COLOR_CHROMATOGRAM_SELECTED_SCAN));
+			Color color = ChartSupport.getThemeColor(ChromatogramChart.COLOR_SELECTED_SCAN);
 			int markerSize = preferenceStore.getInt(PreferenceSupplier.P_CHROMATOGRAM_SELECTED_SCAN_MARKER_SIZE);
 			PlotSymbolType symbolType = PlotSymbolType.valueOf(preferenceStore.getString(PreferenceSupplier.P_CHROMATOGRAM_SELECTED_SCAN_MARKER_TYPE));
 			ILineSeriesData lineSeriesData = scanChartSupport.getLineSeriesDataPoint(scan, false, SERIES_ID_SELECTED_SCAN, displayType, chromatogramSelection);
@@ -1174,7 +1174,7 @@ public class ExtendedChromatogramUI extends Composite implements IToolbarConfig,
 		boolean showChromatogramBaseline = preferenceStore.getBoolean(PreferenceSupplier.P_SHOW_CHROMATOGRAM_BASELINE);
 
 		if(chromatogramSelection != null && showChromatogramBaseline) {
-			Color color = Colors.getColor(preferenceStore.getString(PreferenceSupplier.P_COLOR_CHROMATOGRAM_BASELINE));
+			Color color = ChartSupport.getThemeColor(ChromatogramChart.COLOR_BASELINE);
 			boolean enableBaselineArea = preferenceStore.getBoolean(PreferenceSupplier.P_ENABLE_BASELINE_AREA);
 			ILineSeriesData lineSeriesData = null;
 			lineSeriesData = chromatogramChartSupport.getLineSeriesDataBaseline(chromatogramSelection, SERIES_ID_BASELINE, displayType, color, false);

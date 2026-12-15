@@ -40,7 +40,9 @@ import org.eclipse.chemclipse.ux.extension.ui.editors.ProcessorSupplierMenuEntry
 import org.eclipse.chemclipse.ux.extension.ui.methods.SettingsWizard;
 import org.eclipse.chemclipse.ux.extension.ui.swt.IExtendedPartUI;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.Activator;
+import org.eclipse.chemclipse.ux.extension.xxd.ui.charts.ChartSupport;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.charts.ChartVSD;
+import org.eclipse.chemclipse.ux.extension.xxd.ui.charts.ChromatogramChart;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.internal.listener.PeakLabelMarker;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.preferences.PreferencePageChromatogram;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.preferences.PreferenceSupplier;
@@ -340,7 +342,7 @@ public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
 
 		boolean labelBelow = ordinate == Ordinate.TRANSMITTANCE;
 		int symbolSize = preferenceStore.getInt(PreferenceSupplier.P_CHROMATOGRAM_PEAK_LABEL_SYMBOL_SIZE);
-		Color color = Colors.getColor(preferenceStore.getString(PreferenceSupplier.P_COLOR_CHROMATOGRAM_PEAKS_ACTIVE_NORMAL));
+		Color color = ChartSupport.getThemeColor(ChromatogramChart.COLOR_PEAKS_ACTIVE_NORMAL);
 
 		ILineSeriesData lineSeriesData = new LineSeriesData(new SeriesData(xSeries, ySeries, SERIES_ID_PEAKS));
 		ILineSeriesSettings lineSeriesSettings = lineSeriesData.getSettings();

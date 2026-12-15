@@ -35,6 +35,23 @@ import org.eclipse.swtchart.extensions.linecharts.LineChart;
 
 public class ChromatogramChart extends LineChart implements IRangeSupport {
 
+	/*
+	 * Theme color ids, see Preferences > General > Appearance > Colors and Fonts > Charts.
+	 */
+	private static final String THEME = ChromatogramChart.class.getName();
+	public static final String COLOR_CHROMATOGRAM = THEME + ".Chromatogram.Color";
+	public static final String COLOR_CHROMATOGRAM_INACTIVE = THEME + ".Chromatogram.InactiveColor";
+	public static final String COLOR_BASELINE = THEME + ".Baseline.Color";
+	public static final String COLOR_SELECTED_PEAK = THEME + ".SelectedPeak.Color";
+	public static final String COLOR_PEAKS_ACTIVE_NORMAL = THEME + ".Peaks.ActiveNormalColor";
+	public static final String COLOR_PEAKS_ACTIVE_NORMAL_TARGETS_HIDDEN = THEME + ".Peaks.ActiveNormalTargetsHiddenColor";
+	public static final String COLOR_PEAKS_INACTIVE_NORMAL = THEME + ".Peaks.InactiveNormalColor";
+	public static final String COLOR_PEAKS_ACTIVE_ISTD = THEME + ".Peaks.ActiveIstdColor";
+	public static final String COLOR_PEAKS_ACTIVE_ISTD_TARGETS_HIDDEN = THEME + ".Peaks.ActiveIstdTargetsHiddenColor";
+	public static final String COLOR_PEAKS_INACTIVE_ISTD = THEME + ".Peaks.InactiveIstdColor";
+	public static final String COLOR_SELECTED_SCAN = THEME + ".SelectedScan.Color";
+	public static final String COLOR_IDENTIFIED_SCAN = THEME + ".IdentifiedScan.Color";
+
 	private String titleSeconds = "";
 	private String titleMinutes = "";
 	private String titleRelativeIntensity = "";
