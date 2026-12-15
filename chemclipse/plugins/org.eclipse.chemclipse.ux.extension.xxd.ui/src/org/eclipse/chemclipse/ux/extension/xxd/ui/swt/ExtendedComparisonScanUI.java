@@ -653,7 +653,7 @@ public class ExtendedComparisonScanUI extends Composite implements IExtendedPart
 		TabItem tabItem = new TabItem(tabFolder, SWT.NONE);
 		tabItem.setText("Comparison");
 
-		ScanChartUI scanChartUI = new ScanChartUI(tabFolder, SWT.BORDER);
+		ScanChartUI scanChartUI = new ScanChartUI(tabFolder, SWT.NONE);
 		scanChartUI.setLayoutData(new GridData(GridData.FILL_BOTH));
 
 		tabItem.setControl(scanChartUI);
@@ -665,7 +665,7 @@ public class ExtendedComparisonScanUI extends Composite implements IExtendedPart
 		TabItem tabItem = new TabItem(tabFolder, SWT.NONE);
 		tabItem.setText("Stacked");
 
-		Composite composite = new Composite(tabFolder, SWT.BORDER);
+		Composite composite = new Composite(tabFolder, SWT.NONE);
 		composite.setLayout(new GridLayout(1, true));
 
 		ScanChartUI scanChartUnknown = createScanChartStacked(composite);
