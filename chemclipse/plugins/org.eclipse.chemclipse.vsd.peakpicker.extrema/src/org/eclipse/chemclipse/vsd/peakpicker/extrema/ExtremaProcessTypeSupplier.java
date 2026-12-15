@@ -23,6 +23,7 @@ import org.eclipse.chemclipse.processing.supplier.IProcessTypeSupplier;
 import org.eclipse.chemclipse.processing.supplier.ProcessExecutionContext;
 import org.eclipse.chemclipse.vsd.model.core.ISignalVSD;
 import org.eclipse.chemclipse.vsd.model.core.ISpectrumVSD;
+import org.eclipse.chemclipse.vsd.model.core.InfraredSpectrumPeak;
 import org.eclipse.chemclipse.vsd.model.core.Ordinate;
 import org.eclipse.chemclipse.vsd.model.supplier.ISpectrumProcessSupplier;
 import org.eclipse.chemclipse.vsd.peakpicker.extrema.core.ExtremaDetector;
@@ -90,8 +91,11 @@ public class ExtremaProcessTypeSupplier implements IProcessTypeSupplier {
 			Ordinate ordinate = extremumType == ExtremumType.MINIMA ? Ordinate.TRANSMITTANCE : Ordinate.ABSORBANCE;
 			List<ISignalVSD> extrema = ExtremaDetector.detect(spectrum.getScanVSD().getProcessedSignals(), ordinate, extremumType, settings);
 
-			spectrum.getPeaks().clear();
-			spectrum.getPeaks().addAll(extrema);
+			List<InfraredSpectrumPeak> peaks = spectrum.getPeaks();
+			peaks.clear();
+			for(ISignalVSD extremum : extrema) {
+				peaks.add(new InfraredSpectrumPeak(extremum));
+			}
 			context.addInfoMessage(getName(), "The detector has found " + extrema.size() + (extremumType == ExtremumType.MINIMA ? " minima." : " maxima."));
 
 			return spectrum;

@@ -23,8 +23,8 @@ import org.eclipse.chemclipse.processing.core.DefaultProcessingResult;
 import org.eclipse.chemclipse.processing.core.ICategories;
 import org.eclipse.chemclipse.processing.supplier.IProcessSupplier;
 import org.eclipse.chemclipse.processing.supplier.ProcessExecutionContext;
-import org.eclipse.chemclipse.vsd.model.core.ISignalVSD;
 import org.eclipse.chemclipse.vsd.model.core.ISpectrumVSD;
+import org.eclipse.chemclipse.vsd.model.core.InfraredSpectrumPeak;
 import org.eclipse.chemclipse.vsd.model.core.Ordinate;
 import org.eclipse.chemclipse.vsd.model.implementation.SignalInfrared;
 import org.eclipse.chemclipse.vsd.model.implementation.SignalRaman;
@@ -90,7 +90,7 @@ public class ExtremaProcessTypeSupplier_1_Test {
 	public void testApplyMinimaReplaces() throws InterruptedException {
 
 		ISpectrumVSD spectrum = createInfraredSpectrum();
-		spectrum.getPeaks().add(new SignalInfrared(500.0d, 0.0d));
+		spectrum.getPeaks().add(new InfraredSpectrumPeak(new SignalInfrared(500.0d, 0.0d)));
 		getSupplier(ID_MINIMA).apply(spectrum, null, new ProcessExecutionContext(new NullProgressMonitor(), new DefaultProcessingResult<>(), null));
 		assertEquals(List.of(1000.0d), getWavenumbers(spectrum));
 	}
@@ -143,6 +143,6 @@ public class ExtremaProcessTypeSupplier_1_Test {
 
 	private static List<Double> getWavenumbers(ISpectrumVSD spectrum) {
 
-		return spectrum.getPeaks().stream().map(ISignalVSD::getWavenumber).toList();
+		return spectrum.getPeaks().stream().map(InfraredSpectrumPeak::getWavenumber).toList();
 	}
 }

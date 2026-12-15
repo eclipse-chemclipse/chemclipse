@@ -20,5 +20,5 @@ public interface ISpectrumVSD extends IMeasurementInfo {
 
 	IScanVSD getScanVSD();
 
-	List<ISignalVSD> getPeaks();
+	List<InfraredSpectrumPeak> getPeaks();
 }
