@@ -44,6 +44,7 @@ import org.eclipse.jface.dialogs.MessageDialog;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.events.SelectionAdapter;
 import org.eclipse.swt.events.SelectionEvent;
+import org.eclipse.swt.layout.FillLayout;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.layout.GridLayout;
 import org.eclipse.swt.widgets.Button;
@@ -74,12 +75,15 @@ public class ExtendedEditHistoryUI extends Composite implements IExtendedPartUI 
 
 	private void createControl() {
 
-		setLayout(new GridLayout(1, true));
+		setLayout(new FillLayout());
 
-		createToolbarMain(this);
-		createToolbarInfo(this);
-		createToolbarSearch(this);
-		createEditHistoryListUI();
+		Composite composite = new Composite(this, SWT.NONE);
+		composite.setLayout(new GridLayout(1, true));
+
+		createToolbarMain(composite);
+		createToolbarInfo(composite);
+		createToolbarSearch(composite);
+		createEditHistoryListUI(composite);
 
 		initialize();
 	}
@@ -207,9 +211,9 @@ public class ExtendedEditHistoryUI extends Composite implements IExtendedPartUI 
 		toolbarSearch.set(searchSupportUI);
 	}
 
-	private void createEditHistoryListUI() {
+	private void createEditHistoryListUI(Composite parent) {
 
-		EditHistoryListUI editHistoryListUI = new EditHistoryListUI(this, SWT.BORDER | SWT.MULTI | SWT.V_SCROLL | SWT.H_SCROLL);
+		EditHistoryListUI editHistoryListUI = new EditHistoryListUI(parent, SWT.BORDER | SWT.MULTI | SWT.V_SCROLL | SWT.H_SCROLL);
 		editHistoryListUI.getTable().setLayoutData(new GridData(GridData.FILL_BOTH));
 		tableViewer.set(editHistoryListUI);
 	}
