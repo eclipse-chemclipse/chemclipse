@@ -13,6 +13,7 @@
 package org.eclipse.chemclipse.ux.extension.xxd.ui.internal.listener;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 import org.eclipse.chemclipse.ux.extension.ui.charts.TargetReferenceLabelMarker;
@@ -40,6 +41,11 @@ public class PeakLabelMarker implements ICustomPaintListener {
 
 	private static final String COLOR = TargetReferenceLabelMarker.class.getName() + ".ActiveColor";
 	private static final String FONT = TargetReferenceLabelMarker.class.getName() + ".Peak.Font";
+
+	/*
+	 * The distance of a label to the border of the plot.
+	 */
+	private static final int MARGIN = 4;
 
 	private final BaseChart baseChart;
 
@@ -73,6 +79,35 @@ public class PeakLabelMarker implements ICustomPaintListener {
 
 		seriesId = null;
 		labels.clear();
+	}
+
+	/**
+	 * Returns the share of the plot height that is needed to draw the longest of the labels next to its point.
+	 * It is 0 if there is no label or if the plot has no size yet.
+	 *
+	 * @param offset
+	 *            the distance to the point in pixels
+	 */
+	public double getLabelShare(Collection<String> labels, int offset) {
+
+		IPlotArea plotArea = baseChart.getPlotArea();
+		Rectangle rectangle = plotArea instanceof Scrollable scrollable ? scrollable.getClientArea() : plotArea.getBounds();
+		if(rectangle.height <= 0) {
+			return 0.0d;
+		}
+
+		int length = 0;
+		GC gc = new GC(baseChart);
+		try {
+			applyTheme(gc);
+			for(String label : labels) {
+				length = Math.max(length, gc.textExtent(label).x);
+			}
+		} finally {
+			gc.dispose();
+		}
+
+		return length > 0 ? (length + offset + MARGIN) / (double)rectangle.height : 0.0d;
 	}
 
 	@Override
