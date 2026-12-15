@@ -260,7 +260,7 @@ public class ExtendedMoleculeUI extends Composite implements IExtendedPartUI {
 		TabItem tabItem = new TabItem(tabFolder, SWT.NONE);
 		tabItem.setText("Molecule");
 
-		Composite composite = new Composite(tabFolder, SWT.BORDER);
+		Composite composite = new Composite(tabFolder, SWT.NONE);
 		composite.setLayout(new FillLayout());
 		composite.setLayoutData(new GridData(GridData.FILL_BOTH));
 		createMoleculeUI(composite);
