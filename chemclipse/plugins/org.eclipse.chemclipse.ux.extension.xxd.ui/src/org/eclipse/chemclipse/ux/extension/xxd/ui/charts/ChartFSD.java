@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025 Lablicate GmbH.
+ * Copyright (c) 2025, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -73,12 +73,14 @@ public class ChartFSD extends LineChart {
 		primaryAxisSettingsX.setTitle(ExtensionMessages.wavelength);
 		primaryAxisSettingsX.setDecimalFormat(new DecimalFormat(("0.0##"), new DecimalFormatSymbols(Locale.ENGLISH)));
 		primaryAxisSettingsX.setVisible(true);
+		ChartSupport.themeAxisColors(primaryAxisSettingsX, ChartFSD.class.getName() + ".AxisX");
 
 		IPrimaryAxisSettings primaryAxisSettingsY = chartSettings.getPrimaryAxisSettingsY();
 		primaryAxisSettingsY.setTitle(yLabel);
 		primaryAxisSettingsY.setDecimalFormat(new DecimalFormat(("0.0#E0"), new DecimalFormatSymbols(Locale.ENGLISH)));
 		primaryAxisSettingsY.setGridLineStyle(LineStyle.NONE);
 		primaryAxisSettingsY.setVisible(true);
+		ChartSupport.themeAxisColors(primaryAxisSettingsY, ChartFSD.class.getName() + ".AxisY");
 	}
 
 	private void addSecondaryAxisSetProcessed(IChartSettings chartSettings, String yLabel) {
@@ -90,6 +92,7 @@ public class ChartFSD extends LineChart {
 		ISecondaryAxisSettings secondaryAxisSettingsY = new SecondaryAxisSettings("Relative " + yLabel + " [%]", new PercentageConverter(SWT.VERTICAL, true));
 		secondaryAxisSettingsY.setPosition(Position.Secondary);
 		secondaryAxisSettingsY.setDecimalFormat(new DecimalFormat(("0.00"), new DecimalFormatSymbols(Locale.ENGLISH)));
+		ChartSupport.themeAxisColors(secondaryAxisSettingsY, ChartFSD.class.getName() + ".AxisRelativeY");
 		chartSettings.getSecondaryAxisSettingsListY().add(secondaryAxisSettingsY);
 	}
 

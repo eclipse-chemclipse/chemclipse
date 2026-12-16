@@ -79,12 +79,14 @@ public class ChartVSD extends LineChart {
 		primaryAxisSettingsX.setPosition(Position.Primary);
 		primaryAxisSettingsX.setVisible(true);
 		primaryAxisSettingsX.setReversed(false);
+		ChartSupport.themeAxisColors(primaryAxisSettingsX, ChartVSD.class.getName() + ".AxisX");
 
 		IPrimaryAxisSettings primaryAxisSettingsY = chartSettings.getPrimaryAxisSettingsY();
 		primaryAxisSettingsY.setTitle("Light measured by detector");
 		primaryAxisSettingsY.setDecimalFormat(new DecimalFormat(("0.0#E0"), new DecimalFormatSymbols(Locale.ENGLISH)));
 		primaryAxisSettingsY.setVisible(true);
 		primaryAxisSettingsY.setReversed(false);
+		ChartSupport.themeAxisColors(primaryAxisSettingsY, ChartVSD.class.getName() + ".AxisY");
 	}
 
 	private void addSecondaryAxisSetRaw(IChartSettings chartSettings) {
@@ -96,6 +98,7 @@ public class ChartVSD extends LineChart {
 		ISecondaryAxisSettings secondaryAxisSettingsY = new SecondaryAxisSettings("Relative Transmission [%]", new PercentageConverter(SWT.VERTICAL, true));
 		secondaryAxisSettingsY.setPosition(Position.Secondary);
 		secondaryAxisSettingsY.setDecimalFormat(new DecimalFormat(("0"), new DecimalFormatSymbols(Locale.ENGLISH)));
+		ChartSupport.themeAxisColors(secondaryAxisSettingsY, ChartVSD.class.getName() + ".AxisRelativeY");
 		chartSettings.getSecondaryAxisSettingsListY().add(secondaryAxisSettingsY);
 	}
 
@@ -125,6 +128,7 @@ public class ChartVSD extends LineChart {
 		primaryAxisSettingsX.setDecimalFormat(new DecimalFormat(("0"), new DecimalFormatSymbols(Locale.ENGLISH)));
 		primaryAxisSettingsX.setVisible(true);
 		primaryAxisSettingsX.setReversed(true);
+		ChartSupport.themeAxisColors(primaryAxisSettingsX, ChartVSD.class.getName() + ".AxisX");
 
 		IPrimaryAxisSettings primaryAxisSettingsY = chartSettings.getPrimaryAxisSettingsY();
 		primaryAxisSettingsY.setTitle(yLabel);
@@ -132,6 +136,7 @@ public class ChartVSD extends LineChart {
 		primaryAxisSettingsY.setGridLineStyle(LineStyle.NONE);
 		primaryAxisSettingsY.setVisible(true);
 		primaryAxisSettingsY.setReversed(false);
+		ChartSupport.themeAxisColors(primaryAxisSettingsY, ChartVSD.class.getName() + ".AxisY");
 	}
 
 	private void addSecondaryAxisSetProcessed(IChartSettings chartSettings, String yLabel) {
@@ -143,6 +148,7 @@ public class ChartVSD extends LineChart {
 		ISecondaryAxisSettings secondaryAxisSettingsY = new SecondaryAxisSettings("Relative " + yLabel + " [%]", new PercentageConverter(SWT.VERTICAL, true));
 		secondaryAxisSettingsY.setPosition(Position.Secondary);
 		secondaryAxisSettingsY.setDecimalFormat(new DecimalFormat(("0"), new DecimalFormatSymbols(Locale.ENGLISH)));
+		ChartSupport.themeAxisColors(secondaryAxisSettingsY, ChartVSD.class.getName() + ".AxisRelativeY");
 		chartSettings.getSecondaryAxisSettingsListY().add(secondaryAxisSettingsY);
 	}
 

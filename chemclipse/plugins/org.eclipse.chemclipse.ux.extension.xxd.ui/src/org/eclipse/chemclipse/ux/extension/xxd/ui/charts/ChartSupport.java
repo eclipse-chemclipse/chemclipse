@@ -192,4 +192,15 @@ public class ChartSupport {
 		Font font = fontRegistry.get(part + ".Font");
 		axisSettings.setTitleFont(font);
 	}
+
+	/**
+	 * Applies only the theme colors {@code <part>.LineColor} and {@code <part>.GridColor},
+	 * so that dark.css can switch them, and keeps the title font of the chart.
+	 */
+	public static void themeAxisColors(IAxisSettings axisSettings, String part) {
+
+		ColorRegistry colorRegistry = PlatformUI.getWorkbench().getThemeManager().getCurrentTheme().getColorRegistry();
+		axisSettings.setColor(colorRegistry.get(part + ".LineColor"));
+		axisSettings.setGridColor(colorRegistry.get(part + ".GridColor"));
+	}
 }

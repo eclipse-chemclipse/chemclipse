@@ -172,10 +172,12 @@ public class ChartNMR extends LineChart {
 		primaryAxisSettingsX.setPosition(Position.Primary);
 		primaryAxisSettingsX.setVisible(false);
 		primaryAxisSettingsX.setReversed(false);
+		ChartSupport.themeAxisColors(primaryAxisSettingsX, ChartNMR.class.getName() + ".AxisX");
 
 		IPrimaryAxisSettings primaryAxisSettingsY = chartSettings.getPrimaryAxisSettingsY();
 		primaryAxisSettingsY.setTitle(ExtensionMessages.intensity);
 		primaryAxisSettingsY.setDecimalFormat(new DecimalFormat(("0.0#E0"), new DecimalFormatSymbols(Locale.ENGLISH)));
+		ChartSupport.themeAxisColors(primaryAxisSettingsY, ChartNMR.class.getName() + ".AxisY");
 	}
 
 	private void addSecondaryAxisSetRaw(IChartSettings chartSettings) {
@@ -187,6 +189,7 @@ public class ChartNMR extends LineChart {
 		ISecondaryAxisSettings secondaryAxisSettingsX1 = new SecondaryAxisSettings("t1 (sec)", new PassThroughConverter());
 		secondaryAxisSettingsX1.setPosition(Position.Primary);
 		secondaryAxisSettingsX1.setDecimalFormat(new DecimalFormat(("0.000"), new DecimalFormatSymbols(Locale.ENGLISH)));
+		ChartSupport.themeAxisColors(secondaryAxisSettingsX1, ChartNMR.class.getName() + ".AxisSecondaryX");
 		chartSettings.getSecondaryAxisSettingsListX().add(secondaryAxisSettingsX1);
 		/*
 		 * Y
@@ -194,6 +197,7 @@ public class ChartNMR extends LineChart {
 		ISecondaryAxisSettings secondaryAxisSettingsY = new SecondaryAxisSettings("Relative Intensity [%]", new PercentageConverter(SWT.VERTICAL, true));
 		secondaryAxisSettingsY.setPosition(Position.Secondary);
 		secondaryAxisSettingsY.setDecimalFormat(new DecimalFormat(("0.00"), new DecimalFormatSymbols(Locale.ENGLISH)));
+		ChartSupport.themeAxisColors(secondaryAxisSettingsY, ChartNMR.class.getName() + ".AxisRelativeY");
 		chartSettings.getSecondaryAxisSettingsListY().add(secondaryAxisSettingsY);
 	}
 
@@ -229,11 +233,13 @@ public class ChartNMR extends LineChart {
 			primaryAxisSettingsX.setGridLineStyle(LineStyle.NONE);
 		}
 		primaryAxisSettingsX.setExtraSpaceTitle(10);
+		ChartSupport.themeAxisColors(primaryAxisSettingsX, ChartNMR.class.getName() + ".AxisX");
 
 		IPrimaryAxisSettings primaryAxisSettingsY = chartSettings.getPrimaryAxisSettingsY();
 		primaryAxisSettingsY.setTitle(ExtensionMessages.intensity);
 		primaryAxisSettingsY.setDecimalFormat(new DecimalFormat(("0.0#E0"), new DecimalFormatSymbols(Locale.ENGLISH)));
 		primaryAxisSettingsY.setGridLineStyle(LineStyle.NONE);
+		ChartSupport.themeAxisColors(primaryAxisSettingsY, ChartNMR.class.getName() + ".AxisY");
 	}
 
 	private void addSecondaryAxisSetProcessed(IChartSettings chartSettings) {
@@ -246,6 +252,7 @@ public class ChartNMR extends LineChart {
 			secondaryAxisSettingsX1.setVisible(true);
 			secondaryAxisSettingsX1.setReversed(PROCESSED_AXIS_REVERSED);
 			secondaryAxisSettingsX1.setExtraSpaceTitle(10);
+			ChartSupport.themeAxisColors(secondaryAxisSettingsX1, ChartNMR.class.getName() + ".AxisSecondaryX");
 			chartSettings.getSecondaryAxisSettingsListX().add(secondaryAxisSettingsX1);
 		}
 		/*
@@ -254,6 +261,7 @@ public class ChartNMR extends LineChart {
 		ISecondaryAxisSettings secondaryAxisSettingsY = new SecondaryAxisSettings("Relative Intensity [%]", new PercentageConverter(SWT.VERTICAL, true));
 		secondaryAxisSettingsY.setPosition(Position.Secondary);
 		secondaryAxisSettingsY.setDecimalFormat(new DecimalFormat(("0.00"), new DecimalFormatSymbols(Locale.ENGLISH)));
+		ChartSupport.themeAxisColors(secondaryAxisSettingsY, ChartNMR.class.getName() + ".AxisRelativeY");
 		chartSettings.getSecondaryAxisSettingsListY().add(secondaryAxisSettingsY);
 	}
 

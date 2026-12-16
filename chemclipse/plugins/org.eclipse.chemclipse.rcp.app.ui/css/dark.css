@@ -304,3 +304,107 @@ ColorDefinition#org-eclipse-chemclipse-ux-extension-ui-charts-TargetReferenceLab
 ColorDefinition#org-eclipse-chemclipse-ux-extension-ui-charts-TargetReferenceLabelMarker-IdColor {
   color: #FFFFFF;
 }
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChartVSD-AxisX-LineColor {
+  color: #fcfcf7;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChartVSD-AxisX-GridColor {
+  color: #404040;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChartVSD-AxisY-LineColor {
+  color: #fcfcf7;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChartVSD-AxisY-GridColor {
+  color: #404040;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChartVSD-AxisRelativeY-LineColor {
+  color: #fcfcf7;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChartVSD-AxisRelativeY-GridColor {
+  color: #404040;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChartFSD-AxisX-LineColor {
+  color: #fcfcf7;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChartFSD-AxisX-GridColor {
+  color: #404040;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChartFSD-AxisY-LineColor {
+  color: #fcfcf7;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChartFSD-AxisY-GridColor {
+  color: #404040;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChartFSD-AxisRelativeY-LineColor {
+  color: #fcfcf7;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChartFSD-AxisRelativeY-GridColor {
+  color: #404040;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChartWSD-AxisX-LineColor {
+  color: #fcfcf7;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChartWSD-AxisX-GridColor {
+  color: #404040;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChartWSD-AxisY-LineColor {
+  color: #fcfcf7;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChartWSD-AxisY-GridColor {
+  color: #404040;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChartWSD-AxisRelativeY-LineColor {
+  color: #fcfcf7;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChartWSD-AxisRelativeY-GridColor {
+  color: #404040;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChartNMR-AxisX-LineColor {
+  color: #fcfcf7;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChartNMR-AxisX-GridColor {
+  color: #404040;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChartNMR-AxisSecondaryX-LineColor {
+  color: #fcfcf7;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChartNMR-AxisSecondaryX-GridColor {
+  color: #404040;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChartNMR-AxisY-LineColor {
+  color: #fcfcf7;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChartNMR-AxisY-GridColor {
+  color: #404040;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChartNMR-AxisRelativeY-LineColor {
+  color: #fcfcf7;
+}
+
+ColorDefinition#org-eclipse-chemclipse-ux-extension-xxd-ui-charts-ChartNMR-AxisRelativeY-GridColor {
+  color: #404040;
+}
