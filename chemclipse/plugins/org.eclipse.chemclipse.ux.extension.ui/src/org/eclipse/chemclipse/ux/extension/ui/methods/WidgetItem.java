@@ -70,6 +70,7 @@ public class WidgetItem {
 	private Object currentSelection;
 	private Label label;
 	private SettingsPropertyState settingsPropertyState;
+	private boolean specificControl;
 
 	public WidgetItem(InputValue inputValue, Object currentSelection) {
 
@@ -84,6 +85,13 @@ public class WidgetItem {
 
 	public void restoreDefaults() {
 
+		if(specificControl) {
+			/*
+			 * Widgets created by an IAnnotationWidgetService have their own
+			 * structure and value type, so the generic reset can't handle them.
+			 */
+			return;
+		}
 		restoreDefaults(control);
 	}
 
@@ -531,6 +539,7 @@ public class WidgetItem {
 			if(object instanceof IAnnotationWidgetService annotationWidgetService) {
 				Class<?> supportedClass = annotationWidgetService.getSupportedClass();
 				if(supportedClass.equals(rawType)) {
+					specificControl = true;
 					return annotationWidgetService.createWidget(parent, inputValue.getDescription(), currentSelection);
 				}
 			}
