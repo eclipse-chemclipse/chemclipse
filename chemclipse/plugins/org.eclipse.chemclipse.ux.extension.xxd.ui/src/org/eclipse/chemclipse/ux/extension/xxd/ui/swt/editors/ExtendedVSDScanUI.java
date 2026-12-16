@@ -585,7 +585,7 @@ public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
 
 	private void createScanChart(Composite parent) {
 
-		chartVSD = new ChartVSD(parent, SWT.BORDER, showAbsorbance);
+		chartVSD = new ChartVSD(parent, SWT.NONE, showAbsorbance);
 		chartVSD.setLayoutData(new GridData(GridData.FILL_BOTH));
 		/*
 		 * Chart Settings
