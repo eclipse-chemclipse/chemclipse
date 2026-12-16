@@ -61,6 +61,7 @@ import org.eclipse.swt.SWT;
 import org.eclipse.swt.events.SelectionAdapter;
 import org.eclipse.swt.events.SelectionEvent;
 import org.eclipse.swt.graphics.Color;
+import org.eclipse.swt.layout.FillLayout;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.layout.GridLayout;
 import org.eclipse.swt.widgets.Button;
@@ -433,10 +434,13 @@ public class ExtendedVSDScanUI extends Composite implements IExtendedPartUI {
 
 	private void createControl() {
 
-		setLayout(new GridLayout(1, true));
+		setLayout(new FillLayout());
 
-		createToolbarMain(this);
-		createScanChart(this);
+		Composite composite = new Composite(this, SWT.NONE);
+		composite.setLayout(new GridLayout(1, true));
+
+		createToolbarMain(composite);
+		createScanChart(composite);
 	}
 
 	private void createToolbarMain(Composite parent) {
