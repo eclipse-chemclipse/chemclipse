@@ -136,7 +136,7 @@ public class ExtendedPenaltyCalculationUI extends Composite implements IExtended
 
 	private void createChart(Composite parent) {
 
-		PenaltyCalculationChart penaltyCalculationChart = new PenaltyCalculationChart(parent, SWT.BORDER);
+		PenaltyCalculationChart penaltyCalculationChart = new PenaltyCalculationChart(parent, SWT.NONE);
 		penaltyCalculationChart.setLayoutData(new GridData(GridData.FILL_BOTH));
 
 		chartControl.set(penaltyCalculationChart);

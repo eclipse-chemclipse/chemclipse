@@ -524,7 +524,7 @@ public class ExtendedPeakDetectorUI extends Composite implements IExtendedPartUI
 
 	private void createChromatogramChart(Composite parent) {
 
-		ChromatogramChart chromatogramChart = new ChromatogramChart(parent, SWT.BORDER);
+		ChromatogramChart chromatogramChart = new ChromatogramChart(parent, SWT.NONE);
 		chromatogramChart.setLayoutData(new GridData(GridData.FILL_BOTH));
 		/*
 		 * Get the default cursor.

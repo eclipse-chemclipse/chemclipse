@@ -302,7 +302,7 @@ public class ExtendedPeakTracesUI extends Composite implements IExtendedPartUI {
 
 	private void createPeakChart(Composite parent) {
 
-		PeakTracesUI peakTracesUI = new PeakTracesUI(parent, SWT.BORDER);
+		PeakTracesUI peakTracesUI = new PeakTracesUI(parent, SWT.NONE);
 		peakTracesUI.setLayoutData(new GridData(GridData.FILL_BOTH));
 
 		BaseChart baseChart = peakTracesUI.getBaseChart();

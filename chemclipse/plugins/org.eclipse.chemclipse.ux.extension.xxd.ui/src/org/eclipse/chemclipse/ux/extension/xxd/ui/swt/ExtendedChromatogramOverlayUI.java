@@ -666,7 +666,7 @@ public class ExtendedChromatogramOverlayUI extends Composite implements IExtende
 
 	private void createOverlayChart(Composite parent) {
 
-		ChromatogramRulerChart chromatogramRulerChart = new ChromatogramRulerChart(parent, SWT.BORDER);
+		ChromatogramRulerChart chromatogramRulerChart = new ChromatogramRulerChart(parent, SWT.NONE);
 		chromatogramRulerChart.setLayoutData(new GridData(GridData.FILL_BOTH));
 		chromatogramRulerChart.setFileName("Overlay");
 		/*
