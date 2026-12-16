@@ -209,7 +209,7 @@ public class ExtendedFSDScanUI extends Composite implements IExtendedPartUI {
 
 	private void createScanChart(Composite parent) {
 
-		chartFSD = new ChartFSD(parent, SWT.BORDER);
+		chartFSD = new ChartFSD(parent, SWT.NONE);
 		chartFSD.setLayoutData(new GridData(GridData.FILL_BOTH));
 		/*
 		 * Chart Settings

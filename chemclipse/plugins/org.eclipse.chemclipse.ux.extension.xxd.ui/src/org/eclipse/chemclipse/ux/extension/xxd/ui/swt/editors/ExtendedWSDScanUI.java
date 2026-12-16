@@ -208,7 +208,7 @@ public class ExtendedWSDScanUI extends Composite implements IExtendedPartUI {
 
 	private void createScanChart(Composite parent) {
 
-		chartWSD = new ChartWSD(parent, SWT.BORDER, showAbsorbance);
+		chartWSD = new ChartWSD(parent, SWT.NONE, showAbsorbance);
 		chartWSD.setLayoutData(new GridData(GridData.FILL_BOTH));
 		/*
 		 * Chart Settings
