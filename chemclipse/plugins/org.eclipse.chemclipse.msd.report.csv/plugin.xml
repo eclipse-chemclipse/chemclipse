@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <extension
+         point="org.eclipse.chemclipse.msd.report.massSpectraReportSupplier">
+      <MassSpectraReportSupplier
+            description="Reports the identification targets of mass spectra as comma separated values."
+            fileExtension=".csv"
+            fileName="MassSpectraTargets"
+            id="org.eclipse.chemclipse.msd.report.csv.targets"
+            reportGenerator="org.eclipse.chemclipse.msd.report.csv.core.MassSpectraTargetsReport"
+            reportName="Targets Report (*.csv)"
+            reportSettings="org.eclipse.chemclipse.msd.report.csv.settings.MassSpectraTargetsReportSettings">
+      </MassSpectraReportSupplier>
+   </extension>
+</plugin>
