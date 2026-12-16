@@ -194,7 +194,7 @@ public class ExtendedSubtractScanUI extends Composite implements IExtendedPartUI
 		composite.setLayout(new GridLayout(1, true));
 		tabItem.setControl(composite);
 
-		ScanChartUI scanChartUI = new ScanChartUI(composite, SWT.BORDER);
+		ScanChartUI scanChartUI = new ScanChartUI(composite, SWT.NONE);
 		scanChartUI.setLayoutData(new GridData(GridData.FILL_BOTH));
 		scanChartControl.set(scanChartUI);
 	}

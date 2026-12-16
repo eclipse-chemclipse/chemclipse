@@ -443,7 +443,7 @@ public class ChromatogramHeatmapUI extends Composite implements IExtendedPartUI 
 
 	private Canvas createCanvas(Composite parent) {
 
-		Canvas canvas = new Canvas(parent, SWT.FILL | SWT.BORDER);
+		Canvas canvas = new Canvas(parent, SWT.NONE);
 		canvas.setLayoutData(new GridData(GridData.FILL_BOTH));
 		canvas.setBackground(ChartSupport.getThemeColor(ChromatogramHeatmapUI.class.getName() + ".BackgroundColor"));
 

@@ -229,7 +229,7 @@ public class ExtendedCombinedScanUI extends Composite implements IExtendedPartUI
 		composite.setLayout(new GridLayout(1, true));
 		tabItem.setControl(composite);
 
-		scanChartUI = new ScanChartUI(composite, SWT.BORDER);
+		scanChartUI = new ScanChartUI(composite, SWT.NONE);
 		scanChartUI.setLayoutData(new GridData(GridData.FILL_BOTH));
 	}
 

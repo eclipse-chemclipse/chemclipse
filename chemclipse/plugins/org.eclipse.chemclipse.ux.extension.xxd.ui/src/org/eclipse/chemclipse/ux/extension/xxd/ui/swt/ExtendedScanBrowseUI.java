@@ -284,7 +284,7 @@ public class ExtendedScanBrowseUI extends Composite implements IExtendedPartUI {
 
 	private ScanChartUI createScanChart(Composite parent) {
 
-		ScanChartUI scanChartUI = new ScanChartUI(parent, SWT.BORDER);
+		ScanChartUI scanChartUI = new ScanChartUI(parent, SWT.NONE);
 		scanChartUI.setLayoutData(new GridData(GridData.FILL_BOTH));
 		return scanChartUI;
 	}

@@ -146,7 +146,7 @@ public class ExtendedBaselineUI extends Composite implements IExtendedPartUI {
 
 	private void createOverlayChart(Composite parent) {
 
-		ChromatogramChart chromatogramChart = new ChromatogramChart(parent, SWT.BORDER);
+		ChromatogramChart chromatogramChart = new ChromatogramChart(parent, SWT.NONE);
 		chromatogramChart.setLayoutData(new GridData(GridData.FILL_BOTH));
 		IChartSettings chartSettings = chromatogramChart.getChartSettings();
 		chartSettings.setCreateMenu(true);

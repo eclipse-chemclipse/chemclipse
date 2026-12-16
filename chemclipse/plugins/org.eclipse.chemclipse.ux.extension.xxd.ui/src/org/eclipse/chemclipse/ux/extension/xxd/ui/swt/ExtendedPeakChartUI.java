@@ -444,7 +444,7 @@ public class ExtendedPeakChartUI extends Composite implements IExtendedPartUI {
 
 	private void createPeakChart(Composite parent) {
 
-		peakChart = new PeakChartUI(parent, SWT.BORDER);
+		peakChart = new PeakChartUI(parent, SWT.NONE);
 		peakChart.setLayoutData(new GridData(GridData.FILL_BOTH));
 		/*
 		 * Chart Settings
