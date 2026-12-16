@@ -43,13 +43,13 @@ import org.eclipse.swt.events.MouseAdapter;
 import org.eclipse.swt.events.MouseEvent;
 import org.eclipse.swt.events.SelectionAdapter;
 import org.eclipse.swt.events.SelectionEvent;
+import org.eclipse.swt.layout.FillLayout;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.layout.GridLayout;
 import org.eclipse.swt.widgets.Button;
 import org.eclipse.swt.widgets.Combo;
 import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.DirectoryDialog;
-import org.eclipse.swt.widgets.Display;
 import org.eclipse.swt.widgets.Table;
 
 public class ExtendedSequenceExplorerUI extends Composite implements IExtendedPartUI {
@@ -79,12 +79,14 @@ public class ExtendedSequenceExplorerUI extends Composite implements IExtendedPa
 
 	private void createControl() {
 
-		setLayout(new GridLayout(1, true));
-		setBackground(Display.getDefault().getSystemColor(SWT.COLOR_WIDGET_BACKGROUND));
+		setLayout(new FillLayout());
 
-		createToolbarMain(this);
-		toolbarSearch = createToolbarSearch(this);
-		createSequenceSelection(this);
+		Composite composite = new Composite(this, SWT.NONE);
+		composite.setLayout(new GridLayout(1, true));
+
+		createToolbarMain(composite);
+		toolbarSearch = createToolbarSearch(composite);
+		createSequenceSelection(composite);
 
 		PartSupport.setCompositeVisibility(toolbarSearch, false);
 		applySettings();
