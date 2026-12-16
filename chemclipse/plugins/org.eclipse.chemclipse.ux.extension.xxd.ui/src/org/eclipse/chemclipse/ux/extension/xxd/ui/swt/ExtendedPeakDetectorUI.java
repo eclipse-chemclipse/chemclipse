@@ -66,6 +66,7 @@ import org.eclipse.swt.events.SelectionEvent;
 import org.eclipse.swt.graphics.Color;
 import org.eclipse.swt.graphics.Cursor;
 import org.eclipse.swt.graphics.Point;
+import org.eclipse.swt.layout.FillLayout;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.layout.GridLayout;
 import org.eclipse.swt.widgets.Button;
@@ -376,11 +377,14 @@ public class ExtendedPeakDetectorUI extends Composite implements IExtendedPartUI
 
 	private void createControl() {
 
-		setLayout(new GridLayout(1, true));
+		setLayout(new FillLayout());
 
-		createToolbarMain(this);
-		createToolbarInfo(this);
-		createChromatogramChart(this);
+		Composite composite = new Composite(this, SWT.NONE);
+		composite.setLayout(new GridLayout(1, true));
+
+		createToolbarMain(composite);
+		createToolbarInfo(composite);
+		createChromatogramChart(composite);
 
 		initialize();
 	}

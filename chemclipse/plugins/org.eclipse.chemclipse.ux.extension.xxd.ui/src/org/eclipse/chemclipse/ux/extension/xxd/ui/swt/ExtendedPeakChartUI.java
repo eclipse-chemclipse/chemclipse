@@ -49,6 +49,7 @@ import org.eclipse.swt.SWT;
 import org.eclipse.swt.events.SelectionAdapter;
 import org.eclipse.swt.events.SelectionEvent;
 import org.eclipse.swt.graphics.Point;
+import org.eclipse.swt.layout.FillLayout;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.layout.GridLayout;
 import org.eclipse.swt.widgets.Button;
@@ -207,11 +208,14 @@ public class ExtendedPeakChartUI extends Composite implements IExtendedPartUI {
 
 	private void createControl() {
 
-		setLayout(new GridLayout(1, true));
+		setLayout(new FillLayout());
 
-		createToolbarMain(this);
-		toolbarInfo = createToolbarInfo(this);
-		createPeakChart(this);
+		Composite composite = new Composite(this, SWT.NONE);
+		composite.setLayout(new GridLayout(1, true));
+
+		createToolbarMain(composite);
+		toolbarInfo = createToolbarInfo(composite);
+		createPeakChart(composite);
 
 		PartSupport.setCompositeVisibility(toolbarInfo, true);
 	}

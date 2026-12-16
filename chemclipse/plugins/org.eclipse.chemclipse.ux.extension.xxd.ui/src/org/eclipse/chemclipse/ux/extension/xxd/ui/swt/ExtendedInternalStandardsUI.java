@@ -49,6 +49,7 @@ import org.eclipse.swt.events.KeyAdapter;
 import org.eclipse.swt.events.KeyEvent;
 import org.eclipse.swt.events.SelectionAdapter;
 import org.eclipse.swt.events.SelectionEvent;
+import org.eclipse.swt.layout.FillLayout;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.layout.GridLayout;
 import org.eclipse.swt.widgets.Button;
@@ -147,13 +148,16 @@ public class ExtendedInternalStandardsUI extends Composite implements IExtendedP
 
 	private void createControl() {
 
-		setLayout(new GridLayout(1, true));
+		setLayout(new FillLayout());
 
-		createToolbarMain(this);
-		toolbarInfo = createToolbarInfo(this);
-		toolbarModify = createToolbarModify(this);
-		toolbarAdd = createToolbarAdd(this);
-		createInternalStandardsList(this);
+		Composite composite = new Composite(this, SWT.NONE);
+		composite.setLayout(new GridLayout(1, true));
+
+		createToolbarMain(composite);
+		toolbarInfo = createToolbarInfo(composite);
+		toolbarModify = createToolbarModify(composite);
+		toolbarAdd = createToolbarAdd(composite);
+		createInternalStandardsList(composite);
 
 		PartSupport.setCompositeVisibility(toolbarInfo, true);
 		PartSupport.setCompositeVisibility(toolbarModify, false);

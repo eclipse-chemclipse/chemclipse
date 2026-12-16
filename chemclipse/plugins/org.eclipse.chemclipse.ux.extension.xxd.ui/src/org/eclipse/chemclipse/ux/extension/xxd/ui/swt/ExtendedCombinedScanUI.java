@@ -65,6 +65,8 @@ import org.eclipse.swt.events.MouseAdapter;
 import org.eclipse.swt.events.MouseEvent;
 import org.eclipse.swt.events.SelectionAdapter;
 import org.eclipse.swt.events.SelectionEvent;
+import org.eclipse.swt.graphics.Color;
+import org.eclipse.swt.layout.FillLayout;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.layout.GridLayout;
 import org.eclipse.swt.widgets.Button;
@@ -150,11 +152,14 @@ public class ExtendedCombinedScanUI extends Composite implements IExtendedPartUI
 
 	private void createControl() {
 
-		setLayout(new GridLayout(1, true));
+		setLayout(new FillLayout());
 
-		createToolbarMain(this);
-		createToolbarInfo(this);
-		createTabFolderSection(this);
+		Composite composite = new Composite(this, SWT.NONE);
+		composite.setLayout(new GridLayout(1, true));
+
+		createToolbarMain(composite);
+		createToolbarInfo(composite);
+		createTabFolderSection(composite);
 
 		initialize();
 	}
@@ -201,7 +206,6 @@ public class ExtendedCombinedScanUI extends Composite implements IExtendedPartUI
 		composite.setLayout(new GridLayout(1, true));
 
 		tabFolder = new TabFolder(composite, SWT.BOTTOM);
-		tabFolder.setBackground(getDisplay().getSystemColor(SWT.COLOR_LIST_BACKGROUND));
 		tabFolder.setLayoutData(new GridData(GridData.FILL_BOTH));
 		tabFolder.addSelectionListener(new SelectionAdapter() {
 
@@ -234,7 +238,6 @@ public class ExtendedCombinedScanUI extends Composite implements IExtendedPartUI
 		TabItem tabItem = new TabItem(tabFolder, SWT.NONE);
 		tabItem.setText("Table");
 		Composite composite = new Composite(tabFolder, SWT.NONE);
-		composite.setBackground(getDisplay().getSystemColor(SWT.COLOR_WIDGET_BACKGROUND));
 		composite.setLayout(new GridLayout(1, true));
 		tabItem.setControl(composite);
 
@@ -247,7 +250,6 @@ public class ExtendedCombinedScanUI extends Composite implements IExtendedPartUI
 		TabItem tabItem = new TabItem(tabFolder, SWT.NONE);
 		tabItem.setText("Targets");
 		Composite composite = new Composite(tabFolder, SWT.NONE);
-		composite.setBackground(getDisplay().getSystemColor(SWT.COLOR_WIDGET_BACKGROUND));
 		composite.setLayout(new GridLayout(1, true));
 		tabItem.setControl(composite);
 
@@ -342,7 +344,7 @@ public class ExtendedCombinedScanUI extends Composite implements IExtendedPartUI
 
 		label.setText(message);
 		if("".equals(message)) {
-			label.setBackground(getBackground());
+			label.setBackground((Color) null);
 		} else {
 			label.setBackground(Colors.LIGHT_YELLOW);
 		}

@@ -61,6 +61,7 @@ import org.eclipse.swt.dnd.Transfer;
 import org.eclipse.swt.events.SelectionAdapter;
 import org.eclipse.swt.events.SelectionEvent;
 import org.eclipse.swt.graphics.Image;
+import org.eclipse.swt.layout.FillLayout;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.layout.GridLayout;
 import org.eclipse.swt.widgets.Button;
@@ -132,12 +133,15 @@ public class ExtendedPeakTracesUI extends Composite implements IExtendedPartUI {
 
 	private void createControl() {
 
-		GridLayout gridLayout = new GridLayout(1, true);
-		setLayout(gridLayout);
+		setLayout(new FillLayout());
 
-		createToolbarMain(this);
-		createToolbarInfo(this);
-		createPeakChart(this);
+		Composite composite = new Composite(this, SWT.NONE);
+		GridLayout gridLayout = new GridLayout(1, true);
+		composite.setLayout(gridLayout);
+
+		createToolbarMain(composite);
+		createToolbarInfo(composite);
+		createPeakChart(composite);
 
 		initialize();
 	}
