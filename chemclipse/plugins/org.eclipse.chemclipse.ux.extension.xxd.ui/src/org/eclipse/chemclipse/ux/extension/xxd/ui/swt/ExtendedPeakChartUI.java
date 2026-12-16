@@ -204,6 +204,7 @@ public class ExtendedPeakChartUI extends Composite implements IExtendedPartUI {
 		} else {
 			peakChart.setInput(peakSplitted1, peakSplitted2);
 		}
+		adjustAxisSettings();
 	}
 
 	private void createControl() {
@@ -472,7 +473,6 @@ public class ExtendedPeakChartUI extends Composite implements IExtendedPartUI {
 	private void applySettings() {
 
 		updatePeaks();
-		adjustAxisSettings();
 	}
 
 	private void setDetectionType(String detectionType) {
