@@ -103,7 +103,9 @@ public class WidgetItem {
 		} else if(control instanceof Text text) {
 			text.setText((String)inputValue.getDefaultValue());
 		} else if(control instanceof Button button) {
-			button.setSelection(Boolean.valueOf((String)inputValue.getDefaultValue()));
+			if((button.getStyle() & SWT.CHECK) != 0) {
+				button.setSelection(Boolean.parseBoolean(String.valueOf(inputValue.getDefaultValue())));
+			}
 		} else if(control instanceof Combo combo) {
 			Object enumValue = getEnumFrom(inputValue.getDefaultValue(), inputValue.getRawType());
 			if(enumValue instanceof ILabel labeledEnum) {
