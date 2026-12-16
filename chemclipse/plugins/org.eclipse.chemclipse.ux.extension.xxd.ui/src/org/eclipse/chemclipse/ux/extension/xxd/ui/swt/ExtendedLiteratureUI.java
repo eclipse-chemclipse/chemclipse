@@ -37,6 +37,7 @@ import org.eclipse.jface.viewers.StructuredSelection;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.events.SelectionAdapter;
 import org.eclipse.swt.events.SelectionEvent;
+import org.eclipse.swt.layout.FillLayout;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.layout.GridLayout;
 import org.eclipse.swt.widgets.Button;
@@ -77,16 +78,19 @@ public class ExtendedLiteratureUI extends Composite implements IExtendedPartUI {
 
 	private void createControl() {
 
+		setLayout(new FillLayout());
+
+		Composite composite = new Composite(this, SWT.NONE);
 		GridLayout gridLayout = new GridLayout(1, true);
 		gridLayout.marginWidth = 0;
 		gridLayout.marginLeft = 0;
 		gridLayout.marginRight = 0;
-		setLayout(gridLayout);
+		composite.setLayout(gridLayout);
 
-		createToolbarMain(this);
-		createToolbarInfo(this);
-		createToolbarSearch(this);
-		createDataSection(this);
+		createToolbarMain(composite);
+		createToolbarInfo(composite);
+		createToolbarSearch(composite);
+		createDataSection(composite);
 
 		initialize();
 	}

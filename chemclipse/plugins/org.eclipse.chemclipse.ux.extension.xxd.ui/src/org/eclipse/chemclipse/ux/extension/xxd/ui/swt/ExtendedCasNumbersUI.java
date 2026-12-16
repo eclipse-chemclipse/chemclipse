@@ -19,6 +19,7 @@ import org.eclipse.chemclipse.model.identifier.ILibraryInformation;
 import org.eclipse.chemclipse.swt.ui.components.SearchSupportUI;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.preferences.PreferencePage;
 import org.eclipse.swt.SWT;
+import org.eclipse.swt.layout.FillLayout;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.layout.GridLayout;
 import org.eclipse.swt.widgets.Button;
@@ -50,16 +51,19 @@ public class ExtendedCasNumbersUI extends LibraryInformationComposite {
 
 	private void createControl() {
 
+		setLayout(new FillLayout());
+
+		Composite composite = new Composite(this, SWT.NONE);
 		GridLayout gridLayout = new GridLayout(1, true);
 		gridLayout.marginWidth = 0;
 		gridLayout.marginLeft = 0;
 		gridLayout.marginRight = 0;
-		setLayout(gridLayout);
+		composite.setLayout(gridLayout);
 
-		createToolbarMain(this);
-		createToolbarInfo(this);
-		createToolbarSearch(this);
-		createTableSection(this);
+		createToolbarMain(composite);
+		createToolbarInfo(composite);
+		createToolbarSearch(composite);
+		createTableSection(composite);
 
 		initialize();
 	}

@@ -85,6 +85,7 @@ import org.eclipse.swt.events.MouseEvent;
 import org.eclipse.swt.events.SelectionAdapter;
 import org.eclipse.swt.events.SelectionEvent;
 import org.eclipse.swt.graphics.Color;
+import org.eclipse.swt.layout.FillLayout;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.layout.GridLayout;
 import org.eclipse.swt.widgets.Button;
@@ -399,13 +400,16 @@ public class ExtendedComparisonScanUI extends Composite implements IExtendedPart
 
 	private void createControl() {
 
-		setLayout(new GridLayout(1, true));
+		setLayout(new FillLayout());
 
-		createToolbarMain(this);
-		createToolbarInfoTop(this);
-		createToolbarHybridSearch(this);
-		createTabFolderCharts(this);
-		createToolbarInfoBottom(this);
+		Composite composite = new Composite(this, SWT.NONE);
+		composite.setLayout(new GridLayout(1, true));
+
+		createToolbarMain(composite);
+		createToolbarInfoTop(composite);
+		createToolbarHybridSearch(composite);
+		createTabFolderCharts(composite);
+		createToolbarInfoBottom(composite);
 
 		initialize();
 	}
