@@ -101,7 +101,8 @@ public class WidgetItem {
 				}
 			}
 		} else if(control instanceof Text text) {
-			text.setText((String)inputValue.getDefaultValue());
+			Object defaultValue = inputValue.getDefaultValue();
+			text.setText(defaultValue == null ? "" : defaultValue.toString());
 		} else if(control instanceof Button button) {
 			if((button.getStyle() & SWT.CHECK) != 0) {
 				button.setSelection(Boolean.parseBoolean(String.valueOf(inputValue.getDefaultValue())));
