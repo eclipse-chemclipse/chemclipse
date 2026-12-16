@@ -98,10 +98,9 @@ public class ExtendedSequenceExplorerUI extends Composite implements IExtendedPa
 		GridData gridData = new GridData(GridData.FILL_HORIZONTAL);
 		gridData.horizontalAlignment = SWT.END;
 		composite.setLayoutData(gridData);
-		composite.setLayout(new GridLayout(3, false));
+		composite.setLayout(new GridLayout(2, false));
 
 		createButtonToggleToolbarSearch(composite);
-		createResetButton(composite);
 		createSettingsButton(composite);
 	}
 
@@ -121,21 +120,6 @@ public class ExtendedSequenceExplorerUI extends Composite implements IExtendedPa
 		});
 
 		return button;
-	}
-
-	private void createResetButton(Composite parent) {
-
-		Button button = new Button(parent, SWT.PUSH);
-		button.setToolTipText("Reset the sequence file editor.");
-		button.setImage(ApplicationImageFactory.getInstance().getImage(IApplicationImage.IMAGE_RESET, IApplicationImageProvider.SIZE_16x16));
-		button.addSelectionListener(new SelectionAdapter() {
-
-			@Override
-			public void widgetSelected(SelectionEvent e) {
-
-				// TODO
-			}
-		});
 	}
 
 	private void createSettingsButton(Composite parent) {
