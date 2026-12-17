@@ -62,6 +62,22 @@ public class MassSpectraReader extends AbstractMassSpectraReader {
 
 	private static final Logger logger = Logger.getLogger(MassSpectraReader.class);
 
+	private final boolean library;
+
+	public MassSpectraReader() {
+
+		this(false);
+	}
+
+	/**
+	 * @param library
+	 *            true to read library mass spectra for a database, false for standalone mass spectra
+	 */
+	public MassSpectraReader(boolean library) {
+
+		this.library = library;
+	}
+
 	@Override
 	public IMassSpectra read(File file, IProgressMonitor monitor) throws IOException {
 
@@ -69,31 +85,10 @@ public class MassSpectraReader extends AbstractMassSpectraReader {
 		try {
 			Spectrum spectrum = RootElement.getSpectrum(file);
 			if(spectrum.getType() == SpectrumType.MASS_SPECTRUM) {
-				PeakList peakList = spectrum.getPeakList();
-				if(peakList != null) {
-					IStandaloneMassSpectrum massSpectrum = new StandaloneMassSpectrum();
-					massSpectrum.setFile(file);
-					massSpectrum.setMassSpectrumType(MassSpectrumType.PROFILE);
-					readIons(spectrum, massSpectrum);
-					readPeaks(peakList, massSpectrum);
-					massSpectra.addMassSpectrum(massSpectrum);
+				if(library) {
+					massSpectra.addMassSpectrum(readLibraryMassSpectrum(spectrum));
 				} else {
-					IVendorLibraryMassSpectrum massSpectrum = new VendorLibraryMassSpectrum();
-					readIons(spectrum, massSpectrum);
-					massSpectrum.setIdentifier(spectrum.getId());
-					MetadataList metadataList = spectrum.getMetadataList();
-					if(metadataList != null) {
-						for(Metadata metadata : metadataList.getMetadata()) {
-							if(metadata.getName().equals("dc:origin")) {
-								massSpectrum.getLibraryInformation().setContributor(metadata.getValue());
-							}
-						}
-					}
-					Sample sample = spectrum.getSample();
-					if(sample != null) {
-						readSample(sample, massSpectrum);
-					}
-					massSpectra.addMassSpectrum(massSpectrum);
+					massSpectra.addMassSpectrum(readStandaloneMassSpectrum(spectrum, file));
 				}
 			}
 		} catch(SAXException | IOException | JAXBException
@@ -101,6 +96,40 @@ public class MassSpectraReader extends AbstractMassSpectraReader {
 			logger.warn(e);
 		}
 		return massSpectra;
+	}
+
+	private IStandaloneMassSpectrum readStandaloneMassSpectrum(Spectrum spectrum, File file) {
+
+		IStandaloneMassSpectrum massSpectrum = new StandaloneMassSpectrum();
+		massSpectrum.setFile(file);
+		massSpectrum.setIdentifier(spectrum.getId());
+		readIons(spectrum, massSpectrum);
+		PeakList peakList = spectrum.getPeakList();
+		if(peakList != null) {
+			massSpectrum.setMassSpectrumType(MassSpectrumType.PROFILE);
+			readPeaks(peakList, massSpectrum);
+		}
+		return massSpectrum;
+	}
+
+	private IVendorLibraryMassSpectrum readLibraryMassSpectrum(Spectrum spectrum) {
+
+		IVendorLibraryMassSpectrum massSpectrum = new VendorLibraryMassSpectrum();
+		massSpectrum.setIdentifier(spectrum.getId());
+		readIons(spectrum, massSpectrum);
+		MetadataList metadataList = spectrum.getMetadataList();
+		if(metadataList != null) {
+			for(Metadata metadata : metadataList.getMetadata()) {
+				if(metadata.getName().equals("dc:origin")) {
+					massSpectrum.getLibraryInformation().setContributor(metadata.getValue());
+				}
+			}
+		}
+		Sample sample = spectrum.getSample();
+		if(sample != null) {
+			readSample(sample, massSpectrum);
+		}
+		return massSpectrum;
 	}
 
 	private void readIons(Spectrum spectrum, IScanMSD scanMSD) {

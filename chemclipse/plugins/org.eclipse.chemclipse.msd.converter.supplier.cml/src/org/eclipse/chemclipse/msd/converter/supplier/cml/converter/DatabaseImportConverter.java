@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2025 Lablicate GmbH.
+ * Copyright (c) 2024, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -46,7 +46,7 @@ public class DatabaseImportConverter extends AbstractDatabaseImportConverter {
 			processingInfo.addMessages(processingInfoValidate);
 		} else {
 			try {
-				IMassSpectraReader massSpectraReader = new MassSpectraReader();
+				IMassSpectraReader massSpectraReader = new MassSpectraReader(true);
 				IMassSpectra massSpectra = massSpectraReader.read(file, monitor);
 				if(massSpectra != null && !massSpectra.isEmpty()) {
 					processingInfo.setProcessingResult(massSpectra);
