@@ -40,6 +40,15 @@ public class MassSpectrumReader extends AbstractMassSpectraReader {
 
 	public static IMassSpectraReader getReader(final File file) throws IOException {
 
+		return getReader(file, false);
+	}
+
+	/**
+	 * @param library
+	 *            true to read library mass spectra for a database, false for standalone mass spectra
+	 */
+	public static IMassSpectraReader getReader(final File file, boolean library) throws IOException {
+
 		IMassSpectraReader massSpectraReader = null;
 		final char[] charBuffer = new char[350];
 		try (final FileReader fileReader = new FileReader(file)) {
@@ -47,17 +56,17 @@ public class MassSpectrumReader extends AbstractMassSpectraReader {
 		}
 		final String header = new String(charBuffer);
 		if(header.contains(MassSpectrumReaderVersion20.VERSION)) {
-			massSpectraReader = new MassSpectrumReaderVersion20();
+			massSpectraReader = new MassSpectrumReaderVersion20(library);
 		} else if(header.contains(MassSpectrumReaderVersion21.VERSION)) {
-			massSpectraReader = new MassSpectrumReaderVersion21();
+			massSpectraReader = new MassSpectrumReaderVersion21(library);
 		} else if(header.contains(MassSpectrumReaderVersion22.VERSION)) {
-			massSpectraReader = new MassSpectrumReaderVersion22();
+			massSpectraReader = new MassSpectrumReaderVersion22(library);
 		} else if(header.contains(MassSpectrumReaderVersion30.VERSION)) {
-			massSpectraReader = new MassSpectrumReaderVersion30();
+			massSpectraReader = new MassSpectrumReaderVersion30(library);
 		} else if(header.contains(MassSpectrumReaderVersion31.VERSION)) {
-			massSpectraReader = new MassSpectrumReaderVersion31();
+			massSpectraReader = new MassSpectrumReaderVersion31(library);
 		} else if(header.contains(MassSpectrumReaderVersion32.VERSION)) {
-			massSpectraReader = new MassSpectrumReaderVersion32();
+			massSpectraReader = new MassSpectrumReaderVersion32(library);
 		} else {
 			throw new UnknownVersionException();
 		}
