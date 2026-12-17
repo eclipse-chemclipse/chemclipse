@@ -40,8 +40,10 @@ import org.eclipse.chemclipse.msd.converter.supplier.mzdata.model.IVendorMassSpe
 import org.eclipse.chemclipse.msd.converter.supplier.mzdata.model.VendorIon;
 import org.eclipse.chemclipse.msd.converter.supplier.mzdata.model.VendorMassSpectra;
 import org.eclipse.chemclipse.msd.model.core.IMassSpectra;
+import org.eclipse.chemclipse.msd.model.core.IRegularMassSpectrum;
 import org.eclipse.chemclipse.msd.model.core.IStandaloneMassSpectrum;
 import org.eclipse.chemclipse.msd.model.core.MassSpectrumType;
+import org.eclipse.chemclipse.msd.model.implementation.RegularLibraryMassSpectrum;
 import org.eclipse.chemclipse.msd.model.implementation.StandaloneMassSpectrum;
 import org.eclipse.chemclipse.support.history.EditInformation;
 import org.eclipse.chemclipse.support.xml.XmlParserFactory;
@@ -59,6 +61,22 @@ public class MassSpectrumReaderVersion105 extends AbstractMassSpectraReader {
 	public static final String VERSION = "1.05";
 
 	private static final Logger logger = Logger.getLogger(MassSpectrumReaderVersion105.class);
+
+	private final boolean library;
+
+	public MassSpectrumReaderVersion105() {
+
+		this(false);
+	}
+
+	/**
+	 * @param library
+	 *            true to read library mass spectra for a database, false for standalone mass spectra
+	 */
+	public MassSpectrumReaderVersion105(boolean library) {
+
+		this.library = library;
+	}
 
 	@Override
 	public IMassSpectra read(File file, IProgressMonitor monitor) throws IOException {
@@ -78,12 +96,13 @@ public class MassSpectrumReaderVersion105 extends AbstractMassSpectraReader {
 			MzData mzData = (MzData)unmarshaller.unmarshal(nodeList.item(0));
 
 			for(Spectrum spectrum : mzData.getSpectrumList().getSpectrum()) {
-				IStandaloneMassSpectrum massSpectrum = new StandaloneMassSpectrum();
-				massSpectrum.setFile(file);
+				IRegularMassSpectrum massSpectrum = library ? new RegularLibraryMassSpectrum() : new StandaloneMassSpectrum();
 				massSpectrum.setIdentifier(file.getName());
-				massSpectrum.setMassSpectrumType(MassSpectrumType.PROFILE);
-				readDescription(mzData, massSpectrum);
-				readIons(spectrum, massSpectrum);
+				readRegularMassSpectrum(spectrum, massSpectrum);
+				if(massSpectrum instanceof IStandaloneMassSpectrum standaloneMassSpectrum) {
+					standaloneMassSpectrum.setFile(file);
+					readDescription(mzData, standaloneMassSpectrum);
+				}
 				massSpectra.addMassSpectrum(massSpectrum);
 			}
 
@@ -161,9 +180,15 @@ public class MassSpectrumReaderVersion105 extends AbstractMassSpectraReader {
 		}
 	}
 
-	private void readIons(Spectrum spectrum, IStandaloneMassSpectrum massSpectrum) {
+	private void readRegularMassSpectrum(Spectrum spectrum, IRegularMassSpectrum massSpectrum) {
 
+		massSpectrum.setMassSpectrumType(MassSpectrumType.PROFILE);
 		readSpectrumDescription(spectrum, massSpectrum);
+		readIons(spectrum, massSpectrum);
+	}
+
+	private void readIons(Spectrum spectrum, IRegularMassSpectrum massSpectrum) {
+
 		double[] mzs = ReaderVersion105.parseData(spectrum.getMzArrayBinary().getData());
 		double[] intensities = ReaderVersion105.parseData(spectrum.getIntenArrayBinary().getData());
 		int length = Math.min(mzs.length, intensities.length);
@@ -172,7 +197,7 @@ public class MassSpectrumReaderVersion105 extends AbstractMassSpectraReader {
 		}
 	}
 
-	private void readSpectrumDescription(Spectrum spectrum, IStandaloneMassSpectrum massSpectrum) {
+	private void readSpectrumDescription(Spectrum spectrum, IRegularMassSpectrum massSpectrum) {
 
 		SpectrumDescType spectrumDescription = spectrum.getSpectrumDesc();
 		if(spectrumDescription == null) {
