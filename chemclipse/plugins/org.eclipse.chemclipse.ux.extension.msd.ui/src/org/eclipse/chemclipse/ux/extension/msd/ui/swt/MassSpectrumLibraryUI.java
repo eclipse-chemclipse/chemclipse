@@ -709,9 +709,13 @@ public class MassSpectrumLibraryUI extends Composite implements IExtendedPartUI 
 				 * Fire an update if an identified scan has been selected.
 				 */
 				IIdentificationTarget identificationTarget = getIdentificationTarget(massSpectrum);
-				massSpectrum.getTargets().add(identificationTarget);
+				if(identificationTarget != null) {
+					massSpectrum.getTargets().add(identificationTarget);
+				}
 				UpdateNotifier.update(massSpectrum);
-				UpdateNotifier.update(identificationTarget);
+				if(identificationTarget != null) {
+					UpdateNotifier.update(identificationTarget);
+				}
 				/*
 				 * It's important to set the focus here.
 				 * Other views are activated and the focus is set there. But when trying to press "DEL",
