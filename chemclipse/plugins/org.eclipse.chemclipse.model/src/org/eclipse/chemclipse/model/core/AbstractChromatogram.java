@@ -129,7 +129,6 @@ public abstract class AbstractChromatogram extends AbstractMeasurementTarget imp
 	 */
 	protected AbstractChromatogram() {
 
-		baselineModelMap.put(DEFAULT_BASELINE_ID, new BaselineModel(this));
 		putHeaderData(COLUMN_DETAILS, ""); //$NON-NLS-1$
 		resetNoiseFactor();
 	}

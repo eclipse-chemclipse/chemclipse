@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2020, 2025 Lablicate GmbH.
+ * Copyright (c) 2020, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -45,13 +45,12 @@ public class Chromatogram_8_Test {
 	@Test
 	public void test3() {
 
-		assertEquals(2, chromatogram.getBaselineIds().size());
+		assertEquals(1, chromatogram.getBaselineIds().size());
 	}
 
 	@Test
 	public void test4() {
 
-		assertTrue(chromatogram.getBaselineIds().contains("Default"));
 		assertTrue(chromatogram.getBaselineIds().contains("MyBaseline"));
 	}
 
@@ -72,7 +71,7 @@ public class Chromatogram_8_Test {
 	@Test
 	public void test7() {
 
-		assertEquals(2, chromatogram.getBaselineIds().size());
+		assertEquals(1, chromatogram.getBaselineIds().size());
 		chromatogram.removeBaseline("");
 		assertEquals("MyBaseline", chromatogram.getActiveBaseline());
 		chromatogram.removeBaseline("MyBaseline");
@@ -83,7 +82,7 @@ public class Chromatogram_8_Test {
 	@Test
 	public void test8() {
 
-		assertEquals(2, chromatogram.getBaselineIds().size());
+		assertEquals(1, chromatogram.getBaselineIds().size());
 		chromatogram.removeBaseline(null);
 		assertEquals("MyBaseline", chromatogram.getActiveBaseline());
 		chromatogram.removeBaseline("MyBaseline");

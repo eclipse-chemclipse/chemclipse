@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2020, 2025 Lablicate GmbH.
+ * Copyright (c) 2020, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -37,12 +37,13 @@ public class Chromatogram_7_Test {
 	@Test
 	public void test3() {
 
-		assertEquals(1, chromatogram.getBaselineIds().size());
+		assertTrue(chromatogram.getBaselineIds().isEmpty());
 	}
 
 	@Test
 	public void test4() {
 
+		chromatogram.getBaselineModel();
 		assertTrue(chromatogram.getBaselineIds().contains("Default"));
 	}
 
