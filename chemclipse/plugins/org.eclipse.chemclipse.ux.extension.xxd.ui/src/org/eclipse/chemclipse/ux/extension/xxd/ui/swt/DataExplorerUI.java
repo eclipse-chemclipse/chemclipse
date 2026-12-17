@@ -136,6 +136,12 @@ public class DataExplorerUI extends MultiDataExplorerTreeUI {
 			editorSupportList.add(new SupplierEditorSupport(DataType.SCAN_FSD, () -> context));
 		}
 		/*
+		 * FSD 3D (EEM)
+		 */
+		if(preferenceStore.getBoolean(PreferenceSupplier.P_SHOW_DATA_SCAN_FSD_3D)) {
+			editorSupportList.add(new SupplierEditorSupport(DataType.SCAN_FSD_3D, () -> context));
+		}
+		/*
 		 * NMR
 		 */
 		if(preferenceStore.getBoolean(PreferenceSupplier.P_SHOW_DATA_NMR)) {

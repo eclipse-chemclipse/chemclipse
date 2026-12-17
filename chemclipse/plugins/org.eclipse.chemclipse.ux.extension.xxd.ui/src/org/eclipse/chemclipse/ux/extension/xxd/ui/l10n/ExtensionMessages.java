@@ -53,6 +53,7 @@ public class ExtensionMessages extends NLS {
 	public static String editorVSD;
 	public static String editorWSD;
 	public static String editorFSD;
+	public static String editorFSD3D;
 	public static String sequenceEditor;
 	public static String adjustChromatogramEditor;
 	public static String chromatogramEditorReset;

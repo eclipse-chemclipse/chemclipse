@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025 Lablicate GmbH.
+ * Copyright (c) 2025, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -28,12 +28,12 @@ public class SpectrumFSD extends AbstractMeasurementInfo implements ISpectrumFSD
 	@Override
 	public TreeSet<ISignalFSD> getExcitation() {
 
-		return emission;
+		return excitation;
 	}
 
 	@Override
 	public TreeSet<ISignalFSD> getEmission() {
 
-		return excitation;
+		return emission;
 	}
 }

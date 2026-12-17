@@ -748,6 +748,8 @@ public class PreferenceSupplier extends AbstractPreferenceSupplier {
 	public static final boolean DEF_SHOW_DATA_SCAN_WSD = true;
 	public static final String P_SHOW_DATA_SCAN_FSD = "showDataScanFSD";
 	public static final boolean DEF_SHOW_DATA_SCAN_FSD = true;
+	public static final String P_SHOW_DATA_SCAN_FSD_3D = "showDataScanFSD3D";
+	public static final boolean DEF_SHOW_DATA_SCAN_FSD_3D = true;
 	public static final String P_SHOW_DATA_NMR = "showDataNMR";
 	public static final boolean DEF_SHOW_DATA_NMR = true;
 	public static final String P_SHOW_DATA_CAL = "showDataCAL";
@@ -1099,6 +1101,7 @@ public class PreferenceSupplier extends AbstractPreferenceSupplier {
 		putDefault(P_SHOW_DATA_SCAN_VSD, DEF_SHOW_DATA_SCAN_VSD);
 		putDefault(P_SHOW_DATA_SCAN_WSD, DEF_SHOW_DATA_SCAN_WSD);
 		putDefault(P_SHOW_DATA_SCAN_FSD, DEF_SHOW_DATA_SCAN_FSD);
+		putDefault(P_SHOW_DATA_SCAN_FSD_3D, DEF_SHOW_DATA_SCAN_FSD_3D);
 		putDefault(P_SHOW_DATA_NMR, DEF_SHOW_DATA_NMR);
 		putDefault(P_SHOW_DATA_CAL, DEF_SHOW_DATA_CAL);
 		putDefault(P_SHOW_DATA_PCR, DEF_SHOW_DATA_PCR);

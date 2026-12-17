@@ -51,6 +51,7 @@ public class ModelMessages extends NLS {
 	public static String floatType;
 	public static String fluorescenceSpectroscopyDataFsd;
 	public static String fluorescenceSpectroscopyScan;
+	public static String fluorescenceSpectroscopyScan3D;
 	public static String formula;
 	public static String greaterThanMaxArea;
 	public static String greaterThanMaxAreaQuadratic;

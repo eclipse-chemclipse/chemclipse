@@ -2,5 +2,6 @@
 <?eclipse version="3.4"?>
 <plugin>
    <extension-point id="org.eclipse.chemclipse.fsd.converter.scanSupplier" name="FSD Scan Supplier" schema="schema/org.eclipse.chemclipse.fsd.converter.scanSupplier.exsd"/>
+   <extension-point id="org.eclipse.chemclipse.fsd.converter.3DscanSupplier" name="FSD 3D Scan Supplier" schema="schema/org.eclipse.chemclipse.fsd.converter.3DscanSupplier.exsd"/>
    <extension-point id="org.eclipse.chemclipse.fsd.converter.chromatogramSupplier" name="Chromatogram FSD Supplier" schema="schema/org.eclipse.chemclipse.fsd.converter.chromatogramSupplier.exsd"/>
 </plugin>
