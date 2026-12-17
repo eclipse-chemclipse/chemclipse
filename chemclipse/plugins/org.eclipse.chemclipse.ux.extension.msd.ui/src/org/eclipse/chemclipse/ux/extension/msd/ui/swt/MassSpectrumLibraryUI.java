@@ -17,6 +17,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -34,6 +35,7 @@ import org.eclipse.chemclipse.msd.model.core.DuplicateDetection;
 import org.eclipse.chemclipse.msd.model.core.IMassSpectra;
 import org.eclipse.chemclipse.msd.model.core.IRegularLibraryMassSpectrum;
 import org.eclipse.chemclipse.msd.model.core.IScanMSD;
+import org.eclipse.chemclipse.msd.model.core.IStandaloneMassSpectrum;
 import org.eclipse.chemclipse.msd.model.implementation.MassSpectra;
 import org.eclipse.chemclipse.msd.model.implementation.RegularLibraryMassSpectrum;
 import org.eclipse.chemclipse.msd.model.support.LibrarySupport;
@@ -708,13 +710,11 @@ public class MassSpectrumLibraryUI extends Composite implements IExtendedPartUI 
 				/*
 				 * Fire an update if an identified scan has been selected.
 				 */
-				IIdentificationTarget identificationTarget = getIdentificationTarget(massSpectrum);
-				if(identificationTarget != null) {
-					massSpectrum.getTargets().add(identificationTarget);
-				}
+				Set<IIdentificationTarget> identificationTargets = getIdentificationTarget(massSpectrum);
+				massSpectrum.getTargets().addAll(identificationTargets);
 				UpdateNotifier.update(massSpectrum);
-				if(identificationTarget != null) {
-					UpdateNotifier.update(identificationTarget);
+				if(identificationTargets.iterator().hasNext()) {
+					UpdateNotifier.update(identificationTargets.iterator().next());
 				}
 				/*
 				 * It's important to set the focus here.
@@ -754,22 +754,24 @@ public class MassSpectrumLibraryUI extends Composite implements IExtendedPartUI 
 		massSpectrumListControl.set(massSpectrumListUI);
 	}
 
-	private IIdentificationTarget getIdentificationTarget(IScanMSD scanMSD) {
+	private Set<IIdentificationTarget> getIdentificationTarget(IScanMSD scanMSD) {
 
-		IIdentificationTarget identificationTarget = null;
+		Set<IIdentificationTarget> identificationTargets = new HashSet<>();
 		ILibraryInformation libraryInformation = null;
 		if(scanMSD instanceof IRegularLibraryMassSpectrum libraryMassSpectrum) {
 			libraryInformation = libraryMassSpectrum.getLibraryInformation();
 			if(libraryInformation != null) {
 				try {
-					identificationTarget = new IdentificationTarget(libraryInformation, ComparisonResult.COMPARISON_RESULT_BEST_MATCH);
+					identificationTargets.add(new IdentificationTarget(libraryInformation, ComparisonResult.COMPARISON_RESULT_BEST_MATCH));
 				} catch(NullPointerException e) {
 					logger.warn(e);
 				}
 			}
+		} else if(scanMSD instanceof IStandaloneMassSpectrum standaloneMassSpectrum) {
+			return standaloneMassSpectrum.getTargets();
 		}
 
-		return identificationTarget;
+		return identificationTargets;
 	}
 
 	private void updateWidgets() {
