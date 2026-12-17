@@ -26,6 +26,7 @@ import org.eclipse.chemclipse.converter.sequence.SequenceConverter;
 import org.eclipse.chemclipse.csd.converter.chromatogram.ChromatogramConverterCSD;
 import org.eclipse.chemclipse.dsd.converter.chromatogram.ChromatogramConverterDSD;
 import org.eclipse.chemclipse.fsd.converter.chromatogram.ChromatogramConverterFSD;
+import org.eclipse.chemclipse.fsd.converter.core.Scan3DConverterFSD;
 import org.eclipse.chemclipse.fsd.converter.core.ScanConverterFSD;
 import org.eclipse.chemclipse.model.core.IMeasurement;
 import org.eclipse.chemclipse.model.core.IMeasurementInfo;
@@ -54,6 +55,7 @@ import org.eclipse.chemclipse.ux.extension.xxd.ui.editors.ChromatogramEditorMSD;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.editors.ChromatogramEditorVSD;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.editors.ChromatogramEditorWSD;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.editors.QuantitationDatabaseEditor;
+import org.eclipse.chemclipse.ux.extension.xxd.ui.editors.Scan3DEditorFSD;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.editors.ScanEditorFSD;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.editors.ScanEditorNMR;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.editors.ScanEditorVSD;
@@ -128,6 +130,9 @@ public class SupplierEditorSupport extends AbstractSupplierFileEditorSupport imp
 				break;
 			case SCAN_FSD:
 				supplier = ScanConverterFSD.getScanConverterSupport().getSupplier();
+				break;
+			case SCAN_FSD_3D:
+				supplier = Scan3DConverterFSD.getScanConverterSupport().getSupplier();
 				break;
 			case NMR:
 				supplier = ScanConverterNMR.getScanConverterSupport().getSupplier();
@@ -350,6 +355,15 @@ public class SupplierEditorSupport extends AbstractSupplierFileEditorSupport imp
 				tooltip = ScanEditorFSD.TOOLTIP;
 				topicUpdateRawfile = IChemClipseEvents.TOPIC_SCAN_FSD_UPDATE_RAWFILE;
 				topicUpdateOverview = IChemClipseEvents.TOPIC_SCAN_FSD_UPDATE_OVERVIEW;
+				break;
+			case SCAN_FSD_3D:
+				type = TYPE_SCAN_FSD_3D;
+				elementId = Scan3DEditorFSD.ID;
+				contributionURI = Scan3DEditorFSD.CONTRIBUTION_URI;
+				iconURI = Scan3DEditorFSD.ICON_URI;
+				tooltip = Scan3DEditorFSD.TOOLTIP;
+				topicUpdateRawfile = IChemClipseEvents.TOPIC_SCAN_FSD_3D_UPDATE_RAWFILE;
+				topicUpdateOverview = IChemClipseEvents.TOPIC_SCAN_FSD_3D_UPDATE_OVERVIEW;
 				break;
 			case NMR:
 				type = TYPE_NMR;

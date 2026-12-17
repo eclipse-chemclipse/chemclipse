@@ -33,6 +33,7 @@ public enum DataType implements ILabel {
 	SCAN_VSD(ModelMessages.vibrationalSpectroscopyScan), //
 	SCAN_WSD(ModelMessages.wavelengthSelectiveScan), //
 	SCAN_FSD(ModelMessages.fluorescenceSpectroscopyScan), //
+	SCAN_FSD_3D(ModelMessages.fluorescenceSpectroscopyScan3D), //
 	TSD(ModelMessages.timeSelectiveData), //
 	NMR(ModelMessages.nuclearMagneticResonance), //
 	CAL(ModelMessages.retentionIndexCalibration), //
