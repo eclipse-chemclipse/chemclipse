@@ -37,9 +37,11 @@ import org.eclipse.chemclipse.msd.converter.supplier.mzxml.model.IVendorMassSpec
 import org.eclipse.chemclipse.msd.converter.supplier.mzxml.model.VendorIon;
 import org.eclipse.chemclipse.msd.converter.supplier.mzxml.model.VendorMassSpectra;
 import org.eclipse.chemclipse.msd.model.core.IMassSpectra;
+import org.eclipse.chemclipse.msd.model.core.IRegularMassSpectrum;
 import org.eclipse.chemclipse.msd.model.core.IStandaloneMassSpectrum;
 import org.eclipse.chemclipse.msd.model.core.MassSpectrumType;
 import org.eclipse.chemclipse.msd.model.core.Polarity;
+import org.eclipse.chemclipse.msd.model.implementation.RegularLibraryMassSpectrum;
 import org.eclipse.chemclipse.msd.model.implementation.StandaloneMassSpectrum;
 import org.eclipse.chemclipse.support.history.EditInformation;
 import org.eclipse.chemclipse.support.xml.XmlParserFactory;
@@ -58,10 +60,26 @@ public class MassSpectrumReaderVersion21 extends AbstractMassSpectraReader {
 
 	private static final Logger logger = Logger.getLogger(MassSpectrumReaderVersion21.class);
 
+	private final boolean library;
+
+	public MassSpectrumReaderVersion21() {
+
+		this(false);
+	}
+
+	/**
+	 * @param library
+	 *            true to read library mass spectra for a database, false for standalone mass spectra
+	 */
+	public MassSpectrumReaderVersion21(boolean library) {
+
+		this.library = library;
+	}
+
 	@Override
 	public IMassSpectra read(File file, IProgressMonitor monitor) throws IOException {
 
-		IStandaloneMassSpectrum massSpectrum = null;
+		IRegularMassSpectrum massSpectrum = null;
 
 		try {
 			DocumentBuilderFactory documentBuilderFactory = XmlParserFactory.createDocumentBuilderFactory();
@@ -74,43 +92,20 @@ public class MassSpectrumReaderVersion21 extends AbstractMassSpectraReader {
 			Unmarshaller unmarshaller = jaxbContext.createUnmarshaller();
 			MsRun msRun = (MsRun)unmarshaller.unmarshal(nodeList.item(0));
 
-			massSpectrum = new StandaloneMassSpectrum();
-			massSpectrum.setFile(file);
+			massSpectrum = library ? new RegularLibraryMassSpectrum() : new StandaloneMassSpectrum();
 			massSpectrum.setIdentifier(file.getName());
-			readDataProcessing(msRun.getDataProcessing(), massSpectrum);
+			readMassSpectrumType(msRun.getDataProcessing(), massSpectrum);
+			if(massSpectrum instanceof IStandaloneMassSpectrum standaloneMassSpectrum) {
+				standaloneMassSpectrum.setFile(file);
+				readEditHistory(msRun.getDataProcessing(), standaloneMassSpectrum);
+			}
 
 			List<Scan> scans = msRun.getScan();
 			monitor.beginTask(ConverterMessages.readScans, scans.size());
 			for(Scan scan : scans) {
-				/*
-				 * Polarity
-				 */
-				String polarity = scan.getPolarity();
-				if(polarity != null && !polarity.isEmpty()) {
-					if(polarity.equals("+")) {
-						massSpectrum.setPolarity(Polarity.POSITIVE);
-					} else if(polarity.equals("-")) {
-						massSpectrum.setPolarity(Polarity.NEGATIVE);
-					}
-				}
-				/*
-				 * Plate
-				 */
-				Maldi maldi = scan.getMaldi();
-				if(maldi != null) {
-					massSpectrum.setPlate(maldi.getPlateID());
-					massSpectrum.setPosition(maldi.getSpotID());
-				}
-				/*
-				 * Get the ions.
-				 */
-				Peaks peaks = scan.getPeaks();
-				double[] values = ByteReaderVersion2.readValues(peaks.getValue(), peaks.getByteOrder(), peaks.getPrecision());
-				for(int peakIndex = 0; peakIndex < values.length - 1; peakIndex += 2) {
-					/*
-					 * Get m/z and intensity (m/z-int)
-					 */
-					massSpectrum.addIon(new VendorIon(values[peakIndex], (float)values[peakIndex + 1]), false);
+				readRegularMassSpectrum(scan, massSpectrum);
+				if(massSpectrum instanceof IStandaloneMassSpectrum standaloneMassSpectrum) {
+					readStandaloneMassSpectrum(scan, standaloneMassSpectrum);
 				}
 				monitor.worked(1);
 			}
@@ -128,7 +123,45 @@ public class MassSpectrumReaderVersion21 extends AbstractMassSpectraReader {
 		return massSpectra;
 	}
 
-	private void readDataProcessing(List<DataProcessing> dataProcessings, IStandaloneMassSpectrum massSpectrum) {
+	private void readRegularMassSpectrum(Scan scan, IRegularMassSpectrum massSpectrum) {
+
+		/*
+		 * Polarity
+		 */
+		String polarity = scan.getPolarity();
+		if(polarity != null && !polarity.isEmpty()) {
+			if(polarity.equals("+")) {
+				massSpectrum.setPolarity(Polarity.POSITIVE);
+			} else if(polarity.equals("-")) {
+				massSpectrum.setPolarity(Polarity.NEGATIVE);
+			}
+		}
+		/*
+		 * Get the ions.
+		 */
+		Peaks peaks = scan.getPeaks();
+		double[] values = ByteReaderVersion2.readValues(peaks.getValue(), peaks.getByteOrder(), peaks.getPrecision());
+		for(int peakIndex = 0; peakIndex < values.length - 1; peakIndex += 2) {
+			/*
+			 * Get m/z and intensity (m/z-int)
+			 */
+			massSpectrum.addIon(new VendorIon(values[peakIndex], (float)values[peakIndex + 1]), false);
+		}
+	}
+
+	private void readStandaloneMassSpectrum(Scan scan, IStandaloneMassSpectrum massSpectrum) {
+
+		/*
+		 * Plate
+		 */
+		Maldi maldi = scan.getMaldi();
+		if(maldi != null) {
+			massSpectrum.setPlate(maldi.getPlateID());
+			massSpectrum.setPosition(maldi.getSpotID());
+		}
+	}
+
+	private void readMassSpectrumType(List<DataProcessing> dataProcessings, IRegularMassSpectrum massSpectrum) {
 
 		for(DataProcessing dataProcessing : dataProcessings) {
 			if(Boolean.TRUE.equals(dataProcessing.isCentroided())) {
@@ -136,6 +169,12 @@ public class MassSpectrumReaderVersion21 extends AbstractMassSpectraReader {
 			} else {
 				massSpectrum.setMassSpectrumType(MassSpectrumType.PROFILE);
 			}
+		}
+	}
+
+	private void readEditHistory(List<DataProcessing> dataProcessings, IStandaloneMassSpectrum massSpectrum) {
+
+		for(DataProcessing dataProcessing : dataProcessings) {
 			Software software = dataProcessing.getSoftware();
 			if(software != null) {
 				String editor = software.getName() + " " + software.getVersion();

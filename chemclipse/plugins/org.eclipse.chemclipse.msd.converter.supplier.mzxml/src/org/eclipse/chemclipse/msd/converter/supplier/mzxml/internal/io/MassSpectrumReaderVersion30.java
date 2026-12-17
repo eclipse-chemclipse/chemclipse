@@ -38,9 +38,11 @@ import org.eclipse.chemclipse.msd.converter.supplier.mzxml.model.IVendorMassSpec
 import org.eclipse.chemclipse.msd.converter.supplier.mzxml.model.VendorIon;
 import org.eclipse.chemclipse.msd.converter.supplier.mzxml.model.VendorMassSpectra;
 import org.eclipse.chemclipse.msd.model.core.IMassSpectra;
+import org.eclipse.chemclipse.msd.model.core.IRegularMassSpectrum;
 import org.eclipse.chemclipse.msd.model.core.IStandaloneMassSpectrum;
 import org.eclipse.chemclipse.msd.model.core.MassSpectrumType;
 import org.eclipse.chemclipse.msd.model.core.Polarity;
+import org.eclipse.chemclipse.msd.model.implementation.RegularLibraryMassSpectrum;
 import org.eclipse.chemclipse.msd.model.implementation.StandaloneMassSpectrum;
 import org.eclipse.chemclipse.support.history.EditInformation;
 import org.eclipse.chemclipse.support.xml.XmlParserFactory;
@@ -58,6 +60,22 @@ public class MassSpectrumReaderVersion30 extends AbstractMassSpectraReader {
 	public static final String VERSION = "mzXML_3.0";
 
 	private static final Logger logger = Logger.getLogger(MassSpectrumReaderVersion30.class);
+
+	private final boolean library;
+
+	public MassSpectrumReaderVersion30() {
+
+		this(false);
+	}
+
+	/**
+	 * @param library
+	 *            true to read library mass spectra for a database, false for standalone mass spectra
+	 */
+	public MassSpectrumReaderVersion30(boolean library) {
+
+		this.library = library;
+	}
 
 	@Override
 	public IMassSpectra read(File file, IProgressMonitor monitor) throws IOException {
@@ -93,40 +111,59 @@ public class MassSpectrumReaderVersion30 extends AbstractMassSpectraReader {
 		monitor.beginTask(ConverterMessages.readScans, scans.size());
 
 		for(Scan scan : scans) {
-			IStandaloneMassSpectrum massSpectrum = new StandaloneMassSpectrum();
-			readDataProcessing(msRun.getDataProcessing(), massSpectrum);
-			for(MsInstrument instrument : msRun.getMsInstrument()) {
-				massSpectrum.setInstrument(instrument.getMsManufacturer().getTheValue() + " " + instrument.getMsModel().getTheValue());
-			}
-			massSpectrum.setFile(file);
+			IRegularMassSpectrum massSpectrum = library ? new RegularLibraryMassSpectrum() : new StandaloneMassSpectrum();
 			massSpectrum.setIdentifier(file.getName());
-			/*
-			 * Polarity
-			 */
-			if(scan.getPolarity() != null) {
-				if(scan.getPolarity().equals("+")) {
-					massSpectrum.setPolarity(Polarity.POSITIVE);
-				} else if(scan.getPolarity().equals("-")) {
-					massSpectrum.setPolarity(Polarity.NEGATIVE);
-				}
-			}
-			/*
-			 * Plate
-			 */
-			Maldi maldi = scan.getMaldi();
-			if(maldi != null) {
-				massSpectrum.setPlate(maldi.getPlateID());
-				massSpectrum.setPosition(maldi.getSpotID());
-			}
-			for(Peaks peaks : scan.getPeaks()) {
-				readIons(peaks, massSpectrum);
+			readRegularMassSpectrum(msRun, scan, massSpectrum);
+			if(massSpectrum instanceof IStandaloneMassSpectrum standaloneMassSpectrum) {
+				standaloneMassSpectrum.setFile(file);
+				readStandaloneMassSpectrum(msRun, scan, standaloneMassSpectrum);
 			}
 			massSpectra.addMassSpectrum(massSpectrum);
 		}
 		return massSpectra;
 	}
 
-	private void readIons(Peaks peaks, IStandaloneMassSpectrum massSpectrum) {
+	private void readRegularMassSpectrum(MsRun msRun, Scan scan, IRegularMassSpectrum massSpectrum) {
+
+		for(DataProcessing dataProcessing : msRun.getDataProcessing()) {
+			if(Boolean.TRUE.equals(dataProcessing.isCentroided())) {
+				massSpectrum.setMassSpectrumType(MassSpectrumType.CENTROID);
+			} else {
+				massSpectrum.setMassSpectrumType(MassSpectrumType.PROFILE);
+			}
+		}
+		/*
+		 * Polarity
+		 */
+		if(scan.getPolarity() != null) {
+			if(scan.getPolarity().equals("+")) {
+				massSpectrum.setPolarity(Polarity.POSITIVE);
+			} else if(scan.getPolarity().equals("-")) {
+				massSpectrum.setPolarity(Polarity.NEGATIVE);
+			}
+		}
+		for(Peaks peaks : scan.getPeaks()) {
+			readIons(peaks, massSpectrum);
+		}
+	}
+
+	private void readStandaloneMassSpectrum(MsRun msRun, Scan scan, IStandaloneMassSpectrum massSpectrum) {
+
+		readEditHistory(msRun.getDataProcessing(), massSpectrum);
+		for(MsInstrument instrument : msRun.getMsInstrument()) {
+			massSpectrum.setInstrument(instrument.getMsManufacturer().getTheValue() + " " + instrument.getMsModel().getTheValue());
+		}
+		/*
+		 * Plate
+		 */
+		Maldi maldi = scan.getMaldi();
+		if(maldi != null) {
+			massSpectrum.setPlate(maldi.getPlateID());
+			massSpectrum.setPosition(maldi.getSpotID());
+		}
+	}
+
+	private void readIons(Peaks peaks, IRegularMassSpectrum massSpectrum) {
 
 		double[] values = null;
 		try {
@@ -145,14 +182,9 @@ public class MassSpectrumReaderVersion30 extends AbstractMassSpectraReader {
 		}
 	}
 
-	private void readDataProcessing(List<DataProcessing> dataProcessings, IStandaloneMassSpectrum massSpectrum) {
+	private void readEditHistory(List<DataProcessing> dataProcessings, IStandaloneMassSpectrum massSpectrum) {
 
 		for(DataProcessing dataProcessing : dataProcessings) {
-			if(Boolean.TRUE.equals(dataProcessing.isCentroided())) {
-				massSpectrum.setMassSpectrumType(MassSpectrumType.CENTROID);
-			} else {
-				massSpectrum.setMassSpectrumType(MassSpectrumType.PROFILE);
-			}
 			Software software = dataProcessing.getSoftware();
 			if(software != null) {
 				String editor = software.getName() + " " + software.getVersion();
