@@ -35,6 +35,15 @@ public class MassSpectrumReader extends AbstractMassSpectraReader {
 
 	public static IMassSpectraReader getReader(final File file) throws IOException {
 
+		return getReader(file, false);
+	}
+
+	/**
+	 * @param library
+	 *            true to read library mass spectra for a database, false for standalone mass spectra
+	 */
+	public static IMassSpectraReader getReader(final File file, boolean library) throws IOException {
+
 		IMassSpectraReader massSpectraReader = null;
 
 		try (FileReader fileReader = new FileReader(file)) {
@@ -42,7 +51,7 @@ public class MassSpectrumReader extends AbstractMassSpectraReader {
 			fileReader.read(charBuffer);
 			final String header = new String(charBuffer);
 			if(header.contains(XmlReader110.VERSION)) {
-				massSpectraReader = new MassSpectrumReaderVersion110();
+				massSpectraReader = new MassSpectrumReaderVersion110(library);
 			} else {
 				throw new UnknownVersionException();
 			}
