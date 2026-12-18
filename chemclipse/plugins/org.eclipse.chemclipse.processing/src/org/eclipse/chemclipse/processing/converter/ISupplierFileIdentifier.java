@@ -32,6 +32,7 @@ public interface ISupplierFileIdentifier extends SupplierContext {
 	String TYPE_DATABASE_NMR = "DATABASE_NMR";
 	String TYPE_PEAKLIST_MSD = "PEAKLIST MSD"; // e.g. Matlab Parafac Peaklist *.mpl
 	String TYPE_SCAN_MSD = "SCAN_MSD"; // MALDI-TOF
+	String TYPE_MSI = "MSI"; // Mass Spectrometry Imaging
 	String TYPE_SCAN_VSD = "SCAN_VSD"; // FT-IR
 	String TYPE_SCAN_WSD = "SCAN_WSD"; // UV/Vis
 	String TYPE_SCAN_FSD = "SCAN_FSD"; // Fluorescence

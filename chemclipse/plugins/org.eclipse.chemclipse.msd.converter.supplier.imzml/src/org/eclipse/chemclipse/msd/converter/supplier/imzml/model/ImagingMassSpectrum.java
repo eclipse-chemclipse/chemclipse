@@ -86,6 +86,33 @@ public class ImagingMassSpectrum extends AbstractRegularMassSpectrumProxy implem
 		}
 	}
 
+	/**
+	 * The arrays are read from the .ibd file without creating ions as long as the proxy is not loaded.
+	 * Otherwise an ion image would keep the ions of all pixels in memory.
+	 */
+	@Override
+	public float getIonSignal(double startIon, double stopIon) {
+
+		if(loaded) {
+			return IImagingMassSpectrum.super.getIonSignal(startIon, stopIon);
+		}
+
+		float signal = 0;
+		try (ExternalBinaryReader reader = new ExternalBinaryReader(binaryDataFile)) {
+			double[] mzs = reader.readArray(mzArray);
+			double[] intensities = reader.readArray(intensityArray);
+			int ions = Math.min(mzs.length, intensities.length);
+			for(int i = 0; i < ions; i++) {
+				if(mzs[i] >= startIon && mzs[i] <= stopIon) {
+					signal += (float)intensities[i];
+				}
+			}
+		} catch(IOException e) {
+			logger.error(e);
+		}
+		return signal;
+	}
+
 	@Override
 	public boolean isLoaded() {
 

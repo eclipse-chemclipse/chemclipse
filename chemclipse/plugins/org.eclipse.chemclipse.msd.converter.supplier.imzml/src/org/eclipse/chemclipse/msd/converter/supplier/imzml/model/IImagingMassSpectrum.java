@@ -16,29 +16,14 @@ import java.io.File;
 
 import org.eclipse.chemclipse.msd.model.core.IMassSpectrumProxy;
 import org.eclipse.chemclipse.msd.model.core.IStandaloneMassSpectrum;
+import org.eclipse.chemclipse.msd.model.imaging.IPixelMassSpectrum;
 
 /**
  * A mass spectrum of a single pixel of a mass spectrometry imaging (MSI) run.
+ * The pixel is located by its column (IMS:1000050), row (IMS:1000051) and optional layer (IMS:1000052).
  * The ions are read from the .ibd file when they are needed.
  */
-public interface IImagingMassSpectrum extends IStandaloneMassSpectrum, IMassSpectrumProxy {
-
-	/**
-	 * @return the pixel column, starting at 1 (IMS:1000050)
-	 */
-	int getPixelX();
-
-	/**
-	 * @return the pixel row, starting at 1 (IMS:1000051)
-	 */
-	int getPixelY();
-
-	/**
-	 * @return the pixel layer, starting at 1 or 0 if not specified (IMS:1000052)
-	 */
-	int getPixelZ();
-
-	void setPixel(int x, int y, int z);
+public interface IImagingMassSpectrum extends IStandaloneMassSpectrum, IPixelMassSpectrum, IMassSpectrumProxy {
 
 	/**
 	 * @return the .ibd file which holds the ions

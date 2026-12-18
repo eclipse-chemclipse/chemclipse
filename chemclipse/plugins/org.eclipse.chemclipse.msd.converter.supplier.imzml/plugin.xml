@@ -12,6 +12,7 @@
             importConverter="org.eclipse.chemclipse.msd.converter.supplier.imzml.converter.MassSpectrumImportConverter"
             importMagicNumberMatcher="org.eclipse.chemclipse.msd.converter.supplier.imzml.converter.MagicNumberMatcher"
             isExportable="false"
+            isImaging="true"
             isImportable="true">
       </MassSpectrumSupplier>
    </extension>
