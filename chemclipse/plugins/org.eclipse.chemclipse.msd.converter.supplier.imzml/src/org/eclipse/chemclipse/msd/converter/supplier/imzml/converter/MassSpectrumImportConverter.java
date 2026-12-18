@@ -23,6 +23,7 @@ import org.eclipse.chemclipse.logging.core.Logger;
 import org.eclipse.chemclipse.msd.converter.io.IMassSpectraReader;
 import org.eclipse.chemclipse.msd.converter.massspectrum.AbstractMassSpectrumImportConverter;
 import org.eclipse.chemclipse.msd.converter.supplier.imzml.converter.io.MassSpectraReader;
+import org.eclipse.chemclipse.msd.converter.supplier.imzml.io.ExternalBinaryReader;
 import org.eclipse.chemclipse.msd.model.core.IMassSpectra;
 import org.eclipse.chemclipse.processing.core.IProcessingInfo;
 import org.eclipse.core.runtime.IProgressMonitor;
@@ -31,12 +32,15 @@ import org.eclipse.osgi.util.NLS;
 public class MassSpectrumImportConverter extends AbstractMassSpectrumImportConverter {
 
 	private static final Logger logger = Logger.getLogger(MassSpectrumImportConverter.class);
-	private static final String DESCRIPTION = "mzML Mass Spectrum Import";
+	private static final String DESCRIPTION = "imzML Mass Spectra Import";
 
 	@Override
 	public IProcessingInfo<IMassSpectra> convert(File file, IProgressMonitor monitor) {
 
 		IProcessingInfo<IMassSpectra> processingInfo = super.validate(file);
+		if(!processingInfo.hasErrorMessages() && ExternalBinaryReader.getBinaryDataFile(file) == null) {
+			processingInfo.addErrorMessage(DESCRIPTION, "The binary data file (" + ExternalBinaryReader.FILE_EXTENSION + ") next to " + file.getAbsolutePath() + " is missing.");
+		}
 		if(!processingInfo.hasErrorMessages()) {
 			try {
 				IMassSpectraReader massSpectraReader = new MassSpectraReader();

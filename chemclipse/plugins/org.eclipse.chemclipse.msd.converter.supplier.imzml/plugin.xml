@@ -4,7 +4,7 @@
    <extension
          point="org.eclipse.chemclipse.msd.converter.massSpectrumSupplier">
       <MassSpectrumSupplier
-            description="Reads and writes mzML Mass Spectra"
+            description="Reads imzML Mass Spectrometry Imaging Data"
             exportConverter="org.eclipse.chemclipse.msd.converter.supplier.imzml.converter.MassSpectrumExportConverter"
             fileExtension=".imzML"
             filterName="imzML Mass Spectra (*.imzML)"
