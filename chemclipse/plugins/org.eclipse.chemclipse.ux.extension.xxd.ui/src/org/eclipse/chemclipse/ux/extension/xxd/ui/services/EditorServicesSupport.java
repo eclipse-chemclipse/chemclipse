@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2022, 2025 Lablicate GmbH.
+ * Copyright (c) 2022, 2026 Lablicate GmbH.
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import org.eclipse.chemclipse.processing.converter.ISupplierFileIdentifier;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.Activator;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.preferences.PreferenceSupplier;
 import org.eclipse.jface.preference.IPreferenceStore;
@@ -28,7 +29,8 @@ public class EditorServicesSupport {
 
 		IEditorService editorService = null;
 		List<IEditorService> services = getEditorServices(type);
-		String contributionURI = preferenceStore.getString(PreferenceSupplier.P_EDITOR_TSD);
+		boolean isTypeMSI = ISupplierFileIdentifier.TYPE_MSI.equals(type);
+		String contributionURI = preferenceStore.getString(isTypeMSI ? PreferenceSupplier.P_EDITOR_MSI : PreferenceSupplier.P_EDITOR_TSD);
 		/*
 		 * Selected Editor
 		 */
@@ -43,7 +45,7 @@ public class EditorServicesSupport {
 		 * Default Editor (Fallback)
 		 */
 		if(editorService == null) {
-			editorService = new EditorServiceTSD();
+			editorService = isTypeMSI ? new EditorServiceMSI() : new EditorServiceTSD();
 		}
 
 		return editorService;

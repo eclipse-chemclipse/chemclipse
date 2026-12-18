@@ -254,6 +254,8 @@ public class ExtensionMessages extends NLS {
 	public static String bottomRight;
 	public static String timeRangePath;
 	public static String editorTSD;
+	public static String editorMSI;
+	public static String imageEditorMSI;
 	public static String baseline;
 	public static String compressionType;
 	public static String displayColorScheme;

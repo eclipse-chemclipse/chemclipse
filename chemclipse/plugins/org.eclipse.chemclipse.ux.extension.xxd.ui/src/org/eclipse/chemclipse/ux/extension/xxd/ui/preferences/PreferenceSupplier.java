@@ -23,6 +23,7 @@ import org.eclipse.chemclipse.swt.ui.support.Colors;
 import org.eclipse.chemclipse.ux.extension.ui.support.PartSupport;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.Activator;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.editors.ChromatogramEditorTSD;
+import org.eclipse.chemclipse.ux.extension.xxd.ui.editors.ImageEditorMSI;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.l10n.ExtensionMessages;
 import org.eclipse.chemclipse.ux.extension.xxd.ui.model.TracesExportOption;
 import org.eclipse.jface.preference.IPreferenceStore;
@@ -736,6 +737,8 @@ public class PreferenceSupplier extends AbstractPreferenceSupplier {
 	public static final boolean DEF_SHOW_DATA_VSD = true;
 	public static final String P_SHOW_DATA_TSD = "showDataTSD";
 	public static final boolean DEF_SHOW_DATA_TSD = true;
+	public static final String P_SHOW_DATA_MSI = "showDataMSI";
+	public static final boolean DEF_SHOW_DATA_MSI = true;
 	public static final String P_SHOW_DATA_FSD = "showDataFSD";
 	public static final boolean DEF_SHOW_DATA_FSD = true;
 	public static final String P_SHOW_LIBRARY_MSD = "showLibraryMSD";
@@ -827,6 +830,8 @@ public class PreferenceSupplier extends AbstractPreferenceSupplier {
 	 */
 	public static final String P_EDITOR_TSD = "editorTSD";
 	public static final String DEF_EDITOR_TSD = ChromatogramEditorTSD.CONTRIBUTION_URI;
+	public static final String P_EDITOR_MSI = "editorMSI";
+	public static final String DEF_EDITOR_MSI = ImageEditorMSI.CONTRIBUTION_URI;
 	/*
 	 * Quick-Access Processors
 	 * The basic setting is initialized with DataCategory elements
@@ -1093,6 +1098,7 @@ public class PreferenceSupplier extends AbstractPreferenceSupplier {
 		putDefault(P_SHOW_DATA_DSD, DEF_SHOW_DATA_DSD);
 		putDefault(P_SHOW_DATA_VSD, DEF_SHOW_DATA_VSD);
 		putDefault(P_SHOW_DATA_TSD, DEF_SHOW_DATA_TSD);
+		putDefault(P_SHOW_DATA_MSI, DEF_SHOW_DATA_MSI);
 		putDefault(P_SHOW_DATA_FSD, DEF_SHOW_DATA_FSD);
 		putDefault(P_SHOW_LIBRARY_MSD, DEF_SHOW_LIBRARY_MSD);
 		putDefault(P_SHOW_SCANS_MSD, DEF_SHOW_SCANS_MSD);
@@ -1279,6 +1285,7 @@ public class PreferenceSupplier extends AbstractPreferenceSupplier {
 		 * Editors
 		 */
 		putDefault(P_EDITOR_TSD, DEF_EDITOR_TSD);
+		putDefault(P_EDITOR_MSI, DEF_EDITOR_MSI);
 		/*
 		 * Quick-Access Processors
 		 */

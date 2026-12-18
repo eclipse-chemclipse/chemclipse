@@ -42,6 +42,7 @@ public enum DataType implements ILabel {
 	MTH(ModelMessages.methods), //
 	QDB(ModelMessages.quantitationDatabases), //
 	MALDI("MALDI-TOF MS"), // //$NON-NLS-1$
+	MSI("MS Imaging"), // //$NON-NLS-1$
 	MSD_DATABASE(ModelMessages.massSpectralDatabases); //
 
 	private String label = ""; //$NON-NLS-1$

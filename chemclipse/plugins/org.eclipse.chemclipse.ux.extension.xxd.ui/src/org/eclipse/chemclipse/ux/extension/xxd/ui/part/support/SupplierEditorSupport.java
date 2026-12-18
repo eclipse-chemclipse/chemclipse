@@ -10,7 +10,7 @@
  * Contributors:
  * Philip Wenig - initial API and implementation
  * Christoph Läubrich - E4/support snippet launching
- * Matthias Mailänder - add MS converter for MALDI
+ * Matthias Mailänder - add MS converter for MALDI, add MS imaging
  *******************************************************************************/
 package org.eclipse.chemclipse.ux.extension.xxd.ui.part.support;
 
@@ -33,6 +33,7 @@ import org.eclipse.chemclipse.model.core.support.HeaderField;
 import org.eclipse.chemclipse.model.types.DataType;
 import org.eclipse.chemclipse.msd.converter.chromatogram.ChromatogramConverterMSD;
 import org.eclipse.chemclipse.msd.converter.database.DatabaseConverter;
+import org.eclipse.chemclipse.msd.converter.imaging.ImageConverterMSI;
 import org.eclipse.chemclipse.msd.converter.massspectrum.MassSpectrumConverter;
 import org.eclipse.chemclipse.nmr.converter.core.ScanConverterNMR;
 import org.eclipse.chemclipse.pcr.converter.core.PlateConverterPCR;
@@ -147,6 +148,9 @@ public class SupplierEditorSupport extends AbstractSupplierFileEditorSupport imp
 			case MALDI:
 				supplier = MassSpectrumConverter.getMassSpectrumConverterSupport().getSupplier();
 				break;
+			case MSI:
+				supplier = ImageConverterMSI.getImageConverterSupport().getSupplier();
+				break;
 			case MSD_DATABASE:
 				supplier = DatabaseConverter.getDatabaseConverterSupport().getSupplier();
 				break;
@@ -234,10 +238,12 @@ public class SupplierEditorSupport extends AbstractSupplierFileEditorSupport imp
 	private void refreshEditorReferences() {
 
 		/*
-		 * Dynamically reload the TSD editors.
+		 * Dynamically reload the TSD and MSI editors.
 		 */
 		if(TYPE_TSD.equals(type)) {
 			refreshEditorReferences(DataType.TSD);
+		} else if(TYPE_MSI.equals(type)) {
+			refreshEditorReferences(DataType.MSI);
 		} else if(TYPE_VSD.equals(type)) {
 			refreshEditorReferences(DataType.VSD);
 		}
@@ -402,6 +408,16 @@ public class SupplierEditorSupport extends AbstractSupplierFileEditorSupport imp
 				contributionURI = MassSpectrumEditor.CONTRIBUTION_URI;
 				iconURI = MassSpectrumEditor.ICON_URI;
 				tooltip = MassSpectrumEditor.TOOLTIP;
+				topicUpdateRawfile = IChemClipseEvents.TOPIC_MASS_SPECTRUM_UPDATE_RAWFILE;
+				topicUpdateOverview = IChemClipseEvents.TOPIC_MASS_SPECTRUM_UPDATE_OVERVIEW;
+				break;
+			case MSI:
+				type = TYPE_MSI;
+				IEditorService editorServiceMSI = EditorServicesSupport.getSelectedEditorService(type);
+				elementId = editorServiceMSI.getElementId();
+				contributionURI = editorServiceMSI.getContributionURI();
+				iconURI = editorServiceMSI.getIconURI();
+				tooltip = editorServiceMSI.getTooltip();
 				topicUpdateRawfile = IChemClipseEvents.TOPIC_MASS_SPECTRUM_UPDATE_RAWFILE;
 				topicUpdateOverview = IChemClipseEvents.TOPIC_MASS_SPECTRUM_UPDATE_OVERVIEW;
 				break;

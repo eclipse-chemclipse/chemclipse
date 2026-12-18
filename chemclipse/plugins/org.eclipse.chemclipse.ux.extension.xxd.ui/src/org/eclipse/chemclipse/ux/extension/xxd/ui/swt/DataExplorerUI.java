@@ -82,6 +82,12 @@ public class DataExplorerUI extends MultiDataExplorerTreeUI {
 			editorSupportList.add(org.eclipse.chemclipse.ux.extension.msd.ui.support.MassSpectrumSupport.getInstanceEditorSupport());
 		}
 		/*
+		 * MSI
+		 */
+		if(preferenceStore.getBoolean(PreferenceSupplier.P_SHOW_DATA_MSI)) {
+			editorSupportList.add(new SupplierEditorSupport(DataType.MSI, () -> context));
+		}
+		/*
 		 * CSD
 		 */
 		if(preferenceStore.getBoolean(PreferenceSupplier.P_SHOW_DATA_CSD)) {
