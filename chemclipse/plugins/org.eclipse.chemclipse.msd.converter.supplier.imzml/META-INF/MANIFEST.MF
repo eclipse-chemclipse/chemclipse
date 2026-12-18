@@ -1,9 +1,9 @@
 Manifest-Version: 1.0
-Automatic-Module-Name: org.eclipse.chemclipse.xxd.converter.supplier.mzml
+Automatic-Module-Name: org.eclipse.chemclipse.msd.converter.supplier.imzml
 Eclipse-RegisterBuddy: org.eclipse.chemclipse.model, org.eclipse.chemclipse.msd.model
 Bundle-ManifestVersion: 2
-Bundle-Name: mzML
-Bundle-SymbolicName: org.eclipse.chemclipse.xxd.converter.supplier.mzml;singleton:=true
+Bundle-Name: imzML
+Bundle-SymbolicName: org.eclipse.chemclipse.msd.converter.supplier.imzml;singleton:=true
 Bundle-Version: 0.9.0.qualifier
 Bundle-Vendor: ChemClipse
 Require-Bundle: org.eclipse.core.runtime,
@@ -25,4 +25,5 @@ Import-Package: jakarta.xml.bind,
  jakarta.xml.bind.annotation.adapters
 Export-Package: org.eclipse.chemclipse.msd.converter.supplier.imzml.converter,
  org.eclipse.chemclipse.msd.converter.supplier.imzml.converter.io,
- org.eclipse.chemclipse.msd.converter.supplier.imzml.io
+ org.eclipse.chemclipse.msd.converter.supplier.imzml.io,
+ org.eclipse.chemclipse.msd.converter.supplier.imzml.model

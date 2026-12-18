@@ -20,6 +20,7 @@ import org.eclipse.chemclipse.converter.exceptions.UnknownVersionException;
 import org.eclipse.chemclipse.msd.converter.io.AbstractMassSpectraReader;
 import org.eclipse.chemclipse.msd.converter.io.IMassSpectraReader;
 import org.eclipse.chemclipse.msd.converter.supplier.imzml.io.MassSpectraReaderVersion110;
+import org.eclipse.chemclipse.msd.converter.supplier.imzml.io.XmlReader110;
 import org.eclipse.chemclipse.msd.model.core.IMassSpectra;
 import org.eclipse.core.runtime.IProgressMonitor;
 
@@ -40,7 +41,7 @@ public class MassSpectraReader extends AbstractMassSpectraReader {
 			final char[] charBuffer = new char[500];
 			fileReader.read(charBuffer);
 			final String header = new String(charBuffer);
-			if(header.contains("1.1.0")) {
+			if(header.contains(XmlReader110.VERSION)) {
 				massSpectraReader = new MassSpectraReaderVersion110();
 			} else {
 				throw new UnknownVersionException();
